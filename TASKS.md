@@ -17,6 +17,7 @@ Tick the box when the task is merged.
   - **Done when:** `dotnet build` has no warnings, `dotnet test` green, `/scalar` opens locally.
 
 - [ ] **T1.2 CI pipeline**
+  - **Status:** workflow configured on `feat/t1.2-ci`; YAML syntax and local Release restore/build/test verified (zero warnings; 5 tests passed). Pending a green GitHub PR check and merge; no remote repository is configured yet.
   - `.github/workflows/ci.yml`: on push and pull request → restore, build, test (Testcontainers works on `ubuntu-latest`).
   - **Done when:** the PR for this task shows a green check.
 
