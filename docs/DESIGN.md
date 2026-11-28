@@ -1,0 +1,377 @@
+# Ordkort 开发文档
+
+Nov 27, 2026 · @Bowen
+
+## 项目概述
+
+Ordkort 是一个用间隔重复记忆丹麦语常用动词的 C# / ASP.NET Core 应用，目标是用一周做出一个结构清楚、有测试、可演示的作品集项目。
+
+**要做的：**
+
+- 预置一份常用丹麦语动词表，含现在时、过去时、过去分词和中英文释义
+- 按 SM-2 算法安排每张卡的下次复习时间
+- 提供卡组、单词卡、复习和统计的 REST API
+- 一个翻卡片的复习界面
+
+**第一版不做的：** 用户注册和多用户、名词和形容词、语音朗读、手机应用。这些放在最后一节的后续扩展里。
+
+**使用者：** 我自己，以及任何在学丹麦语的人。面试时它用来展示 C# 后端、数据建模、算法实现和测试能力。
+
+## 技术栈
+
+后端用 .NET 10 和 ASP.NET Core，数据库用 PostgreSQL，只选标准、入门友好的工具。
+
+| 用途 | 选择 | 说明 |
+| --- | --- | --- |
+| 运行时 | .NET 10 | 当前长期支持版本 |
+| Web API | ASP.NET Core Minimal API | 接口按功能分到几个 Endpoints 文件 |
+| 数据访问 | Entity Framework Core | 用迁移（migrations）管理表结构 |
+| 数据库 | PostgreSQL | 本地用 Docker Compose 启动；EF Core 提供程序用 Npgsql |
+| 接口文档 | OpenAPI + 接口文档界面 | 新版模板默认不带 Swagger 界面，需另外加包 |
+| 测试 | xUnit + WebApplicationFactory + Testcontainers | 单元测试和接口集成测试，测试时自动启动临时 PostgreSQL |
+| 时间 | TimeProvider | 测试里可以控制“现在”，用于测试复习日期 |
+| 前端 | React + Vite | TypeScript，调用后端 REST API；我最熟悉，做得最快 |
+| CI | GitHub Actions | 每次推送自动构建并跑测试 |
+| 部署（可选） | Docker + Azure Container Apps | 和 HeyWrite 用同一套方式 |
+
+## 系统架构
+
+采用接口、服务、数据三层结构，业务逻辑集中在服务层，接口层和数据库都可以替换。
+
+&#91;embedded content: Ordkort 三层架构 · 接口、服务、数据\]
+
+图中的 SchedulingService 在代码里是 `IScheduler` 接口和它的实现 `Sm2Scheduler`。它只被 ReviewService 调用，自己不访问数据库，所以最容易写单元测试。
+
+**一次复习请求的流程：**
+
+1. 前端发送 `POST /api/cards/42/review`，内容为 `{ "quality": 4 }`。
+2. 接口层校验质量分，调用 `ReviewService`。
+3. `ReviewService` 从数据库取出 42 号卡，把当前状态交给 `IScheduler`。
+4. `Sm2Scheduler` 算出新的间隔、难度系数和下次复习时间，返回一个 `ScheduleResult`。
+5. `ReviewService` 调用 `card.ApplySchedule(result)` 更新卡片，新增一条复习记录，在同一次保存中写入数据库。
+6. 接口层返回更新后的卡片状态。
+
+这个规模不需要 Clean Architecture、CQRS 或拆分类库，那会显得过度设计。
+
+## 项目结构
+
+一个解决方案里只有两个项目：API 和测试。这个规模不需要拆成多个类库。
+
+```
+Ordkort/
+├── Ordkort.sln
+├── AGENTS.md                   # 给 Codex 的规则
+├── TASKS.md                    # 拆细的任务和 SM-2 测试用例
+├── docs/DESIGN.md              # 本文档导出的 Markdown
+├── src/Ordkort.Api/
+│   ├── Program.cs              # 启动、依赖注入、路由注册
+│   ├── Endpoints/              # DeckEndpoints、CardEndpoints、ReviewEndpoints、StatsEndpoints
+│   ├── Scheduling/             # ReviewQuality、CardState、ScheduleResult、IScheduler、Sm2Scheduler
+│   ├── Services/               # ReviewService、StatsService
+│   ├── Data/
+│   │   ├── AppDbContext.cs
+│   │   ├── SeedData.cs         # 启动时导入动词表
+│   │   ├── verbs.json          # 动词表
+│   │   └── Migrations/
+│   ├── Models/                 # Entity（基类）、Deck、Card、ReviewLog
+│   └── Dtos/                   # 请求和响应的数据格式
+├── frontend/                   # React + Vite 复习界面
+├── tests/Ordkort.Tests/
+│   ├── Scheduling/             # Sm2SchedulerTests
+│   ├── Models/                 # CardTests
+│   ├── Infrastructure/         # PostgresFixture、ApiFactory
+│   └── Api/                    # 接口测试
+├── docker-compose.yml          # 本地启动 PostgreSQL
+├── .github/workflows/ci.yml
+└── README.md
+```
+
+前端用 React + Vite + TypeScript，放在 `frontend/`，通过 `VITE_API_URL` 访问后端。
+
+## 面向对象设计
+
+只用面试中讲得清楚、真正有用的几处，不为了用而用。
+
+| 类型 | 体现的概念 | 说明 |
+| --- | --- | --- |
+| `Entity` | 继承 | 抽象基类，放 `Id` 和 `CreatedAt`；`Deck`、`Card`、`ReviewLog` 继承它，只有这一层 |
+| `Card` | 封装 | 复习相关字段都是 `private set`，只能通过 `ApplySchedule(result)` 修改；`IsDue(now)` 判断是否到期；`Card.CreateNew(...)` 设好新卡默认值 |
+| `ReviewQuality` | 类型安全 | 枚举：Again = 1、Hard = 3、Good = 4、Easy = 5，接口层把整数转成枚举，不合法返回 400 |
+| `CardState`、`ScheduleResult` | 值对象 | 不可变的 `record`，算法的输入和输出 |
+| `IScheduler` / `Sm2Scheduler` | 抽象、多态 | 接口定义 `Schedule(state, quality, now)`；以后可以加 `LeitnerScheduler` 而不改 `ReviewService` |
+| `ReviewService` | 依赖注入、组合 | 构造函数里接收 `AppDbContext`、`IScheduler`、`TimeProvider`，依赖接口而不是具体类 |
+
+```csharp
+public class Card : Entity
+{
+    public double EaseFactor { get; private set; }
+    public int IntervalDays { get; private set; }
+    public int Repetitions { get; private set; }
+    public DateTimeOffset DueAt { get; private set; }
+
+    public bool IsDue(DateTimeOffset now) => DueAt <= now;
+
+    public void ApplySchedule(ScheduleResult r)
+    {
+        EaseFactor = r.EaseFactor;
+        IntervalDays = r.IntervalDays;
+        Repetitions = r.Repetitions;
+        DueAt = r.DueAt;
+    }
+}
+```
+
+面试时可以这样讲：卡片自己保护自己的状态，外面不能随便改间隔；算法藏在接口后面，不依赖数据库和时钟，所以能单独测试，也能替换。
+
+## 数据模型
+
+三张表：一个卡组有多张单词卡，一张单词卡有多条复习记录。复习状态直接存在单词卡上，查询“今天该复习哪些”只需按 `DueAt` 筛选。
+
+**Deck（卡组）**
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| Id | int | 主键 |
+| Name | string | 如“常用动词 1–100” |
+| Description | string? | 可选 |
+| CreatedAt | DateTimeOffset | 创建时间 |
+
+**Card（单词卡）**
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| Id | int | 主键 |
+| DeckId | int | 外键，属于哪个卡组 |
+| Infinitive | string | 不定式，如 gå |
+| Present | string | 现在时，如 går |
+| Past | string | 过去时，如 gik |
+| PastParticiple | string | 过去分词，如 gået |
+| MeaningEn | string | 英文意思 |
+| MeaningZh | string | 中文意思 |
+| Example | string? | 例句，可选 |
+| FrequencyRank | int | 常用程度排名，来自动词表 |
+| EaseFactor | double | 难度系数，初始 2.5，最低 1.3 |
+| IntervalDays | int | 当前复习间隔，初始 0 |
+| Repetitions | int | 连续答对次数，初始 0 |
+| DueAt | DateTimeOffset | 下次复习时间，新卡为导入时刻 |
+
+**ReviewLog（复习记录）**
+
+| 字段 | 类型 | 说明 |
+| --- | --- | --- |
+| Id | int | 主键 |
+| CardId | int | 外键 |
+| ReviewedAt | DateTimeOffset | 复习时间 |
+| Quality | int | 质量分，1、3、4、5 |
+| IntervalAfter | int | 本次复习后的间隔 |
+| EaseAfter | double | 本次复习后的难度系数 |
+
+索引：`Card(DeckId, DueAt)` 用于待复习查询；`Card(DeckId, Infinitive)` 设为唯一，防止重复导入；`ReviewLog(ReviewedAt)` 用于统计。
+
+## API 设计
+
+业务接口在 `/api` 下，JSON 字段用 camelCase。核心是两个接口：取今天待复习的卡，和提交一次复习。
+
+`GET /health` 返回 200（无响应体），用于确认 API 进程可响应请求，不检查数据库连接。开发环境提供 `/openapi/v1.json` 和 `/scalar` 接口文档；生产环境不提供这些文档路由。
+
+| 方法 | 路径 | 作用 |
+| --- | --- | --- |
+| GET | /api/decks | 列出卡组，含每组待复习数量 |
+| POST | /api/decks | 新建卡组 |
+| GET | /api/decks/{deckId} | 卡组详情 |
+| PUT | /api/decks/{deckId} | 修改卡组 |
+| DELETE | /api/decks/{deckId} | 删除卡组及其单词卡 |
+| GET | /api/decks/{deckId}/cards | 列出单词卡，支持 `?search=` |
+| POST | /api/decks/{deckId}/cards | 新增单词卡 |
+| PUT | /api/cards/{id} | 修改单词卡 |
+| DELETE | /api/cards/{id} | 删除单词卡 |
+| GET | /api/decks/{deckId}/due?limit=20 | 今天待复习的卡，按 DueAt 从早到晚 |
+| POST | /api/cards/{id}/review | 提交复习结果 |
+| GET | /api/stats | 今日复习数、连续学习天数、待复习总数 |
+
+**提交复习：请求**
+
+```json
+POST /api/cards/42/review
+{ "quality": 4 }
+```
+
+**提交复习：响应**
+
+```json
+{
+  "cardId": 42,
+  "repetitions": 2,
+  "intervalDays": 6,
+  "easeFactor": 2.5,
+  "dueAt": "2026-12-04T09:00:00+01:00"
+}
+```
+
+**错误格式：** 统一用 ASP.NET Core 内置的 ProblemDetails。
+
+- 400：参数不合法，比如 `quality` 不是 1、3、4、5 之一
+- 404：卡组或单词卡不存在
+- 409：同一卡组里已有相同不定式的单词卡
+
+## SM-2 排程算法
+
+答得越好，下次复习隔得越久；答错就从头开始。算法写在实现 `IScheduler` 接口的 `Sm2Scheduler` 里，不碰数据库，只做计算。
+
+**四个按钮对应的质量分：**
+
+| 按钮 | 质量分 q | 含义 |
+| --- | --- | --- |
+| Again | 1 | 没记住 |
+| Hard | 3 | 记住了，但很吃力 |
+| Good | 4 | 稍想一下就记起来 |
+| Easy | 5 | 马上记起来 |
+
+**规则：**
+
+1. q < 3：连续答对次数归零，间隔设为 1 天，难度系数不变。
+2. q ≥ 3：第一次间隔 1 天，第二次 6 天，之后用本次更新前的难度系数乘以上一次间隔，四舍五入到整天；然后连续答对次数加 1，再按下式更新难度系数。
+3. 难度系数最低 1.3。
+4. 下次复习时间 = 现在 + 间隔天数。
+
+```latex
+EF' = \max\left(1.3,\; EF + 0.1 - (5 - q)\,\bigl(0.08 + 0.02\,(5 - q)\bigr)\right)
+```
+
+代入后：Easy 使系数 +0.1，Good 不变，Hard 使系数 −0.14。
+
+**伪代码：**
+
+```csharp
+public sealed class Sm2Scheduler : IScheduler
+{
+    public ScheduleResult Schedule(CardState s, ReviewQuality quality, DateTimeOffset now)
+    {
+        int q = (int)quality;
+        if (q < 3)
+            return new(Repetitions: 0, IntervalDays: 1,
+                       EaseFactor: s.EaseFactor, DueAt: now.AddDays(1));
+
+        int interval = s.Repetitions switch
+        {
+            0 => 1,
+            1 => 6,
+            _ => (int)Math.Round(s.IntervalDays * s.EaseFactor, MidpointRounding.AwayFromZero)
+        };
+        int diff = 5 - q;
+        double ease = Math.Max(1.3, s.EaseFactor + 0.1 - diff * (0.08 + 0.02 * diff));
+
+        return new(s.Repetitions + 1, interval, ease, now.AddDays(interval));
+    }
+}
+```
+
+**边界情况：**
+
+- 质量分只接受 1、3、4、5，其他值在接口层返回 400。
+- 难度系数连续下降时停在 1.3，不再更低。
+- 过了复习日才来复习，仍按记录的间隔计算，不奖励也不惩罚“迟到”。
+- “现在”一律来自注入的 `TimeProvider`，代码里不直接调用 `DateTimeOffset.Now`。
+
+## 种子数据
+
+词汇表为 500 个丹麦语常用动词，存成 `Data/verbs.json`，应用启动时导入。先用前 100 个跑通功能，再补齐 500 个。
+
+```json
+[
+  { "rank": 1, "infinitive": "være", "present": "er",  "past": "var",   "pastParticiple": "været", "en": "to be",       "zh": "是" },
+  { "rank": 2, "infinitive": "have", "present": "har", "past": "havde", "pastParticiple": "haft",  "en": "to have",     "zh": "有" },
+  { "rank": 3, "infinitive": "gå",   "present": "går", "past": "gik",   "pastParticiple": "gået",  "en": "to walk, go", "zh": "走" }
+]
+```
+
+以上只是格式示例，排名以最终词汇表为准。
+
+**导入流程：**
+
+1. 启动时先执行数据库迁移。
+2. 没有卡组时，按排名每 100 个建一个卡组：“常用动词 1–100”、“101–200”……
+3. 已存在的不定式跳过，重复启动不会重复导入。
+4. 新卡的 `DueAt` 设为导入时刻，所以一开始都在待复习列表里。
+
+**校验：** 导入前检查必填字段非空、排名不重复、不定式不重复，有问题的条目写入日志并跳过。不规则动词的变位用 ordnet.dk 等词典抽查。
+
+**来源与许可：** 词汇表来源待定。如果来自网站、书或公开数据集，在 README 里注明来源，并确认许可允许放在公开仓库里。
+
+## 测试策略
+
+算法用单元测试覆盖全部分支，接口用集成测试覆盖主要路径和错误码。所有测试在 CI 里自动运行。
+
+**单元测试：`Sm2SchedulerTests` 和 `CardTests`**
+
+- 新卡第一次答 Good：间隔 1 天，连续答对次数变为 1
+- 第二次答对：间隔 6 天
+- 第三次答对：间隔 = 6 × 难度系数，四舍五入
+- 答 Again：次数归零、间隔 1 天、难度系数不变
+- Easy、Good、Hard 对难度系数的影响分别为 +0.1、0、−0.14
+- 连续答 Hard，难度系数停在 1.3
+
+每种情况的具体期望值（共 8 行）写在 `TASKS.md` 的 “SM-2 test cases” 表里，是我手算的，测试必须用这些值。`CardTests` 检查新卡在导入时刻到期、`ApplySchedule` 后四个字段正确、`IsDue` 在到期前一秒为假、到期时为真。
+
+**每个任务都先写测试：** 先写测试并运行，确认它因为功能还没实现而失败，再写实现直到通过。
+
+**服务测试：`ReviewServiceTests`**
+
+- 提交复习后，单词卡状态更新，并新增一条复习记录
+- 用 Testcontainers 启动临时 PostgreSQL 容器，每个测试前重置数据
+
+**集成测试：`ApiTests`**，用 WebApplicationFactory 启动完整应用
+
+- 卡组和单词卡的增删改查
+- 待复习列表只返回到期的卡，并按时间排序
+- 复习一张卡后，它从今天的待复习列表里消失
+- 错误码：不合法的质量分返回 400，不存在的卡返回 404，重复不定式返回 409
+
+**时间：** 测试里用 `FakeTimeProvider`（Microsoft.Extensions.TimeProvider.Testing 包）把“现在”固定下来，需要时快进几天，验证卡片按时重新出现。
+
+## 开发计划
+
+大约 6 个工作日，前 4 天完成后端，就已经是一个可以放上简历的项目。每天再拆成 2–4 个小任务，每个任务一个分支、一个 PR，细分和完成标准见 `TASKS.md`。
+
+1. **第 1 天：项目搭建和增删改查**
+   - 建解决方案、API 项目和测试项目，配好 GitHub Actions、EF Core、PostgreSQL 和 Docker Compose，生成第一个迁移
+   - 完成标准：在接口文档页面里能增删改查卡组和单词卡
+2. **第 2 天：SM-2 算法**
+   - 先写全部单元测试，再写 `IScheduler`、`Sm2Scheduler` 和 `Card.ApplySchedule`
+   - 完成标准：测试策略里列出的算法测试全部通过
+3. **第 3 天：复习流程**
+   - 待复习列表和提交复习接口、`ReviewService`、集成测试
+   - 完成标准：复习一张卡后，它按算法给出的日期重新出现
+4. **第 4 天：种子数据和统计**
+   - 导入动词表，完成统计接口
+   - 完成标准：空数据库启动后自动出现卡组和单词卡，重复启动不重复导入
+5. **第 5 天：前端**
+   - 选卡组、翻卡片、点四个按钮、显示今日进度
+   - 完成标准：不用接口文档页面，就能完成一轮复习
+6. **第 6 天：部署和 README**
+   - Dockerfile、可选的 Azure 部署（CI 已在第 1 天配好）
+   - 完成标准：推送代码后测试自动通过；README 说明算法、架构和运行方法
+
+## CI、部署与后续扩展
+
+每次推送都自动构建和测试；部署是加分项，沿用 HeyWrite 的 Azure Container Apps 方式。
+
+**CI（GitHub Actions）：** 推送和拉取请求时触发，依次运行 `dotnet restore`、`dotnet build`、`dotnet test`，任何一步失败就拦下。
+
+**部署（可选）：**
+
+- 用多阶段 Dockerfile 打包 API
+- 部署到 Azure Container Apps；数据库用托管的 PostgreSQL，如 Azure Database for PostgreSQL 或 Neon，连接字符串放在 Container Apps 的密钥里
+- GitHub Actions 登录 Azure 用 OIDC，不在仓库里存密钥
+
+**后续扩展，按价值排序：**
+
+1. 变位练习模式：给出不定式，输入过去时，系统判断对错
+2. 从 CSV 文件导入自己的单词
+3. 用户账号，让每个人有自己的复习进度
+4. 名词和形容词卡组
+5. 每日提醒：提示今天有多少张卡待复习
+
+**做完后的简历描述（按实际完成的内容调整）：**
+
+> Ordkort – Danish vocabulary trainer. A C# / ASP.NET Core app for learning the 500 most common Danish verbs with spaced repetition. Implemented the SM-2 scheduling algorithm as a tested service, with EF Core and PostgreSQL for decks, cards and review history, xUnit unit and integration tests, and CI through GitHub Actions.

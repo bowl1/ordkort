@@ -1,0 +1,107 @@
+# TASKS.md — Ordkort
+
+Work through these in order, one task per branch and pull request (see `AGENTS.md` → Workflow).
+Each task: **plan → tests first (see them fail) → implement → tests green → review → squash merge**.
+Tick the box when the task is merged.
+
+---
+
+## Milestone 1 — Project setup and decks
+
+- [ ] **T1.1 Scaffold the solution**
+  - **Status:** implemented and verified on `feat/t1.1-scaffold`; pending review and merge. Build: zero warnings; tests: 5 passed; local `/health`, `/scalar`, and OpenAPI: HTTP 200.
+  - Create `Ordkort.sln`, `src/Ordkort.Api` (ASP.NET Core, Minimal API), `tests/Ordkort.Tests` (xUnit), add packages from `AGENTS.md`.
+  - `docker-compose.yml` (postgres:17) and `.env.example`. OpenAPI + Scalar in Development.
+  - Add `GET /health` returning 200.
+  - **Tests first:** `ApiFactory` (WebApplicationFactory) + test `GetHealth_ReturnsOk`.
+  - **Done when:** `dotnet build` has no warnings, `dotnet test` green, `/scalar` opens locally.
+
+- [ ] **T1.2 CI pipeline**
+  - `.github/workflows/ci.yml`: on push and pull request → restore, build, test (Testcontainers works on `ubuntu-latest`).
+  - **Done when:** the PR for this task shows a green check.
+
+- [ ] **T1.3 Data model and first migration**
+  - `Entity` base class, `Deck`, `Card`, `ReviewLog`, `AppDbContext`, indexes from `docs/DESIGN.md`, initial migration.
+  - `Card` follows the OOP rules in `AGENTS.md` (`private set`, `Card.CreateNew`, private EF constructor). `ApplySchedule` comes in T2.2.
+  - **Tests first:** `PostgresFixture` (Testcontainers); `Migrations_ApplyToEmptyDatabase`; `Card_DuplicateInfinitiveInSameDeck_Throws`.
+  - **Done when:** migration applies to a fresh database; tests green.
+
+- [ ] **T1.4 Deck endpoints**
+  - `GET/POST /api/decks`, `GET/PUT/DELETE /api/decks/{deckId}` with DTO records and ProblemDetails.
+  - **Tests first:** create → 201 with Location; get existing → 200; get missing → 404; empty name → 400; delete → 204 then 404.
+  - **Done when:** all deck endpoints work in Scalar; tests green.
+
+## Milestone 2 — SM-2 scheduling (pure logic, no database)
+
+- [ ] **T2.1 Scheduler**
+  - `ReviewQuality` enum, `CardState` and `ScheduleResult` records, `IScheduler`, `Sm2Scheduler`. Register `IScheduler` in DI.
+  - **Tests first:** one test per row of the SM-2 test-case table below, plus the due-date test. Write them before `Sm2Scheduler` exists.
+  - **Done when:** every row passes; `Sm2Scheduler` has no dependency on EF Core or `TimeProvider`.
+
+- [ ] **T2.2 Card behaviour**
+  - `Card.ApplySchedule(ScheduleResult)` and `Card.IsDue(DateTimeOffset now)`.
+  - **Tests first:** `CardTests` — new card is due at import time; after `ApplySchedule` the four scheduling fields match the result; `IsDue` is false one second before `DueAt` and true at `DueAt`.
+  - **Done when:** tests green; scheduling fields cannot be set from outside `Card`.
+
+## Milestone 3 — Cards and the review flow
+
+- [ ] **T3.1 Card endpoints**
+  - `GET/POST /api/decks/{deckId}/cards` (`?search=` on infinitive and meanings), `PUT/DELETE /api/cards/{id}`.
+  - **Tests first:** create → 201; duplicate infinitive in same deck → 409; same infinitive in another deck → 201; search finds by Danish and by English; unknown deck → 404.
+
+- [ ] **T3.2 Due cards**
+  - `GET /api/decks/{deckId}/due?limit=20` — cards with `DueAt <= now`, oldest first.
+  - **Tests first (FakeTimeProvider):** returns only due cards; ordered by `DueAt`; respects `limit`; a card becomes due after time is advanced.
+
+- [ ] **T3.3 Submit a review**
+  - `POST /api/cards/{id}/review` with `{ "quality": 4 }`. `ReviewService` loads the card, calls `IScheduler`, calls `card.ApplySchedule`, writes a `ReviewLog`, saves once.
+  - **Tests first:** valid review → 200 with new interval and due date; `ReviewLog` row written with `IntervalAfter`/`EaseAfter`; quality 2 or 6 → 400; unknown card → 404; after a "Good" the card is no longer in the due list.
+
+## Milestone 4 — Seed data and statistics
+
+- [ ] **T4.1 Import verbs**
+  - Read `Data/verbs.json` at startup after migrations; 100 verbs per deck; validate entries.
+  - **Tests first:** import into empty database creates the expected decks and cards; running it twice creates no duplicates; an invalid entry is skipped and the rest are imported.
+
+- [ ] **T4.2 Stats endpoint**
+  - `GET /api/stats` (fields as in `docs/DESIGN.md`).
+  - **Tests first (FakeTimeProvider):** counts for due today, reviewed today and total cards match seeded data.
+
+## Milestone 5 — Frontend (React + Vite + TypeScript)
+
+Frontend has no test framework yet (do not add one without asking). Check each task with `npm run build`, `npm run lint` and by clicking through it.
+
+- [ ] **T5.1 Scaffold and deck list** — Vite app in `frontend/`, typed API client using `VITE_API_URL`, page listing decks with due counts.
+- [ ] **T5.2 Review screen** — show infinitive → flip to see forms, meanings and example → buttons Again/Hard/Good/Easy (keys 1–4) → next card; "done for today" state.
+- [ ] **T5.3 Card list and stats** — search cards in a deck, edit a card, stats page.
+
+## Milestone 6 — Ship it
+
+- [ ] **T6.1 Docker and deployment (optional)** — Dockerfile for the API; deploy to Azure Container Apps with a managed PostgreSQL; secrets via environment variables.
+- [ ] **T6.2 README** — screenshots or GIF, architecture diagram, how to run, what I learned, SM-2 explanation.
+
+---
+
+## SM-2 test cases
+
+These expected values are the specification for T2.1. Calculated by hand from the rules in `AGENTS.md`.
+The interval uses the ease factor **before** this review; the ease factor is updated afterwards.
+
+| # | Scenario | Before (reps, interval, ease) | Answer | Expected (reps, interval, ease) |
+|---|---|---|---|---|
+| 1 | New card, first correct answer | 0, 0, 2.5 | Good (4) | 1, 1, 2.5 |
+| 2 | Second correct answer | 1, 1, 2.5 | Good (4) | 2, 6, 2.5 |
+| 3 | Third correct answer | 2, 6, 2.5 | Good (4) | 3, 15, 2.5 |
+| 4 | Easy answer raises ease | 2, 6, 2.5 | Easy (5) | 3, 15, 2.6 |
+| 5 | Hard answer lowers ease | 2, 6, 2.5 | Hard (3) | 3, 15, 2.36 |
+| 6 | Wrong answer resets | 3, 15, 2.5 | Again (1) | 0, 1, 2.5 |
+| 7 | New card, wrong answer | 0, 0, 2.5 | Again (1) | 0, 1, 2.5 |
+| 8 | Ease cannot go below 1.3 | 2, 6, 1.35 | Hard (3) | 3, 8, 1.3 |
+
+Working for the less obvious rows:
+
+- Row 4: ease = 2.5 + 0.1 − 0 = **2.6**.
+- Row 5: ease = 2.5 + 0.1 − 2 × (0.08 + 0.04) = **2.36**.
+- Row 8: interval = round(6 × 1.35 = 8.1) = **8**; ease = 1.35 + 0.1 − 0.24 = 1.21 → floor **1.3**.
+
+**Due date test:** now = `2026-01-01T09:00:00Z`, row 3 → `DueAt` = `2026-01-16T09:00:00Z` (now + 15 days).

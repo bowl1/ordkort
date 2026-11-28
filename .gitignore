@@ -1,0 +1,29 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+*.trx
+coverage*.xml
+
+# IDEs
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Frontend
+node_modules/
+dist/
+frontend/.vite/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+appsettings.*.local.json
+
+# OS
+.DS_Store
+Thumbs.db
