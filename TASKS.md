@@ -8,8 +8,8 @@ Tick the box when the task is merged.
 
 ## Milestone 1 — Project setup and decks
 
-- [ ] **T1.1 Scaffold the solution**
-  - **Status:** implemented and verified on `feat/t1.1-scaffold`; pending review and merge. Build: zero warnings; tests: 5 passed; local `/health`, `/scalar`, and OpenAPI: HTTP 200.
+- [x] **T1.1 Scaffold the solution**
+  - **Status:** verified and integrated into local `main` from `feat/t1.1-scaffold`. Build: zero warnings; tests: 5 passed; local `/health`, `/scalar`, and OpenAPI: HTTP 200.
   - Create `Ordkort.sln`, `src/Ordkort.Api` (ASP.NET Core, Minimal API), `tests/Ordkort.Tests` (xUnit), add packages from `AGENTS.md`.
   - `docker-compose.yml` (postgres:17) and `.env.example`. OpenAPI + Scalar in Development.
   - Add `GET /health` returning 200.
@@ -17,12 +17,12 @@ Tick the box when the task is merged.
   - **Done when:** `dotnet build` has no warnings, `dotnet test` green, `/scalar` opens locally.
 
 - [ ] **T1.2 CI pipeline**
-  - **Status:** workflow configured on `feat/t1.2-ci`; YAML syntax and local Release restore/build/test verified (zero warnings; 5 tests passed). Pending a green GitHub PR check and merge; no remote repository is configured yet.
+  - **Status:** workflow integrated into local `main` from `feat/t1.2-ci`; YAML syntax and local Release restore/build/test verified (zero warnings; 5 tests passed). Still pending a green GitHub PR check; no remote repository is configured yet.
   - `.github/workflows/ci.yml`: on push and pull request → restore, build, test (Testcontainers works on `ubuntu-latest`).
   - **Done when:** the PR for this task shows a green check.
 
-- [ ] **T1.3 Data model and first migration**
-  - **Status:** implemented on `feat/t1.3-data-model`; tests first failed to compile because models/context did not exist, then all 11 tests passed against PostgreSQL 17. Release build: zero warnings; migration matches the model. Pending review and merge.
+- [x] **T1.3 Data model and first migration**
+  - **Status:** integrated into local `main` from `feat/t1.3-data-model`; tests first failed to compile because models/context did not exist, then all 11 tests passed against PostgreSQL 17. Release build: zero warnings; migration matches the model.
   - `Entity` base class, `Deck`, `Card`, `ReviewLog`, `AppDbContext`, indexes from `docs/DESIGN.md`, initial migration.
   - `Card` follows the OOP rules in `AGENTS.md` (`private set`, `Card.CreateNew`, private EF constructor). `ApplySchedule` comes in T2.2.
   - **Tests first:** `PostgresFixture` (Testcontainers); `Migrations_ApplyToEmptyDatabase`; `Card_DuplicateInfinitiveInSameDeck_Throws`.
