@@ -38,7 +38,7 @@ through `ApplySchedule`.
 
 Requirements: .NET 10 SDK, Docker, Node.js 20+
 
-T1.1 provides the API scaffold, `/health`, and development API documentation. Database migrations, vocabulary endpoints, and the frontend are planned in later tasks.
+The API scaffold provides `/health`, development API documentation, and the initial EF Core data model and migration. Vocabulary endpoints and the frontend are planned in later tasks.
 
 Run the current scaffold:
 
@@ -48,22 +48,29 @@ dotnet run --project src/Ordkort.Api
 # http://localhost:5000/scalar
 ```
 
-Planned full setup (available as later tasks are completed):
+To create the local database, copy `.env.example` to `.env`, replace its password placeholder, then run:
 
 ```bash
-cp .env.example .env
 docker compose up -d
-dotnet tool install --global dotnet-ef
+# Set this to match your local .env password; the API does not load .env automatically.
+export ConnectionStrings__Default='Host=localhost;Port=5432;Database=ordkort;Username=ordkort;Password=YOUR_LOCAL_PASSWORD'
+dotnet tool install --global dotnet-ef --version 10.0.15
 dotnet ef database update --project src/Ordkort.Api
 dotnet run --project src/Ordkort.Api      # API docs at /scalar
-
-cd frontend && npm install && npm run dev
 ```
 
-Run the tests (T1.1 tests need no database; later integration tests require Docker):
+The React frontend will be added in milestone 5.
+
+Run the tests with Docker running. Testcontainers starts a separate temporary PostgreSQL instance and resets its database between tests; it does not use the local Compose database:
 
 ```bash
 dotnet test
+```
+
+If Docker Desktop on macOS reports an invalid socket bind mount, run:
+
+```bash
+TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock dotnet test
 ```
 
 ## How SM-2 works

@@ -22,6 +22,7 @@ Tick the box when the task is merged.
   - **Done when:** the PR for this task shows a green check.
 
 - [ ] **T1.3 Data model and first migration**
+  - **Status:** implemented on `feat/t1.3-data-model`; tests first failed to compile because models/context did not exist, then all 11 tests passed against PostgreSQL 17. Release build: zero warnings; migration matches the model. Pending review and merge.
   - `Entity` base class, `Deck`, `Card`, `ReviewLog`, `AppDbContext`, indexes from `docs/DESIGN.md`, initial migration.
   - `Card` follows the OOP rules in `AGENTS.md` (`private set`, `Card.CreateNew`, private EF constructor). `ApplySchedule` comes in T2.2.
   - **Tests first:** `PostgresFixture` (Testcontainers); `Migrations_ApplyToEmptyDatabase`; `Card_DuplicateInfinitiveInSameDeck_Throws`.

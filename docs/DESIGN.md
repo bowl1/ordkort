@@ -127,6 +127,10 @@ public class Card : Entity
 
 三张表：一个卡组有多张单词卡，一张单词卡有多条复习记录。复习状态直接存在单词卡上，查询“今天该复习哪些”只需按 `DueAt` 筛选。
 
+三种实体都继承 `Entity`，因此各表均包含 `Id` 和 `CreatedAt`。删除卡组会级联删除其词卡及复习记录；删除词卡会级联删除其复习记录。
+
+`AppDbContext` 通过 `ConnectionStrings:Default`（环境变量 `ConnectionStrings__Default`）连接 PostgreSQL。T1.3 使用 EF CLI 显式应用迁移；启动时自动迁移和导入留到 T4.1。
+
 **Deck（卡组）**
 
 | 字段 | 类型 | 说明 |
