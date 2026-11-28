@@ -38,7 +38,7 @@ through `ApplySchedule`.
 
 Requirements: .NET 10 SDK, Docker, Node.js 20+
 
-The API scaffold provides `/health`, development API documentation, and the initial EF Core data model and migration. Vocabulary endpoints and the frontend are planned in later tasks.
+The API provides `/health`, development API documentation, the initial EF Core data model and migration, and deck CRUD endpoints at `/api/decks`. Card endpoints and the frontend are planned in later tasks.
 
 Run the current scaffold:
 

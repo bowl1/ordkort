@@ -193,6 +193,14 @@ public class Card : Entity
 | POST | /api/cards/{id}/review | 提交复习结果 |
 | GET | /api/stats | 今日复习数、连续学习天数、待复习总数 |
 
+**卡组接口（T1.4）**
+
+- POST / PUT 请求：`{ "name": "Common verbs", "description": null }`。`name` 必须含非空白字符，保存前去掉首尾空白；`description` 可省略或为 null。PUT 覆盖这两个字段，省略 description 会将其清空。
+- 列表和详情使用相同 DTO：`{ "id": 1, "name": "Common verbs", "description": null, "createdAt": "2026-01-01T09:00:00Z", "dueCount": 0 }`。`dueCount` 为该组 `DueAt <= TimeProvider.GetUtcNow()` 的词卡数；列表按 id 升序，空列表为 `[]`。
+- POST 成功返回 201、DTO 和指向 `/api/decks/{id}` 的 Location；GET / PUT 成功返回 200 和 DTO；DELETE 成功返回 204，无响应体。
+- 无效名称返回 400，不存在的卡组返回 404，均使用 ProblemDetails。PUT 先校验请求，再查询卡组。名称允许重复。
+- `DeckEndpoints` 处理 HTTP 与校验，`DeckService` 访问数据库并投影到 DTO；所有数据库操作异步传递 CancellationToken。接口不返回 EF 实体。
+
 **提交复习：请求**
 
 ```json

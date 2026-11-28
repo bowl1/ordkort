@@ -28,7 +28,8 @@ Tick the box when the task is merged.
   - **Tests first:** `PostgresFixture` (Testcontainers); `Migrations_ApplyToEmptyDatabase`; `Card_DuplicateInfinitiveInSameDeck_Throws`.
   - **Done when:** migration applies to a fresh database; tests green.
 
-- [ ] **T1.4 Deck endpoints**
+- [x] **T1.4 Deck endpoints**
+  - **Status:** squash-merged into local `main` from `feat/t1.4-deck-endpoints`; 16 new API tests first failed against missing routes, then all 27 tests passed against PostgreSQL. Release build: zero warnings. Real HTTP CRUD, Scalar HTML, and OpenAPI routes verified.
   - `GET/POST /api/decks`, `GET/PUT/DELETE /api/decks/{deckId}` with DTO records and ProblemDetails.
   - **Tests first:** create → 201 with Location; get existing → 200; get missing → 404; empty name → 400; delete → 204 then 404.
   - **Done when:** all deck endpoints work in Scalar; tests green.

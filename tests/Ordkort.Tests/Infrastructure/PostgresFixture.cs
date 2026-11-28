@@ -10,6 +10,8 @@ public sealed class PostgresFixture : IAsyncLifetime
         .WithDatabase("ordkort_tests")
         .Build();
 
+    public string ConnectionString => container.GetConnectionString();
+
     public AppDbContext CreateContext() => new(
         new DbContextOptionsBuilder<AppDbContext>()
             .UseNpgsql(container.GetConnectionString())
