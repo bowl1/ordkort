@@ -36,7 +36,8 @@ Tick the box when the task is merged.
 
 ## Milestone 2 — SM-2 scheduling (pure logic, no database)
 
-- [ ] **T2.1 Scheduler**
+- [x] **T2.1 Scheduler**
+  - **Status:** squash-merged into local `main` from `feat/t2.1-sm2-scheduler`; tests first failed to compile before scheduling types existed. All 39 tests pass, including the 8 specification rows, due date, midpoint rounding, repeated Hard minimum, and singleton registration. Release build: zero warnings.
   - `ReviewQuality` enum, `CardState` and `ScheduleResult` records, `IScheduler`, `Sm2Scheduler`. Register `IScheduler` in DI.
   - **Tests first:** one test per row of the SM-2 test-case table below, plus the due-date test. Write them before `Sm2Scheduler` exists.
   - **Done when:** every row passes; `Sm2Scheduler` has no dependency on EF Core or `TimeProvider`.
