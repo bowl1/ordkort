@@ -109,6 +109,8 @@ Frontend has no test framework yet (do not add one without asking). Check each t
   - **Status:** implementation on `feat/t5.1-deck-list`, not merged. CORS tests first produced 3 expected failures and 4 passing denial cases. All 120 backend tests pass; Release build has zero warnings/errors. Frontend build and template Oxlint pass. Isolated HTTP smoke check verified Vite serving, alternate API configuration, CORS and 6 decks / 515 due cards. Browser access host is unavailable: visual/mobile/click-through checks are still pending, so the task remains unchecked.
   - Loading, empty and retry states implemented; frontend has no editing operations or extra UI/state/router/test packages. See frontend/README.md for run instructions and manual checks.
 - [ ] **T5.2 Review screen** — show infinitive → flip to see forms, meanings and example → buttons Again/Hard/Good/Easy (keys 1–4) → next card; "done for today" state.
+  - **Status:** implemented on `feat/t5.2-review-screen` (not merged). Frontend build/lint and warning-free backend build pass; all 120 backend tests pass. No backend API/model changes or new packages. Isolated smoke check invoked the actual frontend API module: 20 + 1 + 0 due-card batches, all four ratings, 21 saved reviews and refreshed deck count, plus HTTP error and request cancellation checks.
+  - Includes synchronous duplicate-submit guard, keyboard mapping, focus handling, failed-save resynchronization without automatic POST retry, batch continuation and count refresh on return. Browser access is still unavailable; flip/keyboard/click-through/mobile checks remain pending, so the task stays unchecked.
 - [ ] **T5.3 Card list and stats** — search fixed cards in a deck and show statistics; no editing.
 
 ## Milestone 6 — Ship it
