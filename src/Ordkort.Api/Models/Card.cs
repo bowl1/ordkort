@@ -1,3 +1,5 @@
+using Ordkort.Api.Scheduling;
+
 namespace Ordkort.Api.Models;
 
 public sealed class Card : Entity
@@ -19,6 +21,19 @@ public sealed class Card : Entity
     public int Repetitions { get; private set; }
     public DateTimeOffset DueAt { get; private set; }
     public ICollection<ReviewLog> ReviewLogs { get; } = new List<ReviewLog>();
+
+    // 调用方传入时间，避免实体依赖系统时钟；恰好到期时也应该可以复习。
+    public bool IsDue(DateTimeOffset now) => DueAt <= now;
+
+    // 排程字段仍是 private set，只通过这个入口一起更新，避免外部只改其中一部分。
+    // 此处只应用算法结果，不重复计算，也不负责保存到数据库。
+    public void ApplySchedule(ScheduleResult result)
+    {
+        EaseFactor = result.EaseFactor;
+        IntervalDays = result.IntervalDays;
+        Repetitions = result.Repetitions;
+        DueAt = result.DueAt;
+    }
 
     public static Card CreateNew(
         int deckId, string infinitive, string present, string past, string pastParticiple,

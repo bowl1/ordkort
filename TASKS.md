@@ -42,7 +42,8 @@ Tick the box when the task is merged.
   - **Tests first:** one test per row of the SM-2 test-case table below, plus the due-date test. Write them before `Sm2Scheduler` exists.
   - **Done when:** every row passes; `Sm2Scheduler` has no dependency on EF Core or `TimeProvider`.
 
-- [ ] **T2.2 Card behaviour**
+- [x] **T2.2 Card behaviour**
+  - **Status:** squash-merged into local `main` from `feat/t2.2-card-behaviour`; tests first failed to compile because ApplySchedule/IsDue were missing, then all 44 tests passed. New tests cover import-time due status, all four schedule fields, and one second before/at/after due time. Release build: zero warnings.
   - `Card.ApplySchedule(ScheduleResult)` and `Card.IsDue(DateTimeOffset now)`.
   - **Tests first:** `CardTests` — new card is due at import time; after `ApplySchedule` the four scheduling fields match the result; `IsDue` is false one second before `DueAt` and true at `DueAt`.
   - **Done when:** tests green; scheduling fields cannot be set from outside `Card`.
