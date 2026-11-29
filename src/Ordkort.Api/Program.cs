@@ -28,6 +28,13 @@ builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
 
+// 开发前端与 API 端口不同，只允许指定来源跨域读取和提交复习。
+// CORS 是 ASP.NET Core 内置功能，不需要新增 NuGet 包。
+builder.Services.AddCors(options => options.AddPolicy("ViteDevelopment", policy =>
+    policy.WithOrigins("http://localhost:5173")
+        .WithMethods("GET", "POST")
+        .WithHeaders("Content-Type")));
+
 var app = builder.Build();
 
 // 启动前准备数据库：先应用迁移，再读取随应用发布的词表。
@@ -52,6 +59,8 @@ app.UseStatusCodePages();
 // 开发环境才暴露 OpenAPI 描述和 Scalar 交互文档页面。
 if (app.Environment.IsDevelopment())
 {
+    // 生产环境不启用此策略，不自动放开跨域来源。
+    app.UseCors("ViteDevelopment");
     app.MapOpenApi();
     app.MapScalarApiReference();
 }

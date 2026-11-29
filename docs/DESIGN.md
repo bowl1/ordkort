@@ -88,6 +88,16 @@ Ordkort/
 
 前端用 React + Vite + TypeScript，放在 `frontend/`，通过 `VITE_API_URL` 访问后端。
 
+**卡组列表（T5.1）：**
+
+- `frontend/src/api/decks.ts` 定义与 DeckResponse 对应的 Deck 接口，并通过原生 fetch 调用 `GET /api/decks`。API 地址默认为 `http://localhost:5000`，可通过 `VITE_API_URL` 覆盖；这些配置是公开的，不存放数据库密码。
+- App 使用 useState 管理卡组、加载状态和错误，useEffect 发起请求。组件卸载或重新请求时取消旧请求，避免旧结果覆盖当前页面。HTTP 非成功状态和网络错误均显示可重试提示。
+- 列表展示名称、description（缺省时显示固定词表说明）和 dueCount；顶部汇总当前列表的卡组数与待复习数。不硬编码卡组数量，不计算尚未提供的词卡总数，不提供新增、编辑或删除按钮。
+- 提供加载中、空列表、失败重试状态；桌面两列、窄屏一列，标题和状态具有语义标签。此任务卡组为展示卡片，选择卡组和翻卡复习留给 T5.2。
+- Vite 开发服务器固定 `localhost:5173` 并启用 strictPort，端口被占用时不静默换端口。后端只在 Development 启用 CORS 策略，精确允许 `http://localhost:5173`、GET/POST 和 Content-Type，不允许跨域凭据；Production 不发送此策略的允许头。没有更改业务 API 或数据库模型。
+- 使用官方 React/TypeScript 模板的基础依赖和 Oxlint；不添加前端测试框架、路由或状态管理库。验证命令为 npm run build / npm run lint；CORS 使用 WebApplicationFactory 测试允许来源、其他来源和生产环境，以及 GET/JSON POST 预检。
+
+
 ## 面向对象设计
 
 只用面试中讲得清楚、真正有用的几处，不为了用而用。
