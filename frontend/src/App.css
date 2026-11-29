@@ -1,0 +1,56 @@
+.app-shell { width: min(1080px, calc(100% - 64px)); margin: 0 auto; }
+.site-header { display: flex; align-items: center; justify-content: space-between; padding: 28px 0; border-bottom: 1px solid #dce1d6; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font-size: 23px; font-weight: 650; letter-spacing: -.7px; }
+.brand-mark { display: grid; place-items: center; background: #245846; color: #fffef8; width: 44px; height: 44px; border-radius: 12px; font: 32px Georgia, serif; padding-bottom: 6px; }
+.brand-caption { display: block; font-size: 10px; color: #627064; letter-spacing: 2px; font-weight: 400; }
+.header-note { font-size: 12px; color: #677568; letter-spacing: 1px; }
+.intro { display: grid; grid-template-columns: 1fr 300px; gap: 60px; align-items: center; padding: 62px 0 56px; }
+.eyebrow { color: #647466; letter-spacing: 2px; font-size: 10px; font-weight: 650; margin-bottom: 16px; }
+h1 { font-size: clamp(32px, 4vw, 46px); letter-spacing: -1px; font-weight: 650; line-height: 1.4; }
+.intro-text { color: #657268; margin-top: 20px; font-size: 14px; }
+.daily-note { background: #e9eddf; border-radius: 4px 28px 4px 4px; padding: 26px 28px; }
+.note-label { color: #647155; font-size: 10px; letter-spacing: 2px; }
+.daily-note p { font-size: 16px; line-height: 1.9; margin-top: 16px; }
+.daily-note strong { font-weight: 550; }
+.note-line { display: block; width: 35px; height: 2px; background: #85946c; margin: 20px 0 10px; }
+.note-caption { color: #647155; font-size: 11px; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 18px; padding-bottom: 22px; }
+.section-heading .eyebrow { margin-bottom: 4px; }
+h2 { font-size: 24px; font-weight: 600; letter-spacing: -.5px; }
+.collection-summary { font-size: 12px; color: #657268; }
+.collection-summary span { color: #a1aa9b; padding: 0 10px; }
+.collection-summary strong { color: #245846; font-weight: 550; }
+/* Grid 自动换行：桌面两列，窄屏一列，避免卡片内容横向溢出。 */
+.deck-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; list-style: none; padding: 0; margin: 0; }
+.deck-card { background: #fffefb; border: 1px solid #dce1d6; border-radius: 12px; padding: 24px 26px 20px; height: 100%; }
+.card-topline { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.card-label { color: #75816e; font-size: 9px; letter-spacing: 2px; }
+.card-number { color: #8b967b; font: italic 22px Georgia, serif; }
+.deck-card h3 { font-size: 21px; line-height: 1.4; font-weight: 550; overflow-wrap: anywhere; }
+.card-description { color: #69756a; font-size: 12px; margin-top: 8px; overflow-wrap: anywhere; }
+.card-footer { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 23px; padding-top: 15px; border-top: 1px solid #eceee5; }
+.due-badge { display: inline-flex; align-items: center; gap: 7px; color: #305b49; background: #edf2e8; border-radius: 5px; font-size: 11px; padding: 5px 9px; }
+.badge-dot { width: 5px; height: 5px; background: #477956; border-radius: 50%; }
+.due-badge.is-clear { background: #f0f0e9; color: #65705e; }
+.is-clear .badge-dot { background: #7b886e; }
+.card-caption { font-size: 10px; color: #778071; }
+.message-panel { border: 1px solid #dce1d6; border-radius: 12px; padding: 44px 24px; text-align: center; background: #fffefb; color: #657268; }
+.message-panel h3 { font-size: 18px; color: #273c34; font-weight: 550; }
+.message-panel p { margin-top: 8px; font-size: 13px; }
+.loading-dot { display: inline-block; margin-right: 10px; width: 8px; height: 8px; background: #477956; border-radius: 50%; }
+.retry-button { background: #245846; color: #fff; border: 0; border-radius: 7px; padding: 9px 22px; margin-top: 22px; font-size: 13px; }
+.retry-button:hover { background: #1a4434; }
+.site-footer { display: flex; justify-content: space-between; border-top: 1px solid #dce1d6; margin-top: 40px; padding: 22px 0 30px; font-size: 11px; color: #6e796b; }
+.site-footer span:last-child { font: italic 14px Georgia, serif; }
+@media (max-width: 680px) {
+  .app-shell { width: calc(100% - 36px); }
+  .site-header { padding: 20px 0; }
+  .header-note { display: none; }
+  .intro { grid-template-columns: 1fr; gap: 26px; padding: 36px 0; }
+  .daily-note { padding: 20px 24px; }
+  .daily-note p { margin-top: 8px; }
+  .note-line { margin-top: 12px; }
+  .deck-grid { grid-template-columns: 1fr; }
+  .deck-card { padding: 20px; }
+  .section-heading { align-items: start; flex-direction: column; gap: 8px; }
+}

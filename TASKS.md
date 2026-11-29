@@ -106,6 +106,8 @@ Tick the box when the task is merged.
 Frontend has no test framework yet (do not add one without asking). Check each task with `npm run build`, `npm run lint` and by clicking through it.
 
 - [ ] **T5.1 Scaffold and deck list** — Vite app in `frontend/`, typed API client using `VITE_API_URL`, page listing decks with due counts.
+  - **Status:** implementation on `feat/t5.1-deck-list`, not merged. CORS tests first produced 3 expected failures and 4 passing denial cases. All 120 backend tests pass; Release build has zero warnings/errors. Frontend build and template Oxlint pass. Isolated HTTP smoke check verified Vite serving, alternate API configuration, CORS and 6 decks / 515 due cards. Browser access host is unavailable: visual/mobile/click-through checks are still pending, so the task remains unchecked.
+  - Loading, empty and retry states implemented; frontend has no editing operations or extra UI/state/router/test packages. See frontend/README.md for run instructions and manual checks.
 - [ ] **T5.2 Review screen** — show infinitive → flip to see forms, meanings and example → buttons Again/Hard/Good/Easy (keys 1–4) → next card; "done for today" state.
 - [ ] **T5.3 Card list and stats** — search fixed cards in a deck and show statistics; no editing.
 
