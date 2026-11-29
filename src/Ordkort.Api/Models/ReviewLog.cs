@@ -1,5 +1,6 @@
 namespace Ordkort.Api.Models;
 
+// 每次复习保留一条历史记录，保存当时的评分和计算结果，供统计使用。
 public sealed class ReviewLog : Entity
 {
     public int CardId { get; init; }

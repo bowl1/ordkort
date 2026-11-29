@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Ordkort.Api.Data;
 
+// 为已有词卡补空白学习内容，与首次创建词卡的 SeedData 分工不同。
 public sealed class LearningContentEnricher(AppDbContext db, ILogger<LearningContentEnricher> logger)
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
@@ -13,6 +14,7 @@ public sealed class LearningContentEnricher(AppDbContext db, ILogger<LearningCon
         if (document.RootElement.ValueKind != JsonValueKind.Array)
             throw new JsonException("Learning content must be a JSON array.");
 
+        // 先建立联合键索引，遍历词卡时可以直接查找对应的源条目。
         var entries = new Dictionary<(int Rank, string Infinitive), LearningEntry>();
         foreach (var element in document.RootElement.EnumerateArray())
         {
@@ -55,6 +57,7 @@ public sealed class LearningContentEnricher(AppDbContext db, ILogger<LearningCon
         return updated;
     }
 
+    // null、空字符串和纯空白都视为缺失；非空用户内容原样保留。
     private static string? FillBlank(string? current, string? incoming) =>
         string.IsNullOrWhiteSpace(current) && !string.IsNullOrWhiteSpace(incoming) ? incoming.Trim() : current;
 

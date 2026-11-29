@@ -2,6 +2,7 @@ using Ordkort.Api.Scheduling;
 
 namespace Ordkort.Tests.Scheduling;
 
+// 直接调用纯算法，与规范中手算的期望值比较，不依赖数据库或真实时钟。
 public sealed class Sm2SchedulerTests
 {
     // 与 TASKS.md 的日期测试保持一致，避免测试依赖系统当前时间。

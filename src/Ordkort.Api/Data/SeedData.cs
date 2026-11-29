@@ -4,6 +4,7 @@ using Ordkort.Api.Models;
 
 namespace Ordkort.Api.Data;
 
+// 负责首次导入：校验 JSON、按编号分组，并一次性保存卡组和新卡。
 public sealed class SeedData(AppDbContext db, TimeProvider timeProvider, ILogger<SeedData> logger)
 {
     private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);

@@ -98,6 +98,7 @@ public static class CardEndpoints
         !string.IsNullOrWhiteSpace(request.PastParticiple) &&
         !string.IsNullOrWhiteSpace(request.MeaningEn) &&
         !string.IsNullOrWhiteSpace(request.MeaningZh) && request.FrequencyRank > 0 &&
+        // 录音地址可选；提供时必须使用绝对 HTTPS URL，避免接受其他协议。
         (string.IsNullOrWhiteSpace(request.AudioUrl) ||
             Uri.TryCreate(request.AudioUrl.Trim(), UriKind.Absolute, out var audioUri) && audioUri.Scheme == Uri.UriSchemeHttps);
 

@@ -80,6 +80,12 @@ Tick the box when the task is merged.
   - **Tests first:** complete bundled data; import and API round-trip; idempotent/non-destructive backfill; legacy migration upgrade; pronunciation language and valid audio URLs.
   - **Done when:** all 515 entries enriched; build has no warnings; all tests pass; sources and API/model changes documented.
 
+- [x] **T4.1b Code comments**
+  - **Status:** completed on `feat/t4.1b-code-comments` (not merged), based on the existing T4.1a branch. Added concise Chinese comments throughout handwritten application/test code; retained existing scheduler and DTO explanations. Verified C# changes contain comments only. Build: zero warnings/errors; all 127 tests passed.
+  - Add short Chinese comments explaining application/test responsibilities and key .NET patterns.
+  - Keep existing clear comments; exclude generated migration code; change no executable code.
+  - **Validation:** existing tests and warning-free build; no new behaviour tests needed for comments only.
+
 - [ ] **T4.2 Stats endpoint**
   - `GET /api/stats` (fields as in `docs/DESIGN.md`).
   - **Tests first (FakeTimeProvider):** counts for due today, reviewed today and total cards match seeded data.

@@ -12,6 +12,7 @@ using Ordkort.Tests.Infrastructure;
 
 namespace Ordkort.Tests.Api;
 
+// 验证词卡接口的内容保存、搜索、冲突响应，以及编辑不会改变复习进度。
 public sealed class CardEndpointTests(PostgresFixture postgres)
     : IClassFixture<PostgresFixture>, IAsyncLifetime
 {
@@ -19,12 +20,14 @@ public sealed class CardEndpointTests(PostgresFixture postgres)
     private WebApplicationFactory<Program> factory = null!;
     private HttpClient client = null!;
 
+    // IAsyncLifetime 在每个测试前执行：清库、替换配置，然后创建测试客户端。
     public async Task InitializeAsync()
     {
         // 每项测试重建临时数据库，避免重复词卡或复习状态影响其他测试。
         await postgres.ResetAsync();
         factory = new ApiFactory().WithWebHostBuilder(builder =>
         {
+            // 接口连接到 fixture 的临时数据库，而不是 appsettings 中的本地数据库。
             builder.ConfigureAppConfiguration((_, configuration) =>
                 configuration.AddInMemoryCollection(new Dictionary<string, string?>
                 {
@@ -32,6 +35,7 @@ public sealed class CardEndpointTests(PostgresFixture postgres)
                 }));
             builder.ConfigureServices(services =>
             {
+                // 替换生产时钟，保证到期判断和日志时间可预测。
                 services.RemoveAll<TimeProvider>();
                 services.AddSingleton<TimeProvider>(time);
             });
@@ -39,6 +43,7 @@ public sealed class CardEndpointTests(PostgresFixture postgres)
         client = factory.CreateClient();
     }
 
+    // 每个测试结束后释放客户端和测试应用，避免资源留到下一次测试。
     public async Task DisposeAsync()
     {
         client?.Dispose();
@@ -342,6 +347,7 @@ public sealed class CardEndpointTests(PostgresFixture postgres)
         return await response.Content.ReadFromJsonAsync<JsonElement>();
     }
 
+    // 先提供一份合法请求，再由各测试修改特定字段，隔离要验证的失败原因。
     private static Dictionary<string, object?> ValidRequest(string infinitive = "gå", string en = "to walk", string zh = "走") => new()
     {
         ["infinitive"] = infinitive, ["present"] = "går", ["past"] = "gik", ["pastParticiple"] = "gået",

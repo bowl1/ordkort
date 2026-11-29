@@ -9,11 +9,13 @@ using Ordkort.Tests.Infrastructure;
 
 namespace Ordkort.Tests.Data;
 
+// 验证首次导入的分组、初始排程、无效条目跳过和重复运行保护。
 public sealed class SeedDataTests(PostgresFixture postgres)
     : IClassFixture<PostgresFixture>, IAsyncLifetime
 {
     private readonly FakeTimeProvider time = new(new DateTimeOffset(2026, 1, 1, 9, 0, 0, TimeSpan.Zero));
 
+    // 每个测试都从干净的数据库开始；类级 fixture 只共享容器，不共享测试数据。
     public Task InitializeAsync() => postgres.ResetAsync();
     public Task DisposeAsync() => Task.CompletedTask;
 
@@ -168,6 +170,7 @@ public sealed class SeedDataTests(PostgresFixture postgres)
 
     private static MemoryStream JsonStream<T>(T data) => new(JsonSerializer.SerializeToUtf8Bytes(data));
 
+    // 收集导入警告，测试可据此确认无效条目被报告，而不是静默丢弃。
     private sealed class TestLogger : ILogger<SeedData>
     {
         public List<string> Warnings { get; } = [];

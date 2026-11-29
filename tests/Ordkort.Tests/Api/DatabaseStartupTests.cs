@@ -7,6 +7,7 @@ using Ordkort.Tests.Infrastructure;
 
 namespace Ordkort.Tests.Api;
 
+// 开启真实启动初始化，验证自动迁移、完整词表导入和重复启动幂等性。
 public sealed class DatabaseStartupTests(PostgresFixture postgres) : IClassFixture<PostgresFixture>
 {
     [Fact]
@@ -15,6 +16,7 @@ public sealed class DatabaseStartupTests(PostgresFixture postgres) : IClassFixtu
         await using (var db = postgres.CreateContext()) await db.Database.EnsureDeletedAsync();
 
         // 此测试显式开启启动导入，其他接口测试仍由各自 fixture 控制数据库内容。
+        // 同一数据库启动两次，验证第二次不会重复插入卡组或词卡。
         for (var startup = 0; startup < 2; startup++)
         {
             await using var factory = new ApiFactory().WithWebHostBuilder(builder =>

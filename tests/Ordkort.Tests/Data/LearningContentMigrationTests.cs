@@ -5,6 +5,7 @@ using Ordkort.Tests.Infrastructure;
 
 namespace Ordkort.Tests.Data;
 
+// 先建立旧版数据库再升级，确认新增列不会破坏已有内容和复习状态。
 public sealed class LearningContentMigrationTests(PostgresFixture postgres) : IClassFixture<PostgresFixture>
 {
     [Fact]

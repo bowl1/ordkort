@@ -13,6 +13,7 @@ using Ordkort.Tests.Infrastructure;
 
 namespace Ordkort.Tests.Api;
 
+// 从 HTTP 入口验证评分校验、复习状态和日志保存，以及到期列表的变化。
 public sealed class ReviewEndpointTests(PostgresFixture postgres)
     : IClassFixture<PostgresFixture>, IAsyncLifetime
 {
@@ -20,11 +21,13 @@ public sealed class ReviewEndpointTests(PostgresFixture postgres)
     private WebApplicationFactory<Program> factory = null!;
     private HttpClient client = null!;
 
+    // IAsyncLifetime 在每个测试前执行：清库、替换配置，然后创建测试客户端。
     public async Task InitializeAsync()
     {
         await postgres.ResetAsync();
         factory = new ApiFactory().WithWebHostBuilder(builder =>
         {
+            // 接口连接到 fixture 的临时数据库，而不是 appsettings 中的本地数据库。
             builder.ConfigureAppConfiguration((_, configuration) =>
                 configuration.AddInMemoryCollection(new Dictionary<string, string?>
                 {
@@ -32,6 +35,7 @@ public sealed class ReviewEndpointTests(PostgresFixture postgres)
                 }));
             builder.ConfigureServices(services =>
             {
+                // 替换生产时钟，保证到期判断和日志时间可预测。
                 services.RemoveAll<TimeProvider>();
                 services.AddSingleton<TimeProvider>(time);
             });
@@ -39,6 +43,7 @@ public sealed class ReviewEndpointTests(PostgresFixture postgres)
         client = factory.CreateClient();
     }
 
+    // 每个测试结束后释放客户端和测试应用，避免资源留到下一次测试。
     public async Task DisposeAsync()
     {
         client?.Dispose();

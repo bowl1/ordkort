@@ -9,11 +9,13 @@ using Ordkort.Tests.Infrastructure;
 
 namespace Ordkort.Tests.Services;
 
+// 单独验证复习服务的协调逻辑：调用算法、保存词卡和日志、失败时回滚。
 public sealed class ReviewServiceTests(PostgresFixture postgres)
     : IClassFixture<PostgresFixture>, IAsyncLifetime
 {
     private readonly FakeTimeProvider time = new(new DateTimeOffset(2026, 1, 1, 9, 0, 0, TimeSpan.Zero));
 
+    // 每个测试都从干净的数据库开始；类级 fixture 只共享容器，不共享测试数据。
     public Task InitializeAsync() => postgres.ResetAsync();
     public Task DisposeAsync() => Task.CompletedTask;
 
@@ -113,6 +115,7 @@ public sealed class ReviewServiceTests(PostgresFixture postgres)
         return card.Id;
     }
 
+    // 测试替身：记录服务传来的参数并返回固定计划，将流程测试与算法测试分开。
     private sealed class RecordingScheduler(ScheduleResult result) : IScheduler
     {
         public CardState? State { get; private set; }
@@ -130,6 +133,7 @@ public sealed class ReviewServiceTests(PostgresFixture postgres)
         }
     }
 
+    // EF 拦截器只统计保存次数，检查一次复习是否只提交一次数据库保存。
     private sealed class SaveCounter : SaveChangesInterceptor
     {
         public int Count { get; private set; }

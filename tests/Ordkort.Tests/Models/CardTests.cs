@@ -4,6 +4,7 @@ using Ordkort.Api.Scheduling;
 
 namespace Ordkort.Tests.Models;
 
+// 纯实体测试，不启动数据库：验证新卡默认值、排程更新和到期判断。
 public sealed class CardTests
 {
     [Fact]

@@ -4,6 +4,7 @@ using Ordkort.Tests.Infrastructure;
 
 namespace Ordkort.Tests.Scheduling;
 
+// 检查依赖注入配置，确认 IScheduler 解析为同一个 SM-2 单例。
 public sealed class SchedulerRegistrationTests
 {
     [Fact]

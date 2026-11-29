@@ -4,8 +4,10 @@ using Ordkort.Tests.Infrastructure;
 
 namespace Ordkort.Tests.Api;
 
+// 分别在开发和生产环境启动应用，验证文档路由只在开发环境开放。
 public sealed class ApiDocumentationTests
 {
+    // Theory 按每条 InlineData 各运行一次，复用同一套测试步骤。
     [Theory]
     [InlineData("/openapi/v1.json", "application/json")]
     [InlineData("/scalar/v1", "text/html")]

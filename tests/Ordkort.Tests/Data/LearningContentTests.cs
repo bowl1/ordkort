@@ -9,11 +9,13 @@ using Ordkort.Tests.Infrastructure;
 
 namespace Ordkort.Tests.Data;
 
+// 验证学习数据完整性和补全规则，重点防止覆盖手工内容或错配例句翻译。
 public sealed class LearningContentTests(PostgresFixture postgres)
     : IClassFixture<PostgresFixture>, IAsyncLifetime
 {
     private readonly FakeTimeProvider time = new(new DateTimeOffset(2026, 1, 1, 9, 0, 0, TimeSpan.Zero));
 
+    // 每个测试都从干净的数据库开始；类级 fixture 只共享容器，不共享测试数据。
     public Task InitializeAsync() => postgres.ResetAsync();
     public Task DisposeAsync() => Task.CompletedTask;
 
@@ -44,6 +46,7 @@ public sealed class LearningContentTests(PostgresFixture postgres)
 
         await seed.ImportAsync(data, CancellationToken.None);
 
+        // 清除内存跟踪后重新查询，确保断言检查的是已保存的数据。
         db.ChangeTracker.Clear();
         var card = await db.Cards.SingleAsync();
         Assert.Equal("Jeg accepterer dit forslag.", card.Example);

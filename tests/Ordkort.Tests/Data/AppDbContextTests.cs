@@ -5,11 +5,13 @@ using Ordkort.Tests.Infrastructure;
 
 namespace Ordkort.Tests.Data;
 
+// 直接访问 PostgreSQL，验证迁移、唯一约束、实体关联和级联删除。
 public sealed class AppDbContextTests(PostgresFixture fixture)
     : IClassFixture<PostgresFixture>, IAsyncLifetime
 {
     private static readonly DateTimeOffset Now = new(2026, 1, 1, 9, 0, 0, TimeSpan.Zero);
 
+    // 每个测试都从干净的数据库开始；类级 fixture 只共享容器，不共享测试数据。
     public Task InitializeAsync() => fixture.ResetAsync();
     public Task DisposeAsync() => Task.CompletedTask;
 

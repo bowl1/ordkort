@@ -5,11 +5,15 @@ using Ordkort.Api.Services;
 using Ordkort.Api.Scheduling;
 using Scalar.AspNetCore;
 
+// 创建应用构建器，默认读取 appsettings.json、环境变量和命令行配置。
 var builder = WebApplication.CreateBuilder(args);
 
+// 注册接口文档和统一错误格式；注册服务后，框架才能注入这些依赖。
 builder.Services.AddOpenApi();
 builder.Services.AddProblemDetails();
+// 请求体或参数绑定失败时返回 400，避免在开发环境把它变成抛异常。
 builder.Services.Configure<RouteHandlerOptions>(options => options.ThrowOnBadRequest = false);
+// Scoped 服务在每个请求作用域内共享实例，适合配合有状态的 DbContext。
 builder.Services.AddScoped<DeckService>();
 builder.Services.AddScoped<CardService>();
 builder.Services.AddScoped<ReviewService>();
@@ -17,7 +21,9 @@ builder.Services.AddScoped<SeedData>();
 builder.Services.AddScoped<LearningContentEnricher>();
 // 排程器没有可变状态，整个应用可共享一个实例；服务通过 IScheduler 使用它。
 builder.Services.AddSingleton<IScheduler, Sm2Scheduler>();
+// 生产环境读取系统时钟；测试可替换为 FakeTimeProvider，控制时间推进。
 builder.Services.AddSingleton(TimeProvider.System);
+// 从配置读取连接字符串，并使用 PostgreSQL 的 EF Core 提供程序。
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
 
@@ -27,6 +33,7 @@ var app = builder.Build();
 // 测试可关闭这段初始化，由 fixture 自行控制数据库内容。
 if (app.Configuration.GetValue("SeedData:Enabled", true))
 {
+    // 启动阶段没有 HTTP 请求，手动创建作用域来获取并释放 DbContext 等依赖。
     await using var scope = app.Services.CreateAsyncScope();
     var cancellationToken = app.Lifetime.ApplicationStopping;
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
@@ -38,20 +45,24 @@ if (app.Configuration.GetValue("SeedData:Enabled", true))
     await scope.ServiceProvider.GetRequiredService<LearningContentEnricher>().EnrichAsync(data, cancellationToken);
 }
 
+// 为尚无响应体的错误状态补充内容；配合 AddProblemDetails 输出统一错误格式。
 app.UseStatusCodePages();
 
+// 开发环境才暴露 OpenAPI 描述和 Scalar 交互文档页面。
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
     app.MapScalarApiReference();
 }
 
+// 健康检查只确认应用能响应请求；业务路由按模块集中注册。
 app.MapGet("/health", () => Results.Ok());
 app.MapDeckEndpoints();
 app.MapCardEndpoints();
 app.MapReviewEndpoints();
 
+// 启动请求处理，应用会持续运行直到收到停止信号。
 app.Run();
 
-// WebApplicationFactory uses this entry point to start the API in tests.
+// 公开入口类型，让 WebApplicationFactory<Program> 可以在测试中启动本应用。
 public partial class Program;

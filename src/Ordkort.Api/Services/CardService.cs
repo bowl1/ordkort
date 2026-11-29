@@ -6,6 +6,7 @@ using Ordkort.Api.Models;
 
 namespace Ordkort.Api.Services;
 
+// 负责词卡的查询和保存；通过构造函数注入数据库上下文与可替换时钟。
 public sealed class CardService(AppDbContext db, TimeProvider timeProvider)
 {
     // null 表示卡组不存在；空列表表示卡组存在，但没有匹配的词卡。
@@ -119,6 +120,7 @@ public sealed class CardService(AppDbContext db, TimeProvider timeProvider)
         }
     }
 
+    // 显式列出响应字段，避免把导航关系和数据库内部细节序列化给客户端。
     private static CardResponse ToResponse(Card card) => new(
         card.Id, card.DeckId, card.Infinitive, card.Present, card.Past, card.PastParticiple,
         card.MeaningEn, card.MeaningZh, card.Example, card.FrequencyRank,

@@ -4,6 +4,7 @@ using Ordkort.Api.Services;
 
 namespace Ordkort.Api.Endpoints;
 
+// 接收复习评分并委托服务处理；排程算法和保存操作不放在接口中。
 public static class ReviewEndpoints
 {
     public static void MapReviewEndpoints(this IEndpointRouteBuilder endpoints)
