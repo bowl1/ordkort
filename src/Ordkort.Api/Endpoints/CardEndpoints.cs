@@ -23,6 +23,12 @@ public static class CardEndpoints
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status409Conflict);
 
+        // 到期列表属于卡组，与 /cards 列表并列；省略 limit 时默认取 20 张。
+        endpoints.MapGet("/api/decks/{deckId:int}/due", GetDueAsync).WithTags("Cards")
+            .Produces<List<CardResponse>>()
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
         var cards = endpoints.MapGroup("/api/cards").WithTags("Cards");
         // PUT /api/cards/{id}：更新词汇内容，返回 200 和更新后的 DTO。
         cards.MapPut("/{id:int}", UpdateAsync)
@@ -42,6 +48,20 @@ public static class CardEndpoints
     {
         var cards = await service.ListAsync(deckId, search, cancellationToken);
         // null 表示卡组不存在；空列表则是合法结果，返回 200 和 []。
+        return cards is null ? NotFound("Deck") : Results.Ok(cards);
+    }
+
+    // limit 来自查询字符串；非整数或超出 int 范围的输入由框架返回 400。
+    private static async Task<IResult> GetDueAsync(
+        int deckId, CardService service, CancellationToken cancellationToken, int limit = 20)
+    {
+        // 参数无效时立即返回，不让无效数量进入数据库查询。
+        if (limit <= 0)
+            return Results.Problem(statusCode: StatusCodes.Status400BadRequest,
+                title: "Invalid limit", detail: "limit must be a positive integer.");
+
+        var cards = await service.GetDueAsync(deckId, limit, cancellationToken);
+        // null 表示卡组不存在；没有到期词卡则正常返回 200 和空数组。
         return cards is null ? NotFound("Deck") : Results.Ok(cards);
     }
 

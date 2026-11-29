@@ -55,7 +55,8 @@ Tick the box when the task is merged.
   - `GET/POST /api/decks/{deckId}/cards` (`?search=` on infinitive and meanings), `PUT/DELETE /api/cards/{id}`.
   - **Tests first:** create → 201; duplicate infinitive in same deck → 409; same infinitive in another deck → 201; search finds by Danish and by English; unknown deck → 404.
 
-- [ ] **T3.2 Due cards**
+- [x] **T3.2 Due cards**
+  - **Status:** squash-merged into local `main` from `feat/t3.2-due-cards`; 12 new cases first produced 11 missing-route failures and 1 passing not-found check. All 83 tests now pass against PostgreSQL; Release build: zero warnings. Covers deck isolation, due-time boundaries, ordering/ties, default/explicit limits, invalid limits, and advancing FakeTimeProvider.
   - `GET /api/decks/{deckId}/due?limit=20` — cards with `DueAt <= now`, oldest first.
   - **Tests first (FakeTimeProvider):** returns only due cards; ordered by `DueAt`; respects `limit`; a card becomes due after time is advanced.
 

@@ -31,6 +31,25 @@ public sealed class CardService(AppDbContext db, TimeProvider timeProvider)
         return cards.Select(ToResponse).ToList();
     }
 
+    public async Task<List<CardResponse>?> GetDueAsync(
+        int deckId, int limit, CancellationToken cancellationToken)
+    {
+        if (!await db.Decks.AnyAsync(d => d.Id == deckId, cancellationToken)) return null;
+
+        // 一次请求只读取一次时钟，所有词卡按同一时刻判断；恰好到期也应返回。
+        var now = timeProvider.GetUtcNow();
+        var cards = await db.Cards.AsNoTracking()
+            .Where(c => c.DeckId == deckId && c.DueAt <= now)
+            .OrderBy(c => c.DueAt)
+            .ThenBy(c => c.Id)
+            .Take(limit)
+            .ToListAsync(cancellationToken);
+
+        // Where / OrderBy / Take 都在 ToListAsync 之前，由数据库筛选、排序和限量。
+        // 只读查询不追踪实体，也不修改词卡的排程状态。
+        return cards.Select(ToResponse).ToList();
+    }
+
     public async Task<CardWriteResult> CreateAsync(
         int deckId, SaveCardRequest request, CancellationToken cancellationToken)
     {
