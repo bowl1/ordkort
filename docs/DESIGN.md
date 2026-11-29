@@ -196,7 +196,17 @@ public class Card : Entity
 | DELETE | /api/cards/{id} | 删除单词卡 |
 | GET | /api/decks/{deckId}/due?limit=20 | 今天待复习的卡，按 DueAt 从早到晚 |
 | POST | /api/cards/{id}/review | 提交复习结果 |
-| GET | /api/stats | 今日复习数、连续学习天数、待复习总数 |
+| GET | /api/stats | 词卡总数、当前待复习数、今日复习次数、连续学习天数 |
+
+**统计接口（T4.2）**
+
+- `GET /api/stats` 返回 200 和 `{ "totalCards": 515, "dueCount": 510, "reviewedToday": 5, "streakDays": 3 }`，统计全部卡组；空数据库四项均为 0。
+- `totalCards` 是当前词卡总数；`dueCount` 是 `DueAt <= now` 的词卡数，包含逾期和恰好到期的卡，不包含今天晚些时候才到期的卡。
+- `reviewedToday` 是 UTC 今日零点起至 now（含）的 ReviewLog 条数。同一卡片多次复习分别计数，不是去重词卡数；未来日志不计入统计。
+- `streakDays` 按有复习记录的 UTC 日期去重后计算。今天有复习时从今天向前连续计数；今天还未复习时从昨天向前计数。缺一天即中断；今天和昨天均无复习时为 0。未来日志不计入，也不延续天数。
+- StatsService 每次请求只读取一次注入的 TimeProvider，所有统计共享同一 now；只读数据库，不修改排程或日志。日期按 UTC 处理，不依赖服务器本地时区。
+- 连续天数来自当前保留的 ReviewLog；删除卡片或卡组会级联删除相关日志，因此统计也随之改变。多次查询不承诺并发写入期间的事务快照一致性。
+- 使用 StatsResponse record 返回四个整数，不返回 EF 实体；StatsEndpoints 只调用服务并返回 HTTP 响应。不增加数据库表或列，不需要新迁移。
 
 **卡组接口（T1.4）**
 

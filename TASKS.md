@@ -86,9 +86,11 @@ Tick the box when the task is merged.
   - Keep existing clear comments; exclude generated migration code; change no executable code.
   - **Validation:** existing tests and warning-free build; no new behaviour tests needed for comments only.
 
-- [ ] **T4.2 Stats endpoint**
+- [x] **T4.2 Stats endpoint**
+  - **Status:** implemented on `feat/t4.2-stats` (not merged), based on the current T4.1b branch. All 12 new API tests first failed with 404 before implementation. All 139 tests now pass against PostgreSQL, including statistics with a Europe/Copenhagen session time zone; Release build: zero warnings/errors. Covers empty data, cross-deck counts, due boundaries, repeated reviews, UTC midnight, streak gaps and future-log exclusion.
   - `GET /api/stats` (fields as in `docs/DESIGN.md`).
-  - **Tests first (FakeTimeProvider):** counts for due today, reviewed today and total cards match seeded data.
+  - **Tests first (FakeTimeProvider):** total cards, currently due cards, UTC daily review-log counts, and UTC streak match seeded data; cover midnight, repeated reviews, missing days and future logs.
+  - **Contract:** all four fields retained; daily counts and streak use UTC, and an unfinished today can continue yesterday's streak.
 
 ## Milestone 5 — Frontend (React + Vite + TypeScript)
 

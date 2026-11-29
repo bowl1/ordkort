@@ -17,6 +17,7 @@ builder.Services.Configure<RouteHandlerOptions>(options => options.ThrowOnBadReq
 builder.Services.AddScoped<DeckService>();
 builder.Services.AddScoped<CardService>();
 builder.Services.AddScoped<ReviewService>();
+builder.Services.AddScoped<StatsService>();
 builder.Services.AddScoped<SeedData>();
 builder.Services.AddScoped<LearningContentEnricher>();
 // 排程器没有可变状态，整个应用可共享一个实例；服务通过 IScheduler 使用它。
@@ -60,6 +61,7 @@ app.MapGet("/health", () => Results.Ok());
 app.MapDeckEndpoints();
 app.MapCardEndpoints();
 app.MapReviewEndpoints();
+app.MapStatsEndpoints();
 
 // 启动请求处理，应用会持续运行直到收到停止信号。
 app.Run();
