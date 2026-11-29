@@ -38,7 +38,9 @@ through `ApplySchedule`.
 
 Requirements: .NET 10 SDK, Docker, Node.js 20+
 
-The API provides `/health`, development API documentation, the initial EF Core data model and migration, deck CRUD endpoints at `/api/decks`, card CRUD/search endpoints, and due-card queries at `/api/decks/{deckId}/due?limit=20`. Reviews can be submitted to `POST /api/cards/{id}/review` with `{ "quality": 4 }`; the API applies SM-2 and records the review atomically. The frontend is planned in milestone 5.
+The API provides `/health`, development API documentation, the initial EF Core data model and migration, read-only deck endpoints at `/api/decks`, read-only card listing/search endpoints, and due-card queries at `/api/decks/{deckId}/due?limit=20`. Reviews can be submitted to `POST /api/cards/{id}/review` with `{ "quality": 4 }`; the API applies SM-2 and records the review atomically. Global statistics are available at `GET /api/stats`. The frontend is planned in milestone 5.
+
+The app uses a fixed 515-entry vocabulary: users can browse, search, review and view statistics. Deck/card creation, editing and deletion are removed. Existing databases and review progress are preserved; no reset or new migration is needed. The only business write endpoint is review submission.
 
 Set up the local database once:
 
@@ -56,7 +58,7 @@ dotnet run --project src/Ordkort.Api
 # http://localhost:5000/scalar
 ```
 
-Startup applies migrations and imports the bundled vocabulary only if there are no decks. The 515 entries form six decks (100/100/100/100/100/15 cards). Restarting fills blank learning fields on cards matching both source rank and infinitive, preserving custom content, original vocabulary and review progress. `rank` / `frequencyRank` is the source-list order, not a verified frequency ranking.
+Startup applies migrations and imports the bundled vocabulary only if there are no decks. The 515 entries form six decks (100/100/100/100/100/15 cards). Restarting fills blank learning fields on cards matching both source rank and infinitive, preserving existing content, original vocabulary and review progress. `rank` / `frequencyRank` is the source-list order, not a verified frequency ranking.
 
 For manual migration commands, install `dotnet-ef` 10.0.15 and run `dotnet ef database update --project src/Ordkort.Api` with the same connection string. `SeedData__Enabled=false` disables startup migration/import when managing initialization separately.
 

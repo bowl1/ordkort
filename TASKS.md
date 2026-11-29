@@ -29,6 +29,7 @@ Tick the box when the task is merged.
   - **Done when:** migration applies to a fresh database; tests green.
 
 - [x] **T1.4 Deck endpoints**
+  - **Current scope:** T4.3 retains GET only; original CRUD completion details below are historical.
   - **Status:** squash-merged into local `main` from `feat/t1.4-deck-endpoints`; 16 new API tests first failed against missing routes, then all 27 tests passed against PostgreSQL. Release build: zero warnings. Real HTTP CRUD, Scalar HTML, and OpenAPI routes verified.
   - `GET/POST /api/decks`, `GET/PUT/DELETE /api/decks/{deckId}` with DTO records and ProblemDetails.
   - **Tests first:** create → 201 with Location; get existing → 200; get missing → 404; empty name → 400; delete → 204 then 404.
@@ -51,6 +52,7 @@ Tick the box when the task is merged.
 ## Milestone 3 — Cards and the review flow
 
 - [x] **T3.1 Card endpoints**
+  - **Current scope:** T4.3 retains listing/search only; original write operations and their tests were retired with the approved scope change.
   - **Status:** squash-merged into local `main` from `feat/t3.1-card-endpoints`; 27 new API cases first produced 23 missing-route failures and 4 passing not-found checks. All 71 tests now pass against PostgreSQL; Release build: zero warnings. Covers create/list/search/update/delete, duplicate constraints, validation, and preservation of review progress.
   - `GET/POST /api/decks/{deckId}/cards` (`?search=` on infinitive and meanings), `PUT/DELETE /api/cards/{id}`.
   - **Tests first:** create → 201; duplicate infinitive in same deck → 409; same infinitive in another deck → 201; search finds by Danish and by English; unknown deck → 404.
@@ -76,7 +78,7 @@ Tick the box when the task is merged.
   - **Status:** implemented on `feat/t4.1a-verb-learning-content` (not merged). Tests first failed for missing learning fields/enricher; the custom-translation pairing test also failed before its fix. All 127 tests pass against PostgreSQL; Release build: zero warnings, zero errors. Publish includes all 515 enriched entries. Original lexical fields verified unchanged; 504 entries have dictionary IPA, 11 have recording fallback, all 515 have speech text. Playback UI remains a frontend task.
   - Add a Danish example, Chinese translation, common usage, dictionary pronunciation/audio where available, and Danish speech text for all 515 entries.
   - Add nullable learning fields and a migration; expose them through card DTOs and imports.
-  - Backfill only empty learning fields on matching source rank/infinitive; preserve custom content, original forms, and review progress. Never attach a source translation to a different custom example.
+  - Backfill only empty learning fields on matching source rank/infinitive; preserve existing content, original forms, and review progress. Legacy custom-content protection remains for compatibility, not as an editing feature.
   - **Tests first:** complete bundled data; import and API round-trip; idempotent/non-destructive backfill; legacy migration upgrade; pronunciation language and valid audio URLs.
   - **Done when:** all 515 entries enriched; build has no warnings; all tests pass; sources and API/model changes documented.
 
@@ -92,13 +94,20 @@ Tick the box when the task is merged.
   - **Tests first (FakeTimeProvider):** total cards, currently due cards, UTC daily review-log counts, and UTC streak match seeded data; cover midnight, repeated reviews, missing days and future logs.
   - **Contract:** all four fields retained; daily counts and streak use UTC, and an unfinished today can continue yesterday's streak.
 
+- [x] **T4.3 Fixed vocabulary only**
+  - **Status:** completed on `feat/t4.3-fixed-vocabulary` (not merged), based on T4.2. Seven rejection/OpenAPI tests failed before removal and now pass. Retired 33 cases tied to removed write operations, retained read/search/learning-field coverage with direct database setup, and added 7 fixed-vocabulary cases: all 113 tests pass. Release build has zero warnings/errors. No schema migration, data reset, vocabulary edits or packages added.
+  - Remove deck/card create, update and delete routes, request DTOs, service writes and duplicate-response mapping.
+  - Retain fixed vocabulary content, read/search/due queries, reviews, statistics, existing data and review progress.
+  - Replace retired write-operation tests with rejection/data-preservation and OpenAPI tests; keep query coverage with database-only setup.
+  - Update API design and frontend scope; no data reset, schema changes or new packages.
+
 ## Milestone 5 — Frontend (React + Vite + TypeScript)
 
 Frontend has no test framework yet (do not add one without asking). Check each task with `npm run build`, `npm run lint` and by clicking through it.
 
 - [ ] **T5.1 Scaffold and deck list** — Vite app in `frontend/`, typed API client using `VITE_API_URL`, page listing decks with due counts.
 - [ ] **T5.2 Review screen** — show infinitive → flip to see forms, meanings and example → buttons Again/Hard/Good/Easy (keys 1–4) → next card; "done for today" state.
-- [ ] **T5.3 Card list and stats** — search cards in a deck, edit a card, stats page.
+- [ ] **T5.3 Card list and stats** — search fixed cards in a deck and show statistics; no editing.
 
 ## Milestone 6 — Ship it
 

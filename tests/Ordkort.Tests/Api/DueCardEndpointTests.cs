@@ -158,11 +158,14 @@ public sealed class DueCardEndpointTests(PostgresFixture postgres)
         await AssertProblemAsync(response, HttpStatusCode.BadRequest);
     }
 
+    // 仅为测试准备卡组；正式应用由启动导入建立固定卡组。
     private async Task<int> CreateDeckAsync()
     {
-        using var response = await client.PostAsJsonAsync("/api/decks", new { name = "Test deck" });
-        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
-        return (await response.Content.ReadFromJsonAsync<JsonElement>()).GetProperty("id").GetInt32();
+        await using var db = postgres.CreateContext();
+        var deck = new Deck { Name = "Test deck", CreatedAt = time.GetUtcNow() };
+        db.Decks.Add(deck);
+        await db.SaveChangesAsync();
+        return deck.Id;
     }
 
     private async Task<int[]> SeedCardsAsync(int deckId, params DateTimeOffset[] dueDates)

@@ -35,13 +35,13 @@ public sealed class LearningContentEnricher(AppDbContext db, ILogger<LearningCon
         var cards = await db.Cards.ToListAsync(cancellationToken);
         foreach (var card in cards)
         {
-            // 编号和不定式必须同时匹配，不能仅靠编号把内容补到另一张自建词卡上。
+            // 编号和不定式必须同时匹配，不能仅靠编号把内容补到另一张旧版词卡上。
             if (!entries.TryGetValue((card.FrequencyRank, card.Infinitive), out var entry)) continue;
             var before = (card.Example, card.ExampleZh, card.Usage, card.Pronunciation, card.PronunciationText, card.AudioUrl);
-            // 已有自定义中文时，也不能补入另一句丹麦语造成错配。
+            // 旧版数据已有自定义中文时，也不能补入另一句丹麦语造成错配。
             if (string.IsNullOrWhiteSpace(card.ExampleZh) || card.ExampleZh == entry.ExampleZh?.Trim())
                 card.Example = FillBlank(card.Example, entry.Example);
-            // 中文翻译只能对应同一句例句，不能错配到用户自己的例句上。
+            // 中文翻译只能对应同一句例句，不能错配到旧数据里的其他例句上。
             if (card.Example == entry.Example?.Trim())
                 card.ExampleZh = FillBlank(card.ExampleZh, entry.ExampleZh);
             card.Usage = FillBlank(card.Usage, entry.Usage);
@@ -57,7 +57,7 @@ public sealed class LearningContentEnricher(AppDbContext db, ILogger<LearningCon
         return updated;
     }
 
-    // null、空字符串和纯空白都视为缺失；非空用户内容原样保留。
+    // null、空字符串和纯空白都视为缺失；非空已有内容原样保留。
     private static string? FillBlank(string? current, string? incoming) =>
         string.IsNullOrWhiteSpace(current) && !string.IsNullOrWhiteSpace(incoming) ? incoming.Trim() : current;
 

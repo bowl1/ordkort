@@ -1,6 +1,5 @@
 using System.Net;
 using System.Net.Http.Json;
-using System.Text;
 using System.Text.Json;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Configuration;
@@ -12,7 +11,7 @@ using Ordkort.Tests.Infrastructure;
 
 namespace Ordkort.Tests.Api;
 
-// 通过 HTTP 验证卡组增删改查、输入校验和到期数量，使用真实临时数据库。
+// 通过 HTTP 验证固定卡组的查询和到期数量，使用真实临时数据库。
 public sealed class DeckEndpointTests(PostgresFixture postgres)
     : IClassFixture<PostgresFixture>, IAsyncLifetime
 {
@@ -50,23 +49,6 @@ public sealed class DeckEndpointTests(PostgresFixture postgres)
     }
 
     [Fact]
-    public async Task CreateDeck_ValidRequest_ReturnsCreatedWithLocation()
-    {
-        using var response = await client.PostAsJsonAsync("/api/decks", new { name = " Verbs ", description = "Common verbs" });
-
-        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
-        var deck = await response.Content.ReadFromJsonAsync<JsonElement>();
-        Assert.Equal($"/api/decks/{deck.GetProperty("id").GetInt32()}", response.Headers.Location?.ToString());
-        Assert.Equal("Verbs", deck.GetProperty("name").GetString());
-        Assert.Equal("Common verbs", deck.GetProperty("description").GetString());
-        Assert.Equal(time.GetUtcNow(), deck.GetProperty("createdAt").GetDateTimeOffset());
-        Assert.Equal(0, deck.GetProperty("dueCount").GetInt32());
-        Assert.False(deck.TryGetProperty("cards", out _));
-        using var get = await client.GetAsync(response.Headers.Location);
-        Assert.Equal(HttpStatusCode.OK, get.StatusCode);
-    }
-
-    [Fact]
     public async Task GetDeck_ExistingDeck_ReturnsDetails()
     {
         var id = await CreateDeckAsync();
@@ -78,82 +60,6 @@ public sealed class DeckEndpointTests(PostgresFixture postgres)
         Assert.Equal(id, deck.GetProperty("id").GetInt32());
         Assert.Equal("Verbs", deck.GetProperty("name").GetString());
         Assert.Equal(JsonValueKind.Null, deck.GetProperty("description").ValueKind);
-    }
-
-    [Theory]
-    [InlineData("GET")]
-    [InlineData("PUT")]
-    [InlineData("DELETE")]
-    public async Task Deck_UnknownId_ReturnsNotFoundProblem(string method)
-    {
-        using var request = new HttpRequestMessage(new HttpMethod(method), "/api/decks/999");
-        if (method == "PUT") request.Content = JsonContent.Create(new { name = "Updated" });
-
-        using var response = await client.SendAsync(request);
-
-        await AssertProblemAsync(response, HttpStatusCode.NotFound);
-    }
-
-    [Theory]
-    [InlineData("POST", "")]
-    [InlineData("POST", "   ")]
-    [InlineData("POST", null)]
-    [InlineData("PUT", "")]
-    [InlineData("PUT", "   ")]
-    [InlineData("PUT", null)]
-    public async Task SaveDeck_EmptyName_ReturnsBadRequestProblem(string method, string? name)
-    {
-        var id = await CreateDeckAsync();
-        var path = method == "POST" ? "/api/decks" : $"/api/decks/{id}";
-        using var request = new HttpRequestMessage(new HttpMethod(method), path)
-        {
-            Content = JsonContent.Create(new { name })
-        };
-
-        using var response = await client.SendAsync(request);
-
-        await AssertProblemAsync(response, HttpStatusCode.BadRequest);
-        using var get = await client.GetAsync($"/api/decks/{id}");
-        var unchanged = await get.Content.ReadFromJsonAsync<JsonElement>();
-        Assert.Equal("Verbs", unchanged.GetProperty("name").GetString());
-    }
-
-    [Fact]
-    public async Task CreateDeck_MalformedJson_ReturnsBadRequestProblem()
-    {
-        using var content = new StringContent("{", Encoding.UTF8, "application/json");
-
-        using var response = await client.PostAsync("/api/decks", content);
-
-        await AssertProblemAsync(response, HttpStatusCode.BadRequest);
-    }
-
-    [Fact]
-    public async Task UpdateDeck_ValidRequest_PersistsChanges()
-    {
-        var id = await CreateDeckAsync();
-        time.Advance(TimeSpan.FromDays(1));
-
-        using var response = await client.PutAsJsonAsync($"/api/decks/{id}", new { name = " Updated ", description = "New description" });
-
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        using var get = await client.GetAsync($"/api/decks/{id}");
-        var saved = await get.Content.ReadFromJsonAsync<JsonElement>();
-        Assert.Equal("Updated", saved.GetProperty("name").GetString());
-        Assert.Equal("New description", saved.GetProperty("description").GetString());
-        Assert.Equal(time.GetUtcNow().AddDays(-1), saved.GetProperty("createdAt").GetDateTimeOffset());
-    }
-
-    [Fact]
-    public async Task DeleteDeck_ExistingDeck_ReturnsNoContentThenNotFound()
-    {
-        var id = await CreateDeckAsync();
-
-        using var response = await client.DeleteAsync($"/api/decks/{id}");
-
-        Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
-        using var get = await client.GetAsync($"/api/decks/{id}");
-        await AssertProblemAsync(get, HttpStatusCode.NotFound);
     }
 
     [Fact]
@@ -195,12 +101,22 @@ public sealed class DeckEndpointTests(PostgresFixture postgres)
         Assert.Equal(2, detail.GetProperty("dueCount").GetInt32());
     }
 
+    [Fact]
+    public async Task GetDeck_UnknownId_ReturnsNotFoundProblem()
+    {
+        using var response = await client.GetAsync("/api/decks/999");
+
+        await AssertProblemAsync(response, HttpStatusCode.NotFound);
+    }
+
+    // 测试直接准备数据库；生产环境的卡组由固定词表初始化。
     private async Task<int> CreateDeckAsync()
     {
-        using var response = await client.PostAsJsonAsync("/api/decks", new { name = "Verbs" });
-        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
-        var deck = await response.Content.ReadFromJsonAsync<JsonElement>();
-        return deck.GetProperty("id").GetInt32();
+        await using var db = postgres.CreateContext();
+        var deck = new Deck { Name = "Verbs", CreatedAt = time.GetUtcNow() };
+        db.Decks.Add(deck);
+        await db.SaveChangesAsync();
+        return deck.Id;
     }
 
     private static async Task AssertProblemAsync(HttpResponseMessage response, HttpStatusCode status)

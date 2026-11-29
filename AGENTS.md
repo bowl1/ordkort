@@ -5,6 +5,7 @@ It is a portfolio project: code must be clean, readable and easy to explain in a
 
 **Source of truth:** `docs/DESIGN.md` (data model, API, SM-2 rules, tests).
 **Task list:** `TASKS.md` (small tasks, done criteria, SM-2 test cases).
+**Current product scope:** fixed bundled vocabulary. Deck/card endpoints are read-only; do not add user creation, editing or deletion. Review submission is the only business write endpoint.
 If a task conflicts with `docs/DESIGN.md`, stop and ask. If you change the API or data model, update `docs/DESIGN.md` in the same change.
 
 ## Workflow (follow for every task)
@@ -118,7 +119,7 @@ cd frontend && npm install && npm run dev
 - All "current time" comes from an injected `TimeProvider`. Never call `DateTime.Now`, `DateTime.UtcNow` or `DateTimeOffset.Now` directly.
 - Use `DateTimeOffset` for timestamps, stored in UTC.
 - Database access is `async` with `CancellationToken` passed through.
-- Errors use ProblemDetails: 400 invalid input, 404 not found, 409 duplicate infinitive in a deck.
+- Errors use ProblemDetails: 400 invalid input, 404 not found, 405 unsupported method on a read-only path.
 - JSON uses camelCase (ASP.NET Core default).
 - Keep files small and names descriptive. Comment *why*, not *what*.
 

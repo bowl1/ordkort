@@ -10,7 +10,7 @@ Ordkort 是一个用间隔重复记忆丹麦语常用动词的 C# / ASP.NET Core
 
 - 预置一份常用丹麦语动词表，含现在时、过去时、过去分词和中英文释义
 - 按 SM-2 算法安排每张卡的下次复习时间
-- 提供卡组、单词卡、复习和统计的 REST API
+- 提供固定卡组与词卡的查询、复习和统计 REST API；用户不新增、编辑或删除词汇内容
 - 一个翻卡片的复习界面
 
 **第一版不做的：** 用户注册和多用户、名词和形容词、语音朗读、手机应用。这些放在最后一节的后续扩展里。
@@ -186,14 +186,8 @@ public class Card : Entity
 | 方法 | 路径 | 作用 |
 | --- | --- | --- |
 | GET | /api/decks | 列出卡组，含每组待复习数量 |
-| POST | /api/decks | 新建卡组 |
 | GET | /api/decks/{deckId} | 卡组详情 |
-| PUT | /api/decks/{deckId} | 修改卡组 |
-| DELETE | /api/decks/{deckId} | 删除卡组及其单词卡 |
 | GET | /api/decks/{deckId}/cards | 列出单词卡，支持 `?search=` |
-| POST | /api/decks/{deckId}/cards | 新增单词卡 |
-| PUT | /api/cards/{id} | 修改单词卡 |
-| DELETE | /api/cards/{id} | 删除单词卡 |
 | GET | /api/decks/{deckId}/due?limit=20 | 今天待复习的卡，按 DueAt 从早到晚 |
 | POST | /api/cards/{id}/review | 提交复习结果 |
 | GET | /api/stats | 词卡总数、当前待复习数、今日复习次数、连续学习天数 |
@@ -205,26 +199,27 @@ public class Card : Entity
 - `reviewedToday` 是 UTC 今日零点起至 now（含）的 ReviewLog 条数。同一卡片多次复习分别计数，不是去重词卡数；未来日志不计入统计。
 - `streakDays` 按有复习记录的 UTC 日期去重后计算。今天有复习时从今天向前连续计数；今天还未复习时从昨天向前计数。缺一天即中断；今天和昨天均无复习时为 0。未来日志不计入，也不延续天数。
 - StatsService 每次请求只读取一次注入的 TimeProvider，所有统计共享同一 now；只读数据库，不修改排程或日志。日期按 UTC 处理，不依赖服务器本地时区。
-- 连续天数来自当前保留的 ReviewLog；删除卡片或卡组会级联删除相关日志，因此统计也随之改变。多次查询不承诺并发写入期间的事务快照一致性。
+- 连续天数来自当前保留的 ReviewLog；应用不提供删除卡片、卡组或日志的接口。多次查询不承诺并发写入期间的事务快照一致性。
 - 使用 StatsResponse record 返回四个整数，不返回 EF 实体；StatsEndpoints 只调用服务并返回 HTTP 响应。不增加数据库表或列，不需要新迁移。
 
-**卡组接口（T1.4）**
+**固定词表范围（T4.3）**
 
-- POST / PUT 请求：`{ "name": "Common verbs", "description": null }`。`name` 必须含非空白字符，保存前去掉首尾空白；`description` 可省略或为 null。PUT 覆盖这两个字段，省略 description 会将其清空。
-- 列表和详情使用相同 DTO：`{ "id": 1, "name": "Common verbs", "description": null, "createdAt": "2026-01-01T09:00:00Z", "dueCount": 0 }`。`dueCount` 为该组 `DueAt <= TimeProvider.GetUtcNow()` 的词卡数；列表按 id 升序，空列表为 `[]`。
-- POST 成功返回 201、DTO 和指向 `/api/decks/{id}` 的 Location；GET / PUT 成功返回 200 和 DTO；DELETE 成功返回 204，无响应体。
-- 无效名称返回 400，不存在的卡组返回 404，均使用 ProblemDetails。PUT 先校验请求，再查询卡组。名称允许重复。
-- `DeckEndpoints` 处理 HTTP 与校验，`DeckService` 访问数据库并投影到 DTO；所有数据库操作异步传递 CancellationToken。接口不返回 EF 实体。
+应用只使用预置的 515 条词汇。卡组与词卡不提供新增、编辑、删除接口，唯一业务写入入口是提交复习评分。移除 SaveDeckRequest、SaveCardRequest 和写入结果类型；数据库表、原词表和迁移保持不变。旧数据库直接使用，不清空词卡或复习记录，也不自动删除旧版创建过的内容。
 
-**词卡接口（T3.1）**
+- `POST /api/decks`、`PUT/DELETE /api/decks/{deckId}`、`POST /api/decks/{deckId}/cards` 返回 405（已有只读路径不允许该方法）。
+- `PUT/DELETE /api/cards/{id}` 返回 404（该路径已移除）。这些操作不修改词卡、卡组或复习历史，也不出现在 OpenAPI 中。
+
+**卡组查询（T1.4，T4.3 简化）**
+
+- `GET /api/decks` 和 `GET /api/decks/{deckId}` 使用同一 DTO：`{ "id": 1, "name": "Common verbs", "description": null, "createdAt": "2026-01-01T09:00:00Z", "dueCount": 0 }`。
+- `dueCount` 为该组 `DueAt <= TimeProvider.GetUtcNow()` 的词卡数；列表按 id 升序，空列表为 `[]`。详情不存在时返回 404 ProblemDetails。
+- DeckEndpoints 负责 HTTP 响应，DeckService 查询并投影为 DTO；异步查询传递 CancellationToken，不返回 EF 实体。
+
+**词卡查询（T3.1，T4.3 简化）**
 
 - `GET /api/decks/{deckId}/cards?search=`：返回该组的词卡 DTO 列表，按 id 升序。search 去掉首尾空白后，对不定式及中英文释义做不区分大小写的子串匹配；`%`、`_` 和反斜杠按普通字符处理。空 search 返回全部；无匹配时返回 `[]`；卡组不存在返回 404。
-- POST / PUT 请求字段为 `infinitive`、`present`、`past`、`pastParticiple`、`meaningEn`、`meaningZh`、`frequencyRank` 和可选 `example`、`exampleZh`、`usage`、`pronunciation`、`pronunciationText`、`audioUrl`。六个文本字段必须含非空白字符，frequencyRank 为正整数。文本保存前去掉首尾空白；学习字段可省略或为 null；audioUrl 非空时必须是绝对 HTTPS URL，否则返回 400。
-- POST 成功返回 201 和新词卡 DTO（不提供 Location，也不新增单卡 GET 路由）。新卡使用 `Card.CreateNew` 设置默认复习状态及 UTC 导入时间。
-- PUT 成功返回 200 和更新后的 DTO，覆盖词汇字段，省略任一可选学习字段会清空该字段（PUT 为完整替换）；卡组归属、CreatedAt 和四个复习状态字段不变。请求中的额外排程字段不会生效。
-- DTO 字段：`id`、`deckId`、六个词汇文本字段、`example`、`exampleZh`、`usage`、`pronunciation`、`pronunciationText`、`audioUrl`、`pronunciationLanguage`（固定 `da-DK`）、`frequencyRank`、`easeFactor`、`intervalDays`、`repetitions`、`dueAt`、`createdAt`；不返回导航属性。
-- DELETE 成功返回 204，无响应体，并级联删除复习记录。词卡不存在返回 404。
-- 无效输入返回 400；先校验输入，再查找资源。创建或修改触发同卡组不定式唯一约束时返回 409，其他数据库异常不转换为重复错误。唯一性沿用数据库精确比较（区分大小写），不同卡组允许同词，所有错误使用 ProblemDetails。
+- DTO 字段：`id`、`deckId`、`infinitive`、`present`、`past`、`pastParticiple`、`meaningEn`、`meaningZh`、`example`、`exampleZh`、`usage`、`pronunciation`、`pronunciationText`、`audioUrl`、`pronunciationLanguage`（固定 `da-DK`）、`frequencyRank`、`easeFactor`、`intervalDays`、`repetitions`、`dueAt`、`createdAt`。不返回导航属性。
+- 同组不定式唯一约束继续作为数据库完整性保护；不再有面向用户的重复创建或 409 分支。
 
 **到期列表（T3.2）**
 
@@ -264,7 +259,7 @@ POST /api/cards/42/review
 
 - 400：参数不合法，比如 `quality` 不是 1、3、4、5 之一
 - 404：卡组或单词卡不存在
-- 409：同一卡组里已有相同不定式的单词卡
+- 405：向只读的卡组或词卡列表路径发送不支持的写入方法
 
 ## SM-2 排程算法
 
@@ -340,7 +335,7 @@ public sealed class Sm2Scheduler : IScheduler
 5. 所有新卡和卡组共用一次 TimeProvider 的 UTC 时间，新卡 DueAt 等于导入时刻。卡组和词卡通过一次 SaveChangesAsync 原子保存，不留下半批数据或空卡组。
 6. 空数组或全无效数据不创建卡组；整个文件不是合法 JSON 数组或文件缺失时启动失败，不静默用样本替代正式词表。
 
-7. 导入之后调用 LearningContentEnricher，只为 rank 与 infinitive 同时匹配的卡片补全空白学习字段，保留手工内容。已有自定义例句或中文时，不与另一句源例句的对应文本混配。此过程幂等，不修改排程、创建时间或复习记录。迁移仅新增五个可空文本列，原 Example 列继续使用。
+7. 导入之后调用 LearningContentEnricher，只为 rank 与 infinitive 同时匹配的卡片补全空白学习字段，保留旧数据库已有内容。兼容旧版数据：已有自定义例句或中文时，不与另一句源例句的对应文本混配。此过程幂等，不修改排程、创建时间或复习记录。迁移仅新增五个可空文本列，原 Example 列继续使用。
 
 **发音：** 所有 515 条提供朗读文本；504 条有词典音标（其中 21 条按组成词列示，词典省略前缀的记法保留并提示），其余 11 条提供已查证词典录音链接。共 24 条有录音链接。音标来源可能采用不同记音体系，不能当作统一标准化的连读音标。前端播放器留到前端任务；可使用 audioUrl 或浏览器 SpeechSynthesis 的可用 da-DK 语音，设备可能没有丹麦语语音。来源逐条记录在 docs/data/pronunciation-sources.json。
 
@@ -372,10 +367,11 @@ public sealed class Sm2Scheduler : IScheduler
 
 **集成测试：`ApiTests`**，用 WebApplicationFactory 启动完整应用
 
-- 卡组和单词卡的增删改查
+- 固定卡组和词卡查询、搜索、学习字段返回；测试直接在临时数据库准备数据
+- 已取消的新增、编辑、删除请求被拒绝且不会改变已有数据；OpenAPI 不暴露写入入口
 - 待复习列表只返回到期的卡，并按时间排序
 - 复习一张卡后，它从今天的待复习列表里消失
-- 错误码：不合法的质量分返回 400，不存在的卡返回 404，重复不定式返回 409
+- 错误码：不合法的质量分或 limit 返回 400，不存在的卡组或复习目标返回 404，只读路径不支持的写入方法返回 405
 
 **时间：** 测试里用 `FakeTimeProvider`（Microsoft.Extensions.TimeProvider.Testing 包）把“现在”固定下来，需要时快进几天，验证卡片按时重新出现。
 
@@ -383,9 +379,9 @@ public sealed class Sm2Scheduler : IScheduler
 
 大约 6 个工作日，前 4 天完成后端，就已经是一个可以放上简历的项目。每天再拆成 2–4 个小任务，每个任务一个分支、一个 PR，细分和完成标准见 `TASKS.md`。
 
-1. **第 1 天：项目搭建和增删改查**
+1. **第 1 天：项目搭建和词表查询**
    - 建解决方案、API 项目和测试项目，配好 GitHub Actions、EF Core、PostgreSQL 和 Docker Compose，生成第一个迁移
-   - 完成标准：在接口文档页面里能增删改查卡组和单词卡
+   - 完成标准：在接口文档页面里能查询固定卡组和词卡
 2. **第 2 天：SM-2 算法**
    - 先写全部单元测试，再写 `IScheduler`、`Sm2Scheduler` 和 `Card.ApplySchedule`
    - 完成标准：测试策略里列出的算法测试全部通过
@@ -417,10 +413,9 @@ public sealed class Sm2Scheduler : IScheduler
 **后续扩展，按价值排序：**
 
 1. 变位练习模式：给出不定式，输入过去时，系统判断对错
-2. 从 CSV 文件导入自己的单词
-3. 用户账号，让每个人有自己的复习进度
-4. 名词和形容词卡组
-5. 每日提醒：提示今天有多少张卡待复习
+2. 用户账号，让每个人有自己的复习进度
+3. 名词和形容词卡组
+4. 每日提醒：提示今天有多少张卡待复习
 
 **做完后的简历描述（按实际完成的内容调整）：**
 

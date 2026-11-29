@@ -9,7 +9,7 @@ using Ordkort.Tests.Infrastructure;
 
 namespace Ordkort.Tests.Data;
 
-// 验证学习数据完整性和补全规则，重点防止覆盖手工内容或错配例句翻译。
+// 验证学习数据完整性和补全规则；自定义内容用例只保护旧版数据，不代表当前有编辑功能。
 public sealed class LearningContentTests(PostgresFixture postgres)
     : IClassFixture<PostgresFixture>, IAsyncLifetime
 {
