@@ -48,3 +48,13 @@
 | 486 / 12 | understrege | `under-streger`、`under-streget` | 原单元格内部断词连字符保留。 |
 
 抽查同时包括 være、gå、nøjes 等词的不规则形式。词典数据本身也可能有差异，例如某个下载词条把 overføre 的过去时列作 overførde；不能据此改写 PDF 的 overførte。
+
+## 例句、用法与发音（T4.1a）
+
+- 515 条全部新增 `example`（丹麦语）、`exampleZh`（中文）、`usage`（常用搭配）、`pronunciationText`（朗读文本）。例句和用法由助手为学习场景编写，并非原 PDF 内容或词典原例句，尚未经丹麦语教师逐条审校。原有词形、释义和编号均未改动。
+- 504 条提供词典音标；11 条暂未获得可靠完整音标，保留 null 并提供 DDO 录音：afskaffe、fastsætte、fremlægge、fremsætte、nedlægge、nedsætte、omfatte、opfatte、udlevere、udnytte、udsætte。不自行猜写缺失音标。
+- 音标参考 English Wiktionary contributors / Kaikki（署名及 CC BY-SA 4.0 如上）和 [Den Danske Ordbog](https://ordnet.dk/ddo)（Det Danske Sprog- og Litteraturselskab）。逐条来源、录音 URL 及组合方式见 [pronunciation-sources.json](data/pronunciation-sources.json)，核对日期 2026-11-29。词典音标保持原记音体系；DDO 的说明见 [发音帮助](https://ordnet.dk/ddo/hjaelp/udtale/)。
+- 21 条短语使用各组成词的音标，以 ` + ` 分隔并在 usage 中说明；这不是整句连读音标。DDO 以 `[-…]` 省略前缀的音标也保留原样并附提示。学习者应结合完整朗读理解，不能把简略音标当成完整发音。
+- 共 24 条提供实际词典录音 HTTPS 链接，只链接已查证资源，不将基本动词录音冒充整个短语，也不下载或打包录音。Wikimedia 录音的作者和许可需查看对应 Commons 文件页（由音频 URL 中的文件名定位）；词典来源链接一并保留。外部录音可用性由来源网站决定。
+- 所有 515 条的 pronunciationText 去掉原表的及物／不及物标记，保留反身词和短语；DTO 给出 `pronunciationLanguage: "da-DK"`，供后续前端朗读。浏览器语音列表依赖设备，参见 [MDN getVoices](https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis/getVoices)。本任务没有播放器界面。
+- 现有数据库启动后仅补空白学习字段，同时匹配编号与不定式，避免混配自建词卡；不覆盖手写内容或重置复习进度。例句与翻译必须配对，自定义任一半时不自动附上不同的另一半。

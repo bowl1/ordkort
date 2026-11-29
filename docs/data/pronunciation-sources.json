@@ -1,0 +1,6124 @@
+[
+  {
+    "rank": 1,
+    "infinitive": "acceptere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ɑgsεbˈteˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/acceptere"
+      }
+    ]
+  },
+  {
+    "rank": 2,
+    "infinitive": "adskille",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈaðˌsgelˀə]",
+        "source": "https://ordnet.dk/ddo/ordbog/adskille"
+      }
+    ]
+  },
+  {
+    "rank": 3,
+    "infinitive": "advare",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/advaːrə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/advare#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 4,
+    "infinitive": "afbryde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈɑwˌb̥ʁyˀðə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/afbryde#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 5,
+    "infinitive": "afgive",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ˌgiˀ]",
+        "source": "https://ordnet.dk/ddo/ordbog/afgive"
+      }
+    ]
+  },
+  {
+    "rank": 6,
+    "infinitive": "afgøre",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈɑwˌɡ̊ɶˀɐ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/afg%C3%B8re#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 7,
+    "infinitive": "aflevere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈɑʊ̯le̝ˌʋe̝ːˀɐ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/aflevere#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 8,
+    "infinitive": "aflyse",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/avlyːˀsə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/aflyse#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 9,
+    "infinitive": "afløse",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈɑwˌløˀsə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/afl%C3%B8se#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 10,
+    "infinitive": "afskaffe",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": null,
+        "source": "https://ordnet.dk/ddo/ordbog/afskaffe",
+        "audioUrl": "https://static.ordnet.dk/mp3/11000/11000665_1.mp3"
+      }
+    ]
+  },
+  {
+    "rank": 11,
+    "infinitive": "afslutte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈɑʊ̯ˌslud̥ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/afslutte#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 12,
+    "infinitive": "afvise",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/avviːˀsə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/afvise#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 13,
+    "infinitive": "anbefale",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈanbeˌfæˀlə]",
+        "source": "https://ordnet.dk/ddo/ordbog/anbefale"
+      }
+    ]
+  },
+  {
+    "rank": 14,
+    "infinitive": "anbringe",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈanˌbʁεŋˀə]",
+        "source": "https://ordnet.dk/ddo/ordbog/anbringe"
+      }
+    ]
+  },
+  {
+    "rank": 15,
+    "infinitive": "ane",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈæːnə]",
+        "source": "https://ordnet.dk/ddo/ordbog/ane"
+      }
+    ]
+  },
+  {
+    "rank": 16,
+    "infinitive": "anerkende",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[anɐˈkʰɛnˀə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/anerkende#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 17,
+    "infinitive": "angive",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈanˌgiˀ]",
+        "source": "https://ordnet.dk/ddo/ordbog/angive"
+      }
+    ]
+  },
+  {
+    "rank": 18,
+    "infinitive": "angå",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ˌgɔˀ]",
+        "source": "https://ordnet.dk/ddo/ordbog/ang%C3%A5"
+      }
+    ]
+  },
+  {
+    "rank": 19,
+    "infinitive": "anholde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/anhɔlə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/anholde#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 20,
+    "infinitive": "ankomme",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈanˌkʌmˀə]",
+        "source": "https://ordnet.dk/ddo/ordbog/ankomme"
+      }
+    ]
+  },
+  {
+    "rank": 21,
+    "infinitive": "anmelde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈanˌmεlˀə]",
+        "source": "https://ordnet.dk/ddo/ordbog/anmelde"
+      }
+    ]
+  },
+  {
+    "rank": 22,
+    "infinitive": "anse",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈanˌseˀ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/anse#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 23,
+    "infinitive": "ansætte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ansɛtə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/ans%C3%A6tte#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 24,
+    "infinitive": "anvende",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈanˌvεnˀə]",
+        "source": "https://ordnet.dk/ddo/ordbog/anvende"
+      }
+    ]
+  },
+  {
+    "rank": 25,
+    "infinitive": "arbejde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ˈarˌbajdə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/arbejde#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 26,
+    "infinitive": "arrangere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ɑɑŋɕeˀɐ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/arrangere#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 27,
+    "infinitive": "arrestere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ɑɑˈsd̥eˀɐ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/arrestere#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 28,
+    "infinitive": "bage",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/baːɡə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/bage#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 29,
+    "infinitive": "banke",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈbɑŋgə]",
+        "source": "https://ordnet.dk/ddo/ordbog/banke"
+      }
+    ]
+  },
+  {
+    "rank": 30,
+    "infinitive": "bede",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/beːˀ/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/bede#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 31,
+    "infinitive": "befinde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[beˈfenˀə]",
+        "source": "https://ordnet.dk/ddo/ordbog/befinde"
+      }
+    ]
+  },
+  {
+    "rank": 32,
+    "infinitive": "begrave",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[beˈgʁɑˀvə]",
+        "source": "https://ordnet.dk/ddo/ordbog/begrave"
+      }
+    ]
+  },
+  {
+    "rank": 33,
+    "infinitive": "begrænse",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[beˈgʁanˀsə]",
+        "source": "https://ordnet.dk/ddo/ordbog/begr%C3%A6nse"
+      }
+    ]
+  },
+  {
+    "rank": 34,
+    "infinitive": "begynde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/beɡønə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/begynde#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 35,
+    "infinitive": "begå",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[beˈgɔˀ]",
+        "source": "https://ordnet.dk/ddo/ordbog/beg%C3%A5"
+      }
+    ]
+  },
+  {
+    "rank": 36,
+    "infinitive": "behandle",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[beˈhanˀlə]",
+        "source": "https://ordnet.dk/ddo/ordbog/behandle"
+      }
+    ]
+  },
+  {
+    "rank": 37,
+    "infinitive": "beholde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[b̥eˈhʌlˀə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/beholde#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 38,
+    "infinitive": "behøve",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/beˈhøːˀvə/",
+        "audioUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b0/Da-beh%C3%B8ve.ogg/Da-beh%C3%B8ve.ogg.mp3",
+        "source": "https://en.wiktionary.org/wiki/beh%C3%B8ve#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 39,
+    "infinitive": "beklage",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[beˈklæˀjə]",
+        "source": "https://ordnet.dk/ddo/ordbog/beklage"
+      }
+    ]
+  },
+  {
+    "rank": 40,
+    "infinitive": "bekræfte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[beˈkʁafdə]",
+        "source": "https://ordnet.dk/ddo/ordbog/bekr%C3%A6fte"
+      }
+    ]
+  },
+  {
+    "rank": 41,
+    "infinitive": "bemærke",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[beˈmæɐ̯gə]",
+        "source": "https://ordnet.dk/ddo/ordbog/bem%C3%A6rke"
+      }
+    ]
+  },
+  {
+    "rank": 42,
+    "infinitive": "benytte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/benøtə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/benytte#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 43,
+    "infinitive": "beskrive",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/beskriːˀvə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/beskrive#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 44,
+    "infinitive": "beskytte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[beˈsgødə]",
+        "source": "https://ordnet.dk/ddo/ordbog/beskytte"
+      }
+    ]
+  },
+  {
+    "rank": 45,
+    "infinitive": "beslutte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[b̥eˈslud̥ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/beslutte#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 46,
+    "infinitive": "bestemme",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[b̥eˈsd̥ɛmˀə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/bestemme#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 47,
+    "infinitive": "bestille",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[beˈsdelˀə]",
+        "source": "https://ordnet.dk/ddo/ordbog/bestille"
+      }
+    ]
+  },
+  {
+    "rank": 48,
+    "infinitive": "bestå",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[b̥eˈsd̥ɔˀ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/best%C3%A5#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 49,
+    "infinitive": "besætte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[b̥eˈsɛd̥ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/bes%C3%A6tte#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 50,
+    "infinitive": "besøge",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[b̥eˈsøˀjə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/bes%C3%B8ge#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 51,
+    "infinitive": "betale",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/beˈtaːˀlə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/betale#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 52,
+    "infinitive": "betyde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[beˈtyˀðə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/betyde#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 53,
+    "infinitive": "bevare",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[beˈvɑˀɑ]",
+        "source": "https://ordnet.dk/ddo/ordbog/bevare"
+      }
+    ]
+  },
+  {
+    "rank": 54,
+    "infinitive": "bevise",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[beˈviˀsə]",
+        "source": "https://ordnet.dk/ddo/ordbog/bevise"
+      }
+    ]
+  },
+  {
+    "rank": 55,
+    "infinitive": "bevæge sig",
+    "method": "components",
+    "sources": [
+      {
+        "ipa": "[b̥eˈvɛˀjə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/bev%C3%A6ge#Danish"
+      },
+      {
+        "ipa": "/saj/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/sig#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 56,
+    "infinitive": "bide",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈb̥iːðə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/bide#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 57,
+    "infinitive": "bidrage",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈbiˌdʁɑˀwə]",
+        "source": "https://ordnet.dk/ddo/ordbog/bidrage"
+      }
+    ]
+  },
+  {
+    "rank": 58,
+    "infinitive": "binde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈb̥enə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/binde#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 59,
+    "infinitive": "blande",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈblanə]",
+        "source": "https://ordnet.dk/ddo/ordbog/blande"
+      }
+    ]
+  },
+  {
+    "rank": 60,
+    "infinitive": "blive",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/bliːə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/blive#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 61,
+    "infinitive": "blæse",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/blɛːsə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/bl%C3%A6se#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 62,
+    "infinitive": "bo",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/boː/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/bo#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 63,
+    "infinitive": "brede sig",
+    "method": "components",
+    "sources": [
+      {
+        "ipa": "/breːðə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/brede#Danish"
+      },
+      {
+        "ipa": "/saj/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/sig#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 64,
+    "infinitive": "bringe",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/brenɡə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/bringe#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 65,
+    "infinitive": "bruge",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ˈbruːə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/bruge#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 66,
+    "infinitive": "bryde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/bryːðə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/bryde#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 67,
+    "infinitive": "bygge",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/byɡə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/bygge#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 68,
+    "infinitive": "bytte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/bytə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/bytte#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 69,
+    "infinitive": "bære",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ˈbɛːrə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/b%C3%A6re#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 70,
+    "infinitive": "citere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/siteːrə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/citere#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 71,
+    "infinitive": "danne",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/danə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/danne#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 72,
+    "infinitive": "danse",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˌdɑ̃ːsmɑˈkɑːbʁʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/danse"
+      }
+    ]
+  },
+  {
+    "rank": 73,
+    "infinitive": "dele",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈd̥eːlə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/dele#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 74,
+    "infinitive": "deltage",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈdelˌtæˀ]",
+        "source": "https://ordnet.dk/ddo/ordbog/deltage"
+      }
+    ]
+  },
+  {
+    "rank": 75,
+    "infinitive": "diskutere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[disguˈteˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/diskutere"
+      }
+    ]
+  },
+  {
+    "rank": 76,
+    "infinitive": "dominere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[domiˈneˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/dominere"
+      }
+    ]
+  },
+  {
+    "rank": 77,
+    "infinitive": "drage",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈd̥ʁɑːwə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/drage#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 78,
+    "infinitive": "dreje",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/drajə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/dreje#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 79,
+    "infinitive": "drikke",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈd̥ʁɛɡ̊ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/drikke#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 80,
+    "infinitive": "drive",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/driːvə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/drive#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 81,
+    "infinitive": "dræbe",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈd̥ʁɛːb̥ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/dr%C3%A6be#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 82,
+    "infinitive": "drøfte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈdʁœfdə]",
+        "source": "https://ordnet.dk/ddo/ordbog/dr%C3%B8fte"
+      }
+    ]
+  },
+  {
+    "rank": 83,
+    "infinitive": "drømme",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈd̥ʁɶmə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/dr%C3%B8mme#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 84,
+    "infinitive": "dukke op",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[d̥ɔɡ̊ə ˈʌb̥]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/dukke%20op#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 85,
+    "infinitive": "dække",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈdεgə]",
+        "source": "https://ordnet.dk/ddo/ordbog/d%C3%A6kke"
+      }
+    ]
+  },
+  {
+    "rank": 86,
+    "infinitive": "dø",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈd̥øˀ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/d%C3%B8#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 87,
+    "infinitive": "dømme",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈd̥œmə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/d%C3%B8mme#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 88,
+    "infinitive": "efterlade",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ˌlæˀðə]",
+        "source": "https://ordnet.dk/ddo/ordbog/efterlade"
+      }
+    ]
+  },
+  {
+    "rank": 89,
+    "infinitive": "eje",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈɑjə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/eje#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 90,
+    "infinitive": "eksistere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[εgsiˈsdeˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/eksistere"
+      }
+    ]
+  },
+  {
+    "rank": 91,
+    "infinitive": "elske",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ˈɛlsɡə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/elske#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 92,
+    "infinitive": "ende",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ɛnə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/ende#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 93,
+    "infinitive": "erkende",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[aɐ̯ˈkʰɛnˀə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/erkende#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 94,
+    "infinitive": "erstatte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[aɐ̯ˈsd̥ad̥ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/erstatte#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 95,
+    "infinitive": "falde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈfalə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/falde#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 96,
+    "infinitive": "fange",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/faŋə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/fange#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 97,
+    "infinitive": "fastholde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ˌhʌlˀə]",
+        "source": "https://ordnet.dk/ddo/ordbog/fastholde"
+      }
+    ]
+  },
+  {
+    "rank": 98,
+    "infinitive": "fastslå",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ˌslɔˀ]",
+        "source": "https://ordnet.dk/ddo/ordbog/fastsl%C3%A5",
+        "audioUrl": "https://static.ordnet.dk/mp3/11012/11012491_1.mp3"
+      }
+    ]
+  },
+  {
+    "rank": 99,
+    "infinitive": "fastsætte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": null,
+        "source": "https://ordnet.dk/ddo/ordbog/fasts%C3%A6tte",
+        "audioUrl": "https://static.ordnet.dk/mp3/11012/11012493_1.mp3"
+      }
+    ]
+  },
+  {
+    "rank": 100,
+    "infinitive": "fatte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈfadə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/fatte#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 101,
+    "infinitive": "fejre",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/fajrə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/fejre#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 102,
+    "infinitive": "finde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/fenə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/finde#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 103,
+    "infinitive": "fjerne",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈfjæɐ̯nə]",
+        "source": "https://ordnet.dk/ddo/ordbog/fjerne"
+      }
+    ]
+  },
+  {
+    "rank": 104,
+    "infinitive": "flygte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈfløɡ̊d̥ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/flygte#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 105,
+    "infinitive": "flytte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/fløtə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/flytte#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 106,
+    "infinitive": "flyve",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/flyːvə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/flyve#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 107,
+    "infinitive": "fodre",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈfoðʁʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/fodre"
+      }
+    ]
+  },
+  {
+    "rank": 108,
+    "infinitive": "forbedre",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[fʌˈbεðˀʁʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/forbedre"
+      }
+    ]
+  },
+  {
+    "rank": 109,
+    "infinitive": "forberede",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈfɒːbeˌʁɛðˀə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/forberede#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 110,
+    "infinitive": "forbinde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[fʌˈbenˀə]",
+        "source": "https://ordnet.dk/ddo/ordbog/forbinde"
+      }
+    ]
+  },
+  {
+    "rank": 111,
+    "infinitive": "forblive",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[fʌˈbliˀvə]",
+        "source": "https://ordnet.dk/ddo/ordbog/forblive"
+      }
+    ]
+  },
+  {
+    "rank": 112,
+    "infinitive": "fordele",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/fordeːlə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/fordele#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 113,
+    "infinitive": "foregå",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈfɒːɒˌgɔˀ]",
+        "source": "https://ordnet.dk/ddo/ordbog/foreg%C3%A5"
+      }
+    ]
+  },
+  {
+    "rank": 114,
+    "infinitive": "forekomme",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/fɔrəkɔmə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/forekomme#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 115,
+    "infinitive": "forelske sig",
+    "method": "components",
+    "sources": [
+      {
+        "ipa": "/forɛlskə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/forelske#Danish"
+      },
+      {
+        "ipa": "/saj/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/sig#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 116,
+    "infinitive": "forene",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/fʌˈeˀnə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/forene#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 117,
+    "infinitive": "foreslå",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈfɒːɒˌslɔˀ]",
+        "source": "https://ordnet.dk/ddo/ordbog/foresl%C3%A5"
+      }
+    ]
+  },
+  {
+    "rank": 118,
+    "infinitive": "forestille sig",
+    "method": "components",
+    "sources": [
+      {
+        "ipa": "[ˈfɒːɒˌsdelˀə]",
+        "source": "https://ordnet.dk/ddo/ordbog/forestille"
+      },
+      {
+        "ipa": "/saj/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/sig#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 119,
+    "infinitive": "foretage sig",
+    "method": "components",
+    "sources": [
+      {
+        "ipa": "[ˈfɒːɒˌtæˀ]",
+        "source": "https://ordnet.dk/ddo/ordbog/foretage"
+      },
+      {
+        "ipa": "/saj/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/sig#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 120,
+    "infinitive": "foretrække",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ˈfɔrəˌtrɛkə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/foretr%C3%A6kke#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 121,
+    "infinitive": "forhandle",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[fʌˈhanˀlə]",
+        "source": "https://ordnet.dk/ddo/ordbog/forhandle"
+      }
+    ]
+  },
+  {
+    "rank": 122,
+    "infinitive": "forhindre",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[fʌˈhenˀdʁʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/forhindre"
+      }
+    ]
+  },
+  {
+    "rank": 123,
+    "infinitive": "forholde sig",
+    "method": "components",
+    "sources": [
+      {
+        "ipa": "[fʌˈhʌlˀə]",
+        "source": "https://ordnet.dk/ddo/ordbog/forholde"
+      },
+      {
+        "ipa": "/saj/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/sig#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 124,
+    "infinitive": "forklare",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[fʌˈklɑˀɑ]",
+        "source": "https://ordnet.dk/ddo/ordbog/forklare"
+      }
+    ]
+  },
+  {
+    "rank": 125,
+    "infinitive": "forlade",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[fʌˈlæˀðə]",
+        "source": "https://ordnet.dk/ddo/ordbog/forlade"
+      }
+    ]
+  },
+  {
+    "rank": 126,
+    "infinitive": "forlange",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/fɔrlaŋˀə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/forlange#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 127,
+    "infinitive": "formulere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[fɒmuˈleˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/formulere"
+      }
+    ]
+  },
+  {
+    "rank": 128,
+    "infinitive": "formå",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[fʌˈmɔˀ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/form%C3%A5#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 129,
+    "infinitive": "forsinke",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[fʌˈseŋˀgə]",
+        "source": "https://ordnet.dk/ddo/ordbog/forsinke"
+      }
+    ]
+  },
+  {
+    "rank": 130,
+    "infinitive": "forstå",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[fʌˈsd̥ɔˀ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/forst%C3%A5#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 131,
+    "infinitive": "forsvare",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[fʌˈsvɑˀɑ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/forsvare#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 132,
+    "infinitive": "forsvinde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[fʌˈsvenˀə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/forsvinde#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 133,
+    "infinitive": "forsøge",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/fɔrsøːɡə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/fors%C3%B8ge#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 134,
+    "infinitive": "fortjene",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[fʌˈtjεˀnə]",
+        "source": "https://ordnet.dk/ddo/ordbog/fortjene"
+      }
+    ]
+  },
+  {
+    "rank": 135,
+    "infinitive": "fortsætte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈfɒːd̥ˌsɛd̥ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/forts%C3%A6tte#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 136,
+    "infinitive": "fortælle",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/fɔˈtɛlˀə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/fort%C3%A6lle#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 137,
+    "infinitive": "forudsætte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈfɒuðˌsεdə]",
+        "source": "https://ordnet.dk/ddo/ordbog/foruds%C3%A6tte"
+      }
+    ]
+  },
+  {
+    "rank": 138,
+    "infinitive": "forvandle",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[fʌˈvanˀlə]",
+        "source": "https://ordnet.dk/ddo/ordbog/forvandle"
+      }
+    ]
+  },
+  {
+    "rank": 139,
+    "infinitive": "forvente",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/fʌvɛnˀtə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/forvente#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 140,
+    "infinitive": "fremgå",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ˌgɔˀ]",
+        "source": "https://ordnet.dk/ddo/ordbog/fremg%C3%A5"
+      }
+    ]
+  },
+  {
+    "rank": 141,
+    "infinitive": "fremhæve",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ˌhεˀvə]",
+        "source": "https://ordnet.dk/ddo/ordbog/fremh%C3%A6ve"
+      }
+    ]
+  },
+  {
+    "rank": 142,
+    "infinitive": "fremlægge",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": null,
+        "source": "https://ordnet.dk/ddo/ordbog/freml%C3%A6gge",
+        "audioUrl": "https://static.ordnet.dk/mp3/11015/11015890_1.mp3"
+      }
+    ]
+  },
+  {
+    "rank": 143,
+    "infinitive": "fremstille",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ˈfʁamˌsdelˀə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/fremstille#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 144,
+    "infinitive": "fremsætte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": null,
+        "source": "https://ordnet.dk/ddo/ordbog/frems%C3%A6tte",
+        "audioUrl": "https://static.ordnet.dk/mp3/11015/11015963_1.mp3"
+      }
+    ]
+  },
+  {
+    "rank": 145,
+    "infinitive": "friste",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈfʁɛsd̥ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/friste#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 146,
+    "infinitive": "frygte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈfʁ̥œɡ̊d̥ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/frygte#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 147,
+    "infinitive": "fungere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[fɔŋˈgeˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/fungere"
+      }
+    ]
+  },
+  {
+    "rank": 148,
+    "infinitive": "fylde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/fylə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/fylde#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 149,
+    "infinitive": "fyre",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/fyːrə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/fyre#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 150,
+    "infinitive": "føde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/føːðə/",
+        "audioUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/76/Da-f%C3%B8de.ogg/Da-f%C3%B8de.ogg.mp3",
+        "source": "https://en.wiktionary.org/wiki/f%C3%B8de#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 151,
+    "infinitive": "føle",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈføːlə]",
+        "audioUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/b2/Da-f%C3%B8le.ogg/Da-f%C3%B8le.ogg.mp3",
+        "source": "https://en.wiktionary.org/wiki/f%C3%B8le#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 152,
+    "infinitive": "følge",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈføljə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/f%C3%B8lge#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 153,
+    "infinitive": "føre",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/føːrə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/f%C3%B8re#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 154,
+    "infinitive": "få",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈfɔˀ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/f%C3%A5#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 155,
+    "infinitive": "gemme",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ɡɛmə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/gemme#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 156,
+    "infinitive": "genere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/sjeneːˀrə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/genere#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 157,
+    "infinitive": "gennemføre",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈɡɛnəmˌføˀʌ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/gennemf%C3%B8re#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 158,
+    "infinitive": "gennemgå",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ˌgɔˀ]",
+        "source": "https://ordnet.dk/ddo/ordbog/gennemg%C3%A5"
+      }
+    ]
+  },
+  {
+    "rank": 159,
+    "infinitive": "gentage",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈgεnˌtæˀ]",
+        "source": "https://ordnet.dk/ddo/ordbog/gentage"
+      }
+    ]
+  },
+  {
+    "rank": 160,
+    "infinitive": "gide",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈɡ̊iːðə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/gide#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 161,
+    "infinitive": "gifte sig",
+    "method": "components",
+    "sources": [
+      {
+        "ipa": "/ɡiftə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/gifte#Danish"
+      },
+      {
+        "ipa": "/saj/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/sig#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 162,
+    "infinitive": "give",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈɡ̊iˀ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/give#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 163,
+    "infinitive": "glemme",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ˈklemə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/glemme#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 164,
+    "infinitive": "glide",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈgliːðə]",
+        "source": "https://ordnet.dk/ddo/ordbog/glide"
+      }
+    ]
+  },
+  {
+    "rank": 165,
+    "infinitive": "glæde sig",
+    "method": "components",
+    "sources": [
+      {
+        "ipa": "/ɡlɛːdə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/gl%C3%A6de#Danish"
+      },
+      {
+        "ipa": "/saj/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/sig#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 166,
+    "infinitive": "godkende",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ˌkεnˀə]",
+        "source": "https://ordnet.dk/ddo/ordbog/godkende"
+      }
+    ]
+  },
+  {
+    "rank": 167,
+    "infinitive": "gribe",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈgʁiːbə]",
+        "source": "https://ordnet.dk/ddo/ordbog/gribe"
+      }
+    ]
+  },
+  {
+    "rank": 168,
+    "infinitive": "grine",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ɡriːnə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/grine#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 169,
+    "infinitive": "græde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ˈɡraːðə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/gr%C3%A6de#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 170,
+    "infinitive": "gøre",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ɡœrə/",
+        "audioUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/4/42/Da-g%C3%B8re.ogg/Da-g%C3%B8re.ogg.mp3",
+        "source": "https://en.wiktionary.org/wiki/g%C3%B8re#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 171,
+    "infinitive": "gå",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈɡ̊ɔˀ]",
+        "audioUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/86/Da-g%C3%A5.ogg/Da-g%C3%A5.ogg.mp3",
+        "source": "https://en.wiktionary.org/wiki/g%C3%A5#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 172,
+    "infinitive": "hade",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/haːdə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/hade#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 173,
+    "infinitive": "handle",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/hanlə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/handle#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 174,
+    "infinitive": "have",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ha(ːˀ)/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/have#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 175,
+    "infinitive": "hedde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈheðə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/hedde#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 176,
+    "infinitive": "hente",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈhɛndə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/hente#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 177,
+    "infinitive": "henvende sig",
+    "method": "components",
+    "sources": [
+      {
+        "ipa": "[-ˌvεnˀə]",
+        "source": "https://ordnet.dk/ddo/ordbog/henvende"
+      },
+      {
+        "ipa": "/saj/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/sig#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 178,
+    "infinitive": "henvise",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ˌviˀsə]",
+        "source": "https://ordnet.dk/ddo/ordbog/henvise"
+      }
+    ]
+  },
+  {
+    "rank": 179,
+    "infinitive": "herske",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈhæɐ̯sɡ̊ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/herske#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 180,
+    "infinitive": "hilse",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/hilsə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/hilse#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 181,
+    "infinitive": "hindre",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/hendrə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/hindre#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 182,
+    "infinitive": "hjælpe",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈjɛlb̥ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/hj%C3%A6lpe#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 183,
+    "infinitive": "holde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈhʌlə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/holde#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 184,
+    "infinitive": "hoppe",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/hɔpə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/hoppe#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 185,
+    "infinitive": "huske",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈhusɡ̊ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/huske#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 186,
+    "infinitive": "hvile sig",
+    "method": "components",
+    "sources": [
+      {
+        "ipa": "[ˈviːlə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/hvile#Danish"
+      },
+      {
+        "ipa": "/saj/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/sig#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 187,
+    "infinitive": "hviske",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈʋesɡ̊ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/hviske#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 188,
+    "infinitive": "hælde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈhεlə]",
+        "source": "https://ordnet.dk/ddo/ordbog/h%C3%A6lde"
+      }
+    ]
+  },
+  {
+    "rank": 189,
+    "infinitive": "hænge, (tr).",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈhɛŋə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/h%C3%A6nge#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 190,
+    "infinitive": "hænge (intr).",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈhɛŋə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/h%C3%A6nge#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 191,
+    "infinitive": "hævde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/hɛvdə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/h%C3%A6vde#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 192,
+    "infinitive": "hæve",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/hɛːvə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/h%C3%A6ve#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 193,
+    "infinitive": "høre",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ˈhøːʁə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/h%C3%B8re#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 194,
+    "infinitive": "håbe",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/hɔːbə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/h%C3%A5be#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 195,
+    "infinitive": "inddrage",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ˌdʁɑˀwə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/inddrage#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 196,
+    "infinitive": "indebære",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ˌbεˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/indeb%C3%A6re"
+      }
+    ]
+  },
+  {
+    "rank": 197,
+    "infinitive": "indeholde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈenəˌhʌlˀə]",
+        "source": "https://ordnet.dk/ddo/ordbog/indeholde"
+      }
+    ]
+  },
+  {
+    "rank": 198,
+    "infinitive": "indføre",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈenˌføˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/indf%C3%B8re"
+      }
+    ]
+  },
+  {
+    "rank": 199,
+    "infinitive": "indgå",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈenˌgɔˀ]",
+        "source": "https://ordnet.dk/ddo/ordbog/indg%C3%A5"
+      }
+    ]
+  },
+  {
+    "rank": 200,
+    "infinitive": "indlede",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈenˌleˀðə]",
+        "source": "https://ordnet.dk/ddo/ordbog/indlede"
+      }
+    ]
+  },
+  {
+    "rank": 201,
+    "infinitive": "indrette",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈenˌʁadə]",
+        "source": "https://ordnet.dk/ddo/ordbog/indrette"
+      }
+    ]
+  },
+  {
+    "rank": 202,
+    "infinitive": "indrømme",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈenˌʁɶmˀə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/indr%C3%B8mme#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 203,
+    "infinitive": "indstille",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈenˌsdelˀə]",
+        "source": "https://ordnet.dk/ddo/ordbog/indstille"
+      }
+    ]
+  },
+  {
+    "rank": 204,
+    "infinitive": "indtage",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ˌtæˀ]",
+        "source": "https://ordnet.dk/ddo/ordbog/indtage"
+      }
+    ]
+  },
+  {
+    "rank": 205,
+    "infinitive": "installere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ensdaˈleˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/installere"
+      }
+    ]
+  },
+  {
+    "rank": 206,
+    "infinitive": "inspirere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ensbiˈʁεˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/inspirere"
+      }
+    ]
+  },
+  {
+    "rank": 207,
+    "infinitive": "interessere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[entˢʁ̥ɐˈseˀɐ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/interessere#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 208,
+    "infinitive": "investere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[envəˈsdeˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/investere"
+      }
+    ]
+  },
+  {
+    "rank": 209,
+    "infinitive": "invitere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[enviˈteˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/invitere"
+      }
+    ]
+  },
+  {
+    "rank": 210,
+    "infinitive": "irritere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[iɐ̯iˈteˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/irritere"
+      }
+    ]
+  },
+  {
+    "rank": 211,
+    "infinitive": "kalde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈkalə]",
+        "source": "https://ordnet.dk/ddo/ordbog/kalde"
+      }
+    ]
+  },
+  {
+    "rank": 212,
+    "infinitive": "kaste",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈkʰasd̥ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/kaste#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 213,
+    "infinitive": "kende",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ˈkɛnə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/kende#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 214,
+    "infinitive": "kigge",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/kikə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/kigge#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 215,
+    "infinitive": "klare",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/klarə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/klare#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 216,
+    "infinitive": "klippe",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈklebə]",
+        "source": "https://ordnet.dk/ddo/ordbog/klippe"
+      }
+    ]
+  },
+  {
+    "rank": 217,
+    "infinitive": "klæde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈkʰl̥ɛˀ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/kl%C3%A6de#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 218,
+    "infinitive": "knuse",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈknuːsə]",
+        "source": "https://ordnet.dk/ddo/ordbog/knuse"
+      }
+    ]
+  },
+  {
+    "rank": 219,
+    "infinitive": "knytte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈknydə]",
+        "source": "https://ordnet.dk/ddo/ordbog/knytte"
+      }
+    ]
+  },
+  {
+    "rank": 220,
+    "infinitive": "koge",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/kɔːɣə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/koge#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 221,
+    "infinitive": "kombinere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[kʌmbiˈneˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/kombinere"
+      }
+    ]
+  },
+  {
+    "rank": 222,
+    "infinitive": "komme",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈkʰʌmə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/komme#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 223,
+    "infinitive": "kommentere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[kɔmənˈteˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/kommentere"
+      }
+    ]
+  },
+  {
+    "rank": 224,
+    "infinitive": "koncentrere sig",
+    "method": "components",
+    "sources": [
+      {
+        "ipa": "[kʌnsənˈtʁεˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/koncentrere"
+      },
+      {
+        "ipa": "/saj/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/sig#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 225,
+    "infinitive": "konstatere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[kʌnsdaˈteˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/konstatere"
+      }
+    ]
+  },
+  {
+    "rank": 226,
+    "infinitive": "kontakte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[kɔnˈtɑgdə]",
+        "source": "https://ordnet.dk/ddo/ordbog/kontakte"
+      }
+    ]
+  },
+  {
+    "rank": 227,
+    "infinitive": "kontrollere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[kʌntʁoˈleˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/kontrollere"
+      }
+    ]
+  },
+  {
+    "rank": 228,
+    "infinitive": "koste",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈkɔsdə]",
+        "source": "https://ordnet.dk/ddo/ordbog/koste"
+      }
+    ]
+  },
+  {
+    "rank": 229,
+    "infinitive": "kritisere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[kʁidiˈseˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/kritisere"
+      }
+    ]
+  },
+  {
+    "rank": 230,
+    "infinitive": "kræve",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/krɛːvə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/kr%C3%A6ve#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 231,
+    "infinitive": "kunne",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈkʰunə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/kunne#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 232,
+    "infinitive": "kunne lide",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[kʰunə ˈliˀ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/kunne%20lide#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 233,
+    "infinitive": "kysse",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/køsə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/kysse#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 234,
+    "infinitive": "kæmpe",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/kɛmbə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/k%C3%A6mpe#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 235,
+    "infinitive": "købe",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈkʰøːb̥ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/k%C3%B8be#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 236,
+    "infinitive": "køre",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/køːrə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/k%C3%B8re#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 237,
+    "infinitive": "lade",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈla]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/lade#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 238,
+    "infinitive": "lade som om",
+    "method": "components",
+    "sources": [
+      {
+        "ipa": "[ˈla]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/lade#Danish"
+      },
+      {
+        "ipa": "/sɔm/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/som#Danish"
+      },
+      {
+        "ipa": "[ʌm]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/om#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 239,
+    "infinitive": "lande",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈlanə]",
+        "source": "https://ordnet.dk/ddo/ordbog/lande"
+      }
+    ]
+  },
+  {
+    "rank": 240,
+    "infinitive": "lave",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ˈlaːvə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/lave#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 241,
+    "infinitive": "le",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[leˀ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/le#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 242,
+    "infinitive": "lede",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ˈleːðə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/lede#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 243,
+    "infinitive": "lege",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/lajə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/lege#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 244,
+    "infinitive": "leje",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/lajə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/leje#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 245,
+    "infinitive": "lette",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/lɛtə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/lette#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 246,
+    "infinitive": "leve",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈleːʋə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/leve#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 247,
+    "infinitive": "levere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/leverə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/levere#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 248,
+    "infinitive": "lide",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈliːðə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/lide#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 249,
+    "infinitive": "ligge (intr.)",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈleɡ̊ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/ligge#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 250,
+    "infinitive": "ligne",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈliːnə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/ligne#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 251,
+    "infinitive": "lokke",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/lɔkə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/lokke#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 252,
+    "infinitive": "love",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ˈlɔːvə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/love#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 253,
+    "infinitive": "lukke",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈlɔɡ̊ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/lukke#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 254,
+    "infinitive": "lyde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈlyːðə]",
+        "source": "https://ordnet.dk/ddo/ordbog/lyde"
+      }
+    ]
+  },
+  {
+    "rank": 255,
+    "infinitive": "lykkes",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/løkəs/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/lykkes#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 256,
+    "infinitive": "lyse",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/lyːsə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/lyse#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 257,
+    "infinitive": "lytte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ˈlydə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/lytte#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 258,
+    "infinitive": "lægge (tr.)",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈlɛɡ̊ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/l%C3%A6gge#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 259,
+    "infinitive": "lære",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈlɛːɐ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/l%C3%A6re#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 260,
+    "infinitive": "læse",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ˈlɛːsə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/l%C3%A6se#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 261,
+    "infinitive": "løbe",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/løːbə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/l%C3%B8be#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 262,
+    "infinitive": "løfte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈløfdə]",
+        "source": "https://ordnet.dk/ddo/ordbog/l%C3%B8fte"
+      }
+    ]
+  },
+  {
+    "rank": 263,
+    "infinitive": "løse",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈløːsə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/l%C3%B8se#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 264,
+    "infinitive": "låne",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈlɔːnə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/l%C3%A5ne#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 265,
+    "infinitive": "male",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ˈmaːlə/",
+        "audioUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/8/8e/Da-male.ogg/Da-male.ogg.mp3",
+        "source": "https://en.wiktionary.org/wiki/male#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 266,
+    "infinitive": "mangle",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/manɡlə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/mangle#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 267,
+    "infinitive": "meddele",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈmɛðˌd̥eːˀlə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/meddele#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 268,
+    "infinitive": "medføre",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ˌføˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/medf%C3%B8re"
+      }
+    ]
+  },
+  {
+    "rank": 269,
+    "infinitive": "medvirke",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ˌviɐ̯gə]",
+        "source": "https://ordnet.dk/ddo/ordbog/medvirke"
+      }
+    ]
+  },
+  {
+    "rank": 270,
+    "infinitive": "melde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈmεlə]",
+        "source": "https://ordnet.dk/ddo/ordbog/melde"
+      }
+    ]
+  },
+  {
+    "rank": 271,
+    "infinitive": "mene",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/meːnə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/mene#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 272,
+    "infinitive": "minde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈmenə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/minde#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 273,
+    "infinitive": "miste",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/mestə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/miste#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 274,
+    "infinitive": "modtage",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈmoðˌtæˀ]",
+        "source": "https://ordnet.dk/ddo/ordbog/modtage"
+      }
+    ]
+  },
+  {
+    "rank": 275,
+    "infinitive": "myrde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/myrdə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/myrde#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 276,
+    "infinitive": "mærke",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/mɛrkə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/m%C3%A6rke#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 277,
+    "infinitive": "møde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈmøːðə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/m%C3%B8de#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 278,
+    "infinitive": "mødes",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈmøːðəs]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/m%C3%B8des#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 279,
+    "infinitive": "måle",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/mɔːlə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/m%C3%A5le#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 280,
+    "infinitive": "måtte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ˈmɔtə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/m%C3%A5tte#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 281,
+    "infinitive": "nedlægge",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": null,
+        "source": "https://ordnet.dk/ddo/ordbog/nedl%C3%A6gge",
+        "audioUrl": "https://static.ordnet.dk/mp3/11035/11035699_1.mp3"
+      }
+    ]
+  },
+  {
+    "rank": 282,
+    "infinitive": "nedsætte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": null,
+        "source": "https://ordnet.dk/ddo/ordbog/neds%C3%A6tte",
+        "audioUrl": "https://static.ordnet.dk/mp3/11035/11035766_1.mp3"
+      }
+    ]
+  },
+  {
+    "rank": 283,
+    "infinitive": "nikke",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/nike/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/nikke#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 284,
+    "infinitive": "notere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[noˈteˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/notere"
+      }
+    ]
+  },
+  {
+    "rank": 285,
+    "infinitive": "nyde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/nyːdə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/nyde#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 286,
+    "infinitive": "nægte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈnεgdə]",
+        "source": "https://ordnet.dk/ddo/ordbog/n%C3%A6gte"
+      }
+    ]
+  },
+  {
+    "rank": 287,
+    "infinitive": "nærme sig",
+    "method": "components",
+    "sources": [
+      {
+        "ipa": "[ˈnæɐ̯mə]",
+        "source": "https://ordnet.dk/ddo/ordbog/n%C3%A6rme"
+      },
+      {
+        "ipa": "/saj/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/sig#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 288,
+    "infinitive": "nøjes med",
+    "method": "components",
+    "sources": [
+      {
+        "ipa": "[ˈnʌjə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/n%C3%B8jes#Danish"
+      },
+      {
+        "ipa": "/mɛð/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/med#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 289,
+    "infinitive": "nå",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/nɔːˀ/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/n%C3%A5#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 290,
+    "infinitive": "offentliggøre",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈʌfn̩(d̥)liˌɡ̊œːˀɐ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/offentligg%C3%B8re#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 291,
+    "infinitive": "omfatte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": null,
+        "source": "https://ordnet.dk/ddo/ordbog/omfatte",
+        "audioUrl": "https://static.ordnet.dk/mp3/11037/11037099_1.mp3"
+      }
+    ]
+  },
+  {
+    "rank": 292,
+    "infinitive": "omgive",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ˌgiˀ]",
+        "source": "https://ordnet.dk/ddo/ordbog/omgive"
+      }
+    ]
+  },
+  {
+    "rank": 293,
+    "infinitive": "opbygge",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈʌbˌbygə]",
+        "source": "https://ordnet.dk/ddo/ordbog/opbygge"
+      }
+    ]
+  },
+  {
+    "rank": 294,
+    "infinitive": "opdage",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈʌbˌdæˀjə]",
+        "source": "https://ordnet.dk/ddo/ordbog/opdage"
+      }
+    ]
+  },
+  {
+    "rank": 295,
+    "infinitive": "operere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[obəˈʁεˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/operere"
+      }
+    ]
+  },
+  {
+    "rank": 296,
+    "infinitive": "opfatte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": null,
+        "source": "https://ordnet.dk/ddo/ordbog/opfatte",
+        "audioUrl": "https://static.ordnet.dk/mp3/11037/11037404_1.mp3"
+      }
+    ]
+  },
+  {
+    "rank": 297,
+    "infinitive": "opfinde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ɔpfenˀə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/opfinde#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 298,
+    "infinitive": "opfordre",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ˌfɒˀdʁʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/opfordre"
+      }
+    ]
+  },
+  {
+    "rank": 299,
+    "infinitive": "opfylde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ˌfylˀə]",
+        "source": "https://ordnet.dk/ddo/ordbog/opfylde"
+      }
+    ]
+  },
+  {
+    "rank": 300,
+    "infinitive": "opføre",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ˌføˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/opf%C3%B8re"
+      }
+    ]
+  },
+  {
+    "rank": 301,
+    "infinitive": "opgive",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ˌgiˀ]",
+        "source": "https://ordnet.dk/ddo/ordbog/opgive"
+      }
+    ]
+  },
+  {
+    "rank": 302,
+    "infinitive": "ophæve",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ˌhεˀvə]",
+        "source": "https://ordnet.dk/ddo/ordbog/oph%C3%A6ve"
+      }
+    ]
+  },
+  {
+    "rank": 303,
+    "infinitive": "opleve",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈʌbˌleˀvə]",
+        "source": "https://ordnet.dk/ddo/ordbog/opleve"
+      }
+    ]
+  },
+  {
+    "rank": 304,
+    "infinitive": "oplyse",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ɔplyːˀsə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/oplyse#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 305,
+    "infinitive": "opnå",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈʌbˌnɔˀ]",
+        "source": "https://ordnet.dk/ddo/ordbog/opn%C3%A5"
+      }
+    ]
+  },
+  {
+    "rank": 306,
+    "infinitive": "oprette",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈʌbˌʁadə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/oprette#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 307,
+    "infinitive": "opstille",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈʌbˌsdelˀə]",
+        "source": "https://ordnet.dk/ddo/ordbog/opstille"
+      }
+    ]
+  },
+  {
+    "rank": 308,
+    "infinitive": "opstå",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈʌb̥ˌsd̥ɔˀ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/opst%C3%A5#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 309,
+    "infinitive": "optage",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈʌbˌtæˀ]",
+        "source": "https://ordnet.dk/ddo/ordbog/optage"
+      }
+    ]
+  },
+  {
+    "rank": 310,
+    "infinitive": "optræde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈʌb̥ˌtˢʁ̥ɛˀðə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/optr%C3%A6de#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 311,
+    "infinitive": "orientere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ɒiənˈteˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/orientere"
+      }
+    ]
+  },
+  {
+    "rank": 312,
+    "infinitive": "overbevise",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈɒwʌbeˌviˀsə]",
+        "source": "https://ordnet.dk/ddo/ordbog/overbevise"
+      }
+    ]
+  },
+  {
+    "rank": 313,
+    "infinitive": "overføre",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈɒwʌˌføˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/overf%C3%B8re"
+      }
+    ]
+  },
+  {
+    "rank": 314,
+    "infinitive": "overholde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ˌhʌlˀə]",
+        "source": "https://ordnet.dk/ddo/ordbog/overholde"
+      }
+    ]
+  },
+  {
+    "rank": 315,
+    "infinitive": "overlade",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ˌlæˀðə]",
+        "source": "https://ordnet.dk/ddo/ordbog/overlade"
+      }
+    ]
+  },
+  {
+    "rank": 316,
+    "infinitive": "overleve",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈɒwʌˌleˀvə]",
+        "source": "https://ordnet.dk/ddo/ordbog/overleve"
+      }
+    ]
+  },
+  {
+    "rank": 317,
+    "infinitive": "overraske",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈɒwɐˌʁɑsɡ̊ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/overraske#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 318,
+    "infinitive": "overtage",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈɒwʌˌtˢæˀ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/overtage#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 319,
+    "infinitive": "overveje",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈɒwɐˌʋɑjˀə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/overveje#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 320,
+    "infinitive": "pakke",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈpɑgə]",
+        "source": "https://ordnet.dk/ddo/ordbog/pakke"
+      }
+    ]
+  },
+  {
+    "rank": 321,
+    "infinitive": "passe",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈpasə]",
+        "source": "https://ordnet.dk/ddo/ordbog/passe"
+      }
+    ]
+  },
+  {
+    "rank": 322,
+    "infinitive": "pege",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/pajə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/pege#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 323,
+    "infinitive": "placere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[pʰl̥aˈseˀɐ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/placere#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 324,
+    "infinitive": "planlægge",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈplæːnˌlεgə]",
+        "source": "https://ordnet.dk/ddo/ordbog/planl%C3%A6gge"
+      }
+    ]
+  },
+  {
+    "rank": 325,
+    "infinitive": "pleje",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ˈplajə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/pleje#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 326,
+    "infinitive": "presse",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈpʰʁ̥asə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/presse#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 327,
+    "infinitive": "producere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/produseːrə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/producere#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 328,
+    "infinitive": "præge",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈpʁɛːjə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/pr%C3%A6ge#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 329,
+    "infinitive": "præsentere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[pʁεsənˈteˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/pr%C3%A6sentere"
+      }
+    ]
+  },
+  {
+    "rank": 330,
+    "infinitive": "prøve",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/prøːvə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/pr%C3%B8ve#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 331,
+    "infinitive": "pudse",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈpusə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/pudse#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 332,
+    "infinitive": "påvirke",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈpʌˌviɐ̯gə]",
+        "source": "https://ordnet.dk/ddo/ordbog/p%C3%A5virke"
+      }
+    ]
+  },
+  {
+    "rank": 333,
+    "infinitive": "ramme",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈʁɑmə]",
+        "source": "https://ordnet.dk/ddo/ordbog/ramme"
+      }
+    ]
+  },
+  {
+    "rank": 334,
+    "infinitive": "reagere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ʁεaˈgeˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/reagere"
+      }
+    ]
+  },
+  {
+    "rank": 335,
+    "infinitive": "redde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/reðə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/redde#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 336,
+    "infinitive": "reducere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ʁεduˈseˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/reducere"
+      }
+    ]
+  },
+  {
+    "rank": 337,
+    "infinitive": "registrere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ʁεgiˈsdʁεˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/registrere"
+      }
+    ]
+  },
+  {
+    "rank": 338,
+    "infinitive": "regne",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ˈrɑjnə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/regne#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 339,
+    "infinitive": "rejse",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈʁɑjsə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/rejse#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 340,
+    "infinitive": "rense",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/rɛnsə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/rense#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 341,
+    "infinitive": "repræsentere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ʁεpʁεsənˈteˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/repr%C3%A6sentere"
+      }
+    ]
+  },
+  {
+    "rank": 342,
+    "infinitive": "respektere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ʁεsbεgˈteˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/respektere"
+      }
+    ]
+  },
+  {
+    "rank": 343,
+    "infinitive": "rette",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/rɛtə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/rette#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 344,
+    "infinitive": "ride",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/riːðə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/ride#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 345,
+    "infinitive": "ringe",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈʁεŋə]",
+        "source": "https://ordnet.dk/ddo/ordbog/ringe"
+      }
+    ]
+  },
+  {
+    "rank": 346,
+    "infinitive": "risikere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ʁisiˈkeˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/risikere"
+      }
+    ]
+  },
+  {
+    "rank": 347,
+    "infinitive": "rive",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/riːvə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/rive#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 348,
+    "infinitive": "rose",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/roːsə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/rose#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 349,
+    "infinitive": "rulle",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/rulə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/rulle#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 350,
+    "infinitive": "rumme",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈʁɔmə]",
+        "source": "https://ordnet.dk/ddo/ordbog/rumme"
+      }
+    ]
+  },
+  {
+    "rank": 351,
+    "infinitive": "rydde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈʁyðə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/rydde#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 352,
+    "infinitive": "ryge",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ryː.ə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/ryge#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 353,
+    "infinitive": "rykke",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈʁœgə]",
+        "source": "https://ordnet.dk/ddo/ordbog/rykke"
+      }
+    ]
+  },
+  {
+    "rank": 354,
+    "infinitive": "ryste",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈʁœsdə]",
+        "source": "https://ordnet.dk/ddo/ordbog/ryste"
+      }
+    ]
+  },
+  {
+    "rank": 355,
+    "infinitive": "række",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈʁaɡ̊ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/r%C3%A6kke#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 356,
+    "infinitive": "røre",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ˈrøːrə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/r%C3%B8re#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 357,
+    "infinitive": "råbe",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/rɔːbə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/r%C3%A5be#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 358,
+    "infinitive": "råde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈʁɔːðə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/r%C3%A5de#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 359,
+    "infinitive": "samle",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/samlə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/samle#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 360,
+    "infinitive": "sammenligne",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsɑmənˌliˀnə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/sammenligne#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 361,
+    "infinitive": "satse",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsadsə]",
+        "source": "https://ordnet.dk/ddo/ordbog/satse"
+      }
+    ]
+  },
+  {
+    "rank": 362,
+    "infinitive": "savne",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/savnə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/savne#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 363,
+    "infinitive": "se",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈseˀ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/se#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 364,
+    "infinitive": "sejle",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsɑjlə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/sejle#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 365,
+    "infinitive": "sende",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsɛnə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/sende#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 366,
+    "infinitive": "servere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[sæɐ̯ˈveˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/servere"
+      }
+    ]
+  },
+  {
+    "rank": 367,
+    "infinitive": "ses",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈseˀs]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/ses#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 368,
+    "infinitive": "sidde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈseðə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/sidde#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 369,
+    "infinitive": "sige",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsiːə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/sige#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 370,
+    "infinitive": "sikre",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsegʁʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/sikre"
+      }
+    ]
+  },
+  {
+    "rank": 371,
+    "infinitive": "skabe",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/skaːbə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/skabe#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 372,
+    "infinitive": "skade",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/skaːðə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/skade#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 373,
+    "infinitive": "skaffe",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsɡ̥ɑfə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/skaffe#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 374,
+    "infinitive": "ske",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[sɡ̊eˀ]",
+        "audioUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/0/05/Da-ske.ogg/Da-ske.ogg.mp3",
+        "source": "https://en.wiktionary.org/wiki/ske#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 375,
+    "infinitive": "skifte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsgifdə]",
+        "source": "https://ordnet.dk/ddo/ordbog/skifte"
+      }
+    ]
+  },
+  {
+    "rank": 376,
+    "infinitive": "skinne",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/skenə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/skinne#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 377,
+    "infinitive": "skjule",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/skjuːlə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/skjule#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 378,
+    "infinitive": "skrige",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsgʁiːə]",
+        "source": "https://ordnet.dk/ddo/ordbog/skrige"
+      }
+    ]
+  },
+  {
+    "rank": 379,
+    "infinitive": "skrive",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/skriːvə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/skrive#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 380,
+    "infinitive": "skræmme",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsgʁamə]",
+        "source": "https://ordnet.dk/ddo/ordbog/skr%C3%A6mme"
+      }
+    ]
+  },
+  {
+    "rank": 381,
+    "infinitive": "skubbe",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/skɔbɘ/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/skubbe#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 382,
+    "infinitive": "skuffe",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsɡɔfə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/skuffe#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 383,
+    "infinitive": "skulle",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsɡ̊ulə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/skulle#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 384,
+    "infinitive": "skyde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsɡ̊yːðə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/skyde#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 385,
+    "infinitive": "skyldes",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsgylə]",
+        "source": "https://ordnet.dk/ddo/ordbog/skyldes"
+      }
+    ]
+  },
+  {
+    "rank": 386,
+    "infinitive": "skære",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/skɛːrə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/sk%C3%A6re#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 387,
+    "infinitive": "slippe",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/slepə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/slippe#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 388,
+    "infinitive": "slukke",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈslɔɡ̊ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/slukke#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 389,
+    "infinitive": "slutte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈslud̥ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/slutte#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 390,
+    "infinitive": "slå",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/slɔːˀ/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/sl%C3%A5#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 391,
+    "infinitive": "slås",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/slɔs/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/sl%C3%A5s#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 392,
+    "infinitive": "smage",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsmæːjə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/smage#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 393,
+    "infinitive": "smide",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsmiːðə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/smide#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 394,
+    "infinitive": "smile",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/smiːlø/",
+        "audioUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/7/76/Da-smile.ogg/Da-smile.ogg.mp3",
+        "source": "https://en.wiktionary.org/wiki/smile#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 395,
+    "infinitive": "smitte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsmed̥ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/smitte#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 396,
+    "infinitive": "snakke",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/snakə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/snakke#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 397,
+    "infinitive": "sove",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/sɔvə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/sove#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 398,
+    "infinitive": "spare",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/spaːrə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/spare#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 399,
+    "infinitive": "spille",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/spelə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/spille#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 400,
+    "infinitive": "spise",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/spiːsə/",
+        "audioUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f1/Da-spise.ogg/Da-spise.ogg.mp3",
+        "source": "https://en.wiktionary.org/wiki/spise#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 401,
+    "infinitive": "sprede",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsb̥ʁɛːðə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/sprede#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 402,
+    "infinitive": "springe",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsb̥ʁeŋə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/springe#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 403,
+    "infinitive": "spørge",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsb̥ɶɐ̯wə]",
+        "audioUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/b/bd/Da-sp%C3%B8rge.ogg/Da-sp%C3%B8rge.ogg.mp3",
+        "source": "https://en.wiktionary.org/wiki/sp%C3%B8rge#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 404,
+    "infinitive": "stamme",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsdɑmə]",
+        "source": "https://ordnet.dk/ddo/ordbog/stamme"
+      }
+    ]
+  },
+  {
+    "rank": 405,
+    "infinitive": "standse",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsd̥ansə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/standse#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 406,
+    "infinitive": "starte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/startə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/starte#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 407,
+    "infinitive": "stemme",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsd̥ɛmə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/stemme#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 408,
+    "infinitive": "stege",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/stajə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/stege#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 409,
+    "infinitive": "stige",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsd̥iːə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/stige#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 410,
+    "infinitive": "stikke",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsd̥eɡ̊ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/stikke#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 411,
+    "infinitive": "stikke af",
+    "method": "components",
+    "sources": [
+      {
+        "ipa": "[ˈsd̥eɡ̊ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/stikke#Danish"
+      },
+      {
+        "ipa": "[a]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/af#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 412,
+    "infinitive": "stille",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsd̥elə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/stille#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 413,
+    "infinitive": "stjæle",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/stjɛːlə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/stj%C3%A6le#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 414,
+    "infinitive": "stole på",
+    "method": "components",
+    "sources": [
+      {
+        "ipa": "/stoːlə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/stole#Danish"
+      },
+      {
+        "ipa": "[pʰɔ̽]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/p%C3%A5#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 415,
+    "infinitive": "stoppe",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsd̥ʌb̥ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/stoppe#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 416,
+    "infinitive": "straffe",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsdʁɑfə]",
+        "source": "https://ordnet.dk/ddo/ordbog/straffe"
+      }
+    ]
+  },
+  {
+    "rank": 417,
+    "infinitive": "stramme",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsdʁɑmə]",
+        "source": "https://ordnet.dk/ddo/ordbog/stramme"
+      }
+    ]
+  },
+  {
+    "rank": 418,
+    "infinitive": "strække",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/strɛkə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/str%C3%A6kke#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 419,
+    "infinitive": "studere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[sd̥uˈd̥eˀɐ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/studere#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 420,
+    "infinitive": "styre",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/styːrə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/styre#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 421,
+    "infinitive": "styrke",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsdyɐ̯gə]",
+        "source": "https://ordnet.dk/ddo/ordbog/styrke"
+      }
+    ]
+  },
+  {
+    "rank": 422,
+    "infinitive": "støde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/støːðə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/st%C3%B8de#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 423,
+    "infinitive": "støde på",
+    "method": "components",
+    "sources": [
+      {
+        "ipa": "/støːðə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/st%C3%B8de#Danish"
+      },
+      {
+        "ipa": "[pʰɔ̽]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/p%C3%A5#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 424,
+    "infinitive": "støtte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/støtə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/st%C3%B8tte#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 425,
+    "infinitive": "stå",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsd̥ɔˀ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/st%C3%A5#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 426,
+    "infinitive": "stå op",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[sd̥ɔ ˈʌb̥]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/st%C3%A5%20op#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 427,
+    "infinitive": "svare",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/svaːrə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/svare#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 428,
+    "infinitive": "svigte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsʋeɡ̊d̥ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/svigte#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 429,
+    "infinitive": "svinge",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsveŋə]",
+        "source": "https://ordnet.dk/ddo/ordbog/svinge"
+      }
+    ]
+  },
+  {
+    "rank": 430,
+    "infinitive": "sy",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/syː/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/sy#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 431,
+    "infinitive": "synes",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsynəs]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/synes#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 432,
+    "infinitive": "synge",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ˈsønɡə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/synge#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 433,
+    "infinitive": "synke",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/sønkə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/synke#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 434,
+    "infinitive": "sælge",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/sɛlɣə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/s%C3%A6lge#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 435,
+    "infinitive": "sænke",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/sɛnkə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/s%C3%A6nke#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 436,
+    "infinitive": "sætte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈsɛd̥ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/s%C3%A6tte#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 437,
+    "infinitive": "søge",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/søːɣə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/s%C3%B8ge#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 438,
+    "infinitive": "sørge for",
+    "method": "components",
+    "sources": [
+      {
+        "ipa": "/sœrɣə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/s%C3%B8rge#Danish"
+      },
+      {
+        "ipa": "/foːr/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/for#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 439,
+    "infinitive": "tabe",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈtˢæːb̥ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/tabe#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 440,
+    "infinitive": "tage",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ta(ːˀ)/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/tage#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 441,
+    "infinitive": "tage hjem",
+    "method": "components",
+    "sources": [
+      {
+        "ipa": "/ta(ːˀ)/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/tage#Danish"
+      },
+      {
+        "ipa": "[ˈjɛmˀ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/hjem#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 442,
+    "infinitive": "takke",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈtˢɑɡ̊ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/takke#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 443,
+    "infinitive": "tale",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/tsʰaːlə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/tale#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 444,
+    "infinitive": "tegne",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈtˢɑjnə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/tegne#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 445,
+    "infinitive": "tilbringe",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈtˢelˌb̥ʁɛŋˀə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/tilbringe#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 446,
+    "infinitive": "tilbyde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ˌbyˀðə]",
+        "source": "https://ordnet.dk/ddo/ordbog/tilbyde"
+      }
+    ]
+  },
+  {
+    "rank": 447,
+    "infinitive": "tilføje",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈtˢelˌfʌjˀə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/tilf%C3%B8je#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 448,
+    "infinitive": "tilhøre",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈtˢelˌhøˀɐ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/tilh%C3%B8re#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 449,
+    "infinitive": "tillade",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ˈteˌladə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/tillade#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 450,
+    "infinitive": "tjene",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈtɕɛːnə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/tjene#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 451,
+    "infinitive": "tro",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/troːˀ/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/tro#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 452,
+    "infinitive": "true",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/truːə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/true#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 453,
+    "infinitive": "trykke",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈtˢʁ̥œɡ̊ə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/trykke#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 454,
+    "infinitive": "træde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/trɛːðə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/tr%C3%A6de#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 455,
+    "infinitive": "træffe",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈtˢʁ̥afə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/tr%C3%A6ffe#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 456,
+    "infinitive": "trække",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/trɛkə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/tr%C3%A6kke#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 457,
+    "infinitive": "trænge",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/trɛŋə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/tr%C3%A6nge#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 458,
+    "infinitive": "trænge ind",
+    "method": "components",
+    "sources": [
+      {
+        "ipa": "/trɛŋə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/tr%C3%A6nge#Danish"
+      },
+      {
+        "ipa": "[ˈenˀ]",
+        "source": "https://ordnet.dk/ddo/ordbog/ind"
+      }
+    ]
+  },
+  {
+    "rank": 459,
+    "infinitive": "turde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈtˢoːɐ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/turde#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 460,
+    "infinitive": "tvinge",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/tveŋə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/tvinge#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 461,
+    "infinitive": "tyde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈtˢyːðə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/tyde#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 462,
+    "infinitive": "tælle",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈtεlə]",
+        "source": "https://ordnet.dk/ddo/ordbog/t%C3%A6lle"
+      }
+    ]
+  },
+  {
+    "rank": 463,
+    "infinitive": "tænde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/tɛnə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/t%C3%A6nde#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 464,
+    "infinitive": "tænke",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/tɛnkə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/t%C3%A6nke#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 465,
+    "infinitive": "tømme",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/tœmə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/t%C3%B8mme#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 466,
+    "infinitive": "tørre",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈtɶɐ̯ʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/t%C3%B8rre"
+      }
+    ]
+  },
+  {
+    "rank": 467,
+    "infinitive": "tåle",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ˈtɔːlə/",
+        "audioUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/6/6e/Da-t%C3%A5le.ogg/Da-t%C3%A5le.ogg.mp3",
+        "source": "https://en.wiktionary.org/wiki/t%C3%A5le#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 468,
+    "infinitive": "udarbejde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ɑˌbɑjˀdə]",
+        "source": "https://ordnet.dk/ddo/ordbog/udarbejde"
+      }
+    ]
+  },
+  {
+    "rank": 469,
+    "infinitive": "udbrede",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ˌbʁεˀðə]",
+        "source": "https://ordnet.dk/ddo/ordbog/udbrede"
+      }
+    ]
+  },
+  {
+    "rank": 470,
+    "infinitive": "uddanne",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈuðˌdanˀə]",
+        "source": "https://ordnet.dk/ddo/ordbog/uddanne"
+      }
+    ]
+  },
+  {
+    "rank": 471,
+    "infinitive": "udelukke",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/uːdəlɔkə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/udelukke#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 472,
+    "infinitive": "udføre",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈuðˌføˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/udf%C3%B8re"
+      }
+    ]
+  },
+  {
+    "rank": 473,
+    "infinitive": "udgive",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈuðˌgiˀ]",
+        "source": "https://ordnet.dk/ddo/ordbog/udgive"
+      }
+    ]
+  },
+  {
+    "rank": 474,
+    "infinitive": "udgøre",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ˌgɶˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/udg%C3%B8re"
+      }
+    ]
+  },
+  {
+    "rank": 475,
+    "infinitive": "udkomme",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ˌkʌmə]",
+        "source": "https://ordnet.dk/ddo/ordbog/udkomme"
+      }
+    ]
+  },
+  {
+    "rank": 476,
+    "infinitive": "udlevere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": null,
+        "source": "https://ordnet.dk/ddo/ordbog/udlevere",
+        "audioUrl": "https://static.ordnet.dk/mp3/12003/12003951_1.mp3"
+      }
+    ]
+  },
+  {
+    "rank": 477,
+    "infinitive": "udløse",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ˌløˀsə]",
+        "source": "https://ordnet.dk/ddo/ordbog/udl%C3%B8se"
+      }
+    ]
+  },
+  {
+    "rank": 478,
+    "infinitive": "udnytte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": null,
+        "source": "https://ordnet.dk/ddo/ordbog/udnytte",
+        "audioUrl": "https://static.ordnet.dk/mp3/12004/12004007_1.mp3"
+      }
+    ]
+  },
+  {
+    "rank": 479,
+    "infinitive": "udstyre",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈuðˌsdyˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/udstyre"
+      }
+    ]
+  },
+  {
+    "rank": 480,
+    "infinitive": "udsætte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": null,
+        "source": "https://ordnet.dk/ddo/ordbog/uds%C3%A6tte",
+        "audioUrl": "https://static.ordnet.dk/mp3/12004/12004220_1.mp3"
+      }
+    ]
+  },
+  {
+    "rank": 481,
+    "infinitive": "udtale",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ˌtæːlə]",
+        "source": "https://ordnet.dk/ddo/ordbog/udtale"
+      }
+    ]
+  },
+  {
+    "rank": 482,
+    "infinitive": "udtrykke",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/udtrœkə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/udtrykke#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 483,
+    "infinitive": "udvide",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈuðˌviðˀə]",
+        "source": "https://ordnet.dk/ddo/ordbog/udvide"
+      }
+    ]
+  },
+  {
+    "rank": 484,
+    "infinitive": "udvikle",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ˈuðˌveɡlə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/udvikle#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 485,
+    "infinitive": "underholde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈɔnʌˌhʌlˀə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/underholde#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 486,
+    "infinitive": "understrege",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[-ˌsdʁɑjˀə]",
+        "source": "https://ordnet.dk/ddo/ordbog/understrege"
+      }
+    ]
+  },
+  {
+    "rank": 487,
+    "infinitive": "undersøge",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈɔnʌˌsøˀjə]",
+        "source": "https://ordnet.dk/ddo/ordbog/unders%C3%B8ge"
+      }
+    ]
+  },
+  {
+    "rank": 488,
+    "infinitive": "undgå",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈɔnˌɡ̊ɔˀ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/undg%C3%A5#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 489,
+    "infinitive": "undre sig",
+    "method": "components",
+    "sources": [
+      {
+        "ipa": "[ˈɔnd̥ʁɐ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/undre#Danish"
+      },
+      {
+        "ipa": "/saj/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/sig#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 490,
+    "infinitive": "vaccinere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[vɑgsiˈneˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/vaccinere"
+      }
+    ]
+  },
+  {
+    "rank": 491,
+    "infinitive": "vare",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/vaːrə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/vare#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 492,
+    "infinitive": "variere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[vɑiˈeˀʌ]",
+        "source": "https://ordnet.dk/ddo/ordbog/variere"
+      }
+    ]
+  },
+  {
+    "rank": 493,
+    "infinitive": "vaske",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈvasgə]",
+        "source": "https://ordnet.dk/ddo/ordbog/vaske"
+      }
+    ]
+  },
+  {
+    "rank": 494,
+    "infinitive": "vedtage",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈʋeðˌtˢæˀ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/vedtage#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 495,
+    "infinitive": "veje",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈvɑːjə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/veje#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 496,
+    "infinitive": "vende",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈʋɛnə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/vende#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 497,
+    "infinitive": "vente",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/vɛntə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/vente#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 498,
+    "infinitive": "vide",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/viːðə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/vide#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 499,
+    "infinitive": "ville",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/vilə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/ville#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 500,
+    "infinitive": "vinde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/venə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/vinde#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 501,
+    "infinitive": "virke",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈviɐ̯gə]",
+        "source": "https://ordnet.dk/ddo/ordbog/virke"
+      }
+    ]
+  },
+  {
+    "rank": 502,
+    "infinitive": "vise",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈʋiːsə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/vise#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 503,
+    "infinitive": "vokse",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/vɔksə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/vokse#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 504,
+    "infinitive": "vurdere",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ʋuɐ̯ˈd̥eˀɐ]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/vurdere#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 505,
+    "infinitive": "vække",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/vɛkə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/v%C3%A6kke#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 506,
+    "infinitive": "vælge",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈʋɛljə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/v%C3%A6lge#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 507,
+    "infinitive": "vælte",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/vɛltə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/v%C3%A6lte#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 508,
+    "infinitive": "være",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ˈvɛːʁə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/v%C3%A6re#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 509,
+    "infinitive": "vågne",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈʋɔwnə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/v%C3%A5gne#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 510,
+    "infinitive": "yde",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈyːð̠ˠə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/yde#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 511,
+    "infinitive": "ændre",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ɛndrə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/%C3%A6ndre#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 512,
+    "infinitive": "ødelægge",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/øːðəlɛɡə/",
+        "audioUrl": "https://upload.wikimedia.org/wikipedia/commons/transcoded/9/97/Da-%C3%B8del%C3%A6gge.ogg/Da-%C3%B8del%C3%A6gge.ogg.mp3",
+        "source": "https://en.wiktionary.org/wiki/%C3%B8del%C3%A6gge#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 513,
+    "infinitive": "øge",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/øːjə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/%C3%B8ge#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 514,
+    "infinitive": "ønske",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "[ˈønsɡə]",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/%C3%B8nske#Danish"
+      }
+    ]
+  },
+  {
+    "rank": 515,
+    "infinitive": "åbne",
+    "method": "dictionary",
+    "sources": [
+      {
+        "ipa": "/ˈɔːbnə/",
+        "audioUrl": null,
+        "source": "https://en.wiktionary.org/wiki/%C3%A5bne#Danish"
+      }
+    ]
+  }
+]

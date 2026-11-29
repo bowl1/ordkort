@@ -72,6 +72,14 @@ Tick the box when the task is merged.
   - Read `Data/verbs.json` at startup after migrations; 100 verbs per deck; validate entries.
   - **Tests first:** import into empty database creates the expected decks and cards; running it twice creates no duplicates; an invalid entry is skipped and the rest are imported.
 
+- [x] **T4.1a Vocabulary learning content**
+  - **Status:** implemented on `feat/t4.1a-verb-learning-content` (not merged). Tests first failed for missing learning fields/enricher; the custom-translation pairing test also failed before its fix. All 127 tests pass against PostgreSQL; Release build: zero warnings, zero errors. Publish includes all 515 enriched entries. Original lexical fields verified unchanged; 504 entries have dictionary IPA, 11 have recording fallback, all 515 have speech text. Playback UI remains a frontend task.
+  - Add a Danish example, Chinese translation, common usage, dictionary pronunciation/audio where available, and Danish speech text for all 515 entries.
+  - Add nullable learning fields and a migration; expose them through card DTOs and imports.
+  - Backfill only empty learning fields on matching source rank/infinitive; preserve custom content, original forms, and review progress. Never attach a source translation to a different custom example.
+  - **Tests first:** complete bundled data; import and API round-trip; idempotent/non-destructive backfill; legacy migration upgrade; pronunciation language and valid audio URLs.
+  - **Done when:** all 515 entries enriched; build has no warnings; all tests pass; sources and API/model changes documented.
+
 - [ ] **T4.2 Stats endpoint**
   - `GET /api/stats` (fields as in `docs/DESIGN.md`).
   - **Tests first (FakeTimeProvider):** counts for due today, reviewed today and total cards match seeded data.

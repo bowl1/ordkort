@@ -56,11 +56,13 @@ dotnet run --project src/Ordkort.Api
 # http://localhost:5000/scalar
 ```
 
-Startup applies migrations and imports the bundled vocabulary only if there are no decks. The 515 entries form six decks (100/100/100/100/100/15 cards). Restarting preserves existing data and review progress. `rank` / `frequencyRank` is the source-list order, not a verified frequency ranking.
+Startup applies migrations and imports the bundled vocabulary only if there are no decks. The 515 entries form six decks (100/100/100/100/100/15 cards). Restarting fills blank learning fields on cards matching both source rank and infinitive, preserving custom content, original vocabulary and review progress. `rank` / `frequencyRank` is the source-list order, not a verified frequency ranking.
 
 For manual migration commands, install `dotnet-ef` 10.0.15 and run `dotnet ef database update --project src/Ordkort.Api` with the same connection string. `SeedData__Enabled=false` disables startup migration/import when managing initialization separately.
 
-The React frontend will be added in milestone 5.
+Each entry includes a Danish example, Chinese translation, usage notes and Danish speech text. Dictionary IPA is available for 504 entries; the remaining 11 have dictionary audio links. Recording URLs are available for 24 entries overall. Source IPA conventions and compound abbreviations are preserved and explained in usage notes. See [learning content sources](docs/VERB_DATA.md).
+
+The React frontend, including pronunciation playback, will be added in milestone 5. Browser speech synthesis depends on an available Danish voice; API pronunciation fields alone do not play audio.
 
 Run the tests with Docker running. Testcontainers starts a separate temporary PostgreSQL instance and resets its database between tests; it does not use the local Compose database:
 
