@@ -50,7 +50,8 @@ Tick the box when the task is merged.
 
 ## Milestone 3 — Cards and the review flow
 
-- [ ] **T3.1 Card endpoints**
+- [x] **T3.1 Card endpoints**
+  - **Status:** squash-merged into local `main` from `feat/t3.1-card-endpoints`; 27 new API cases first produced 23 missing-route failures and 4 passing not-found checks. All 71 tests now pass against PostgreSQL; Release build: zero warnings. Covers create/list/search/update/delete, duplicate constraints, validation, and preservation of review progress.
   - `GET/POST /api/decks/{deckId}/cards` (`?search=` on infinitive and meanings), `PUT/DELETE /api/cards/{id}`.
   - **Tests first:** create → 201; duplicate infinitive in same deck → 409; same infinitive in another deck → 201; search finds by Danish and by English; unknown deck → 404.
 

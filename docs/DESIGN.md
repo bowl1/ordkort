@@ -201,6 +201,16 @@ public class Card : Entity
 - 无效名称返回 400，不存在的卡组返回 404，均使用 ProblemDetails。PUT 先校验请求，再查询卡组。名称允许重复。
 - `DeckEndpoints` 处理 HTTP 与校验，`DeckService` 访问数据库并投影到 DTO；所有数据库操作异步传递 CancellationToken。接口不返回 EF 实体。
 
+**词卡接口（T3.1）**
+
+- `GET /api/decks/{deckId}/cards?search=`：返回该组的词卡 DTO 列表，按 id 升序。search 去掉首尾空白后，对不定式及中英文释义做不区分大小写的子串匹配；`%`、`_` 和反斜杠按普通字符处理。空 search 返回全部；无匹配时返回 `[]`；卡组不存在返回 404。
+- POST / PUT 请求字段为 `infinitive`、`present`、`past`、`pastParticiple`、`meaningEn`、`meaningZh`、`frequencyRank` 和可选 `example`。六个文本字段必须含非空白字符，frequencyRank 为正整数。文本保存前去掉首尾空白；example 可省略或为 null。
+- POST 成功返回 201 和新词卡 DTO（不提供 Location，也不新增单卡 GET 路由）。新卡使用 `Card.CreateNew` 设置默认复习状态及 UTC 导入时间。
+- PUT 成功返回 200 和更新后的 DTO，覆盖词汇字段，省略 example 会清空例句；卡组归属、CreatedAt 和四个复习状态字段不变。请求中的额外排程字段不会生效。
+- DTO 字段：`id`、`deckId`、六个词汇文本字段、`example`、`frequencyRank`、`easeFactor`、`intervalDays`、`repetitions`、`dueAt`、`createdAt`；不返回导航属性。
+- DELETE 成功返回 204，无响应体，并级联删除复习记录。词卡不存在返回 404。
+- 无效输入返回 400；先校验输入，再查找资源。创建或修改触发同卡组不定式唯一约束时返回 409，其他数据库异常不转换为重复错误。唯一性沿用数据库精确比较（区分大小写），不同卡组允许同词，所有错误使用 ProblemDetails。
+
 **提交复习：请求**
 
 ```json
