@@ -1,6 +1,6 @@
 # Ordkort
 
-A flashcard app for learning the 500 most common Danish verbs, with spaced repetition (SM-2).
+A Danish verb flashcard app with spaced repetition (SM-2), using 515 entries from a user-provided vocabulary list.
 
 > 🚧 Work in progress — see [TASKS.md](TASKS.md) for progress.
 
@@ -8,7 +8,7 @@ A flashcard app for learning the 500 most common Danish verbs, with spaced repet
 
 ## Features
 
-- 500 common Danish verbs with all forms (infinitive, present, past, past participle), English and Chinese meanings
+- 515 verb entries from the supplied PDF, including phrases, with infinitive, present, past and past participle forms, plus English and Chinese learning glosses
 - SM-2 spaced repetition: answer Again / Hard / Good / Easy and each card comes back at the right time
 - Decks, search, and simple study statistics
 - REST API with OpenAPI documentation
@@ -40,24 +40,25 @@ Requirements: .NET 10 SDK, Docker, Node.js 20+
 
 The API provides `/health`, development API documentation, the initial EF Core data model and migration, deck CRUD endpoints at `/api/decks`, card CRUD/search endpoints, and due-card queries at `/api/decks/{deckId}/due?limit=20`. Reviews can be submitted to `POST /api/cards/{id}/review` with `{ "quality": 4 }`; the API applies SM-2 and records the review atomically. The frontend is planned in milestone 5.
 
-Run the current scaffold:
+Set up the local database once:
 
 ```bash
+cp .env.example .env
+# Edit .env and replace the POSTGRES_PASSWORD placeholder before starting PostgreSQL.
+docker compose up -d
+```
+
+Set the API connection string to match your local .env password (the API does not load .env automatically), then start the API:
+
+```bash
+export ConnectionStrings__Default='Host=localhost;Port=5432;Database=ordkort;Username=ordkort;Password=YOUR_LOCAL_PASSWORD'
 dotnet run --project src/Ordkort.Api
-# http://localhost:5000/health
 # http://localhost:5000/scalar
 ```
 
-To create the local database, copy `.env.example` to `.env`, replace its password placeholder, then run:
+Startup applies migrations and imports the bundled vocabulary only if there are no decks. The 515 entries form six decks (100/100/100/100/100/15 cards). Restarting preserves existing data and review progress. `rank` / `frequencyRank` is the source-list order, not a verified frequency ranking.
 
-```bash
-docker compose up -d
-# Set this to match your local .env password; the API does not load .env automatically.
-export ConnectionStrings__Default='Host=localhost;Port=5432;Database=ordkort;Username=ordkort;Password=YOUR_LOCAL_PASSWORD'
-dotnet tool install --global dotnet-ef --version 10.0.15
-dotnet ef database update --project src/Ordkort.Api
-dotnet run --project src/Ordkort.Api      # API docs at /scalar
-```
+For manual migration commands, install `dotnet-ef` 10.0.15 and run `dotnet ef database update --project src/Ordkort.Api` with the same connection string. `SeedData__Enabled=false` disables startup migration/import when managing initialization separately.
 
 The React frontend will be added in milestone 5.
 
@@ -83,4 +84,6 @@ TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock dotnet test
 
 ## Word list
 
-<!-- Source and license of the verb list -->
+The input is the user-provided [original vocabulary PDF](docs/data/verblist.pdf) (`verblist copy.pdf`) (PDF metadata: Anders Basby, 2012-01-25). Despite its “500” title, it contains 515 distinct entries. Danish source forms are retained, including explicitly documented suspected errors; English and Chinese learning glosses were added with dictionary references.
+
+See [data sources, transformation rules, attribution and review notes](docs/VERB_DATA.md). The PDF supplied no redistribution license; its reuse permission remains unconfirmed. Wiktionary-derived glosses are attributed separately under CC BY-SA 4.0. The original PDF is included unchanged at the user’s request; the downloaded dictionary dump is not included.

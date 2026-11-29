@@ -1,6 +1,7 @@
 namespace Ordkort.Api.Dtos;
 
 // 编辑请求只包含词汇内容，不允许客户端直接设置复习进度或移动卡组。
+// FrequencyRank 沿用现有 API 字段名，在当前 PDF 数据中表示词表顺序。
 public sealed record SaveCardRequest(
     string? Infinitive, string? Present, string? Past, string? PastParticiple,
     string? MeaningEn, string? MeaningZh, int FrequencyRank, string? Example = null);

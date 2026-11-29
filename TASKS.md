@@ -67,7 +67,8 @@ Tick the box when the task is merged.
 
 ## Milestone 4 — Seed data and statistics
 
-- [ ] **T4.1 Import verbs**
+- [x] **T4.1 Import verbs**
+  - **Status:** squash-merged into local `main` from `feat/t4.1-import-verbs`; tests first failed to compile before SeedData existed. All 115 tests pass against PostgreSQL; Release build and local publish: zero warnings. Bundled PDF data contains 515 entries (source order, not frequency rank), imported into 6 decks. Published-app smoke test verified migration, first import, repeat startup, and preservation of review progress. Source/translation notes and original-form issues recorded in `docs/VERB_DATA.md`. PDF redistribution permission remains unconfirmed.
   - Read `Data/verbs.json` at startup after migrations; 100 verbs per deck; validate entries.
   - **Tests first:** import into empty database creates the expected decks and cards; running it twice creates no duplicates; an invalid entry is skipped and the rest are imported.
 

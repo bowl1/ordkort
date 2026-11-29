@@ -13,6 +13,7 @@ builder.Services.Configure<RouteHandlerOptions>(options => options.ThrowOnBadReq
 builder.Services.AddScoped<DeckService>();
 builder.Services.AddScoped<CardService>();
 builder.Services.AddScoped<ReviewService>();
+builder.Services.AddScoped<SeedData>();
 // 排程器没有可变状态，整个应用可共享一个实例；服务通过 IScheduler 使用它。
 builder.Services.AddSingleton<IScheduler, Sm2Scheduler>();
 builder.Services.AddSingleton(TimeProvider.System);
@@ -20,6 +21,18 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
 
 var app = builder.Build();
+
+// 启动前准备数据库：先应用迁移，再读取随应用发布的词表。
+// 测试可关闭这段初始化，由 fixture 自行控制数据库内容。
+if (app.Configuration.GetValue("SeedData:Enabled", true))
+{
+    await using var scope = app.Services.CreateAsyncScope();
+    var cancellationToken = app.Lifetime.ApplicationStopping;
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    await db.Database.MigrateAsync(cancellationToken);
+    await using var data = File.OpenRead(Path.Combine(app.Environment.ContentRootPath, "Data", "verbs.json"));
+    await scope.ServiceProvider.GetRequiredService<SeedData>().ImportAsync(data, cancellationToken);
+}
 
 app.UseStatusCodePages();
 

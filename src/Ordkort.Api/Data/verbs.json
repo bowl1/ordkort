@@ -1,0 +1,4637 @@
+[
+  {
+    "rank": 1,
+    "infinitive": "acceptere",
+    "present": "accepterer",
+    "past": "accepterede",
+    "pastParticiple": "accepteret",
+    "en": "to accept",
+    "zh": "接受"
+  },
+  {
+    "rank": 2,
+    "infinitive": "adskille",
+    "present": "adskiller",
+    "past": "adskilte",
+    "pastParticiple": "adskilt",
+    "en": "to separate; distinguish",
+    "zh": "分开；区分"
+  },
+  {
+    "rank": 3,
+    "infinitive": "advare",
+    "present": "advarer",
+    "past": "advarede",
+    "pastParticiple": "advaret",
+    "en": "to warn",
+    "zh": "警告"
+  },
+  {
+    "rank": 4,
+    "infinitive": "afbryde",
+    "present": "afbryder",
+    "past": "afbrød",
+    "pastParticiple": "afbrudt",
+    "en": "to interrupt, to disconnect",
+    "zh": "打断；断开"
+  },
+  {
+    "rank": 5,
+    "infinitive": "afgive",
+    "present": "afgiver",
+    "past": "afgav",
+    "pastParticiple": "afgivet",
+    "en": "to hand over; emit",
+    "zh": "交出；发出"
+  },
+  {
+    "rank": 6,
+    "infinitive": "afgøre",
+    "present": "afgør",
+    "past": "afgjorde",
+    "pastParticiple": "afgjort",
+    "en": "to decide, determine, settle",
+    "zh": "决定；裁定"
+  },
+  {
+    "rank": 7,
+    "infinitive": "aflevere",
+    "present": "afleverer",
+    "past": "afleverede",
+    "pastParticiple": "afleveret",
+    "en": "to hand in; deliver",
+    "zh": "交付；上交"
+  },
+  {
+    "rank": 8,
+    "infinitive": "aflyse",
+    "present": "aflyser",
+    "past": "aflyste",
+    "pastParticiple": "aflyst",
+    "en": "to cancel",
+    "zh": "取消"
+  },
+  {
+    "rank": 9,
+    "infinitive": "afløse",
+    "present": "afløser",
+    "past": "afløste",
+    "pastParticiple": "afløst",
+    "en": "to replace; relieve",
+    "zh": "接替；替换"
+  },
+  {
+    "rank": 10,
+    "infinitive": "afskaffe",
+    "present": "afskaffer",
+    "past": "afskaffede",
+    "pastParticiple": "afskaffet",
+    "en": "to disband",
+    "zh": "废除"
+  },
+  {
+    "rank": 11,
+    "infinitive": "afslutte",
+    "present": "afslutter",
+    "past": "afsluttede",
+    "pastParticiple": "afsluttet",
+    "en": "to finish; conclude",
+    "zh": "结束；完成"
+  },
+  {
+    "rank": 12,
+    "infinitive": "afvise",
+    "present": "afviser",
+    "past": "afviste",
+    "pastParticiple": "afvist",
+    "en": "to reject",
+    "zh": "拒绝"
+  },
+  {
+    "rank": 13,
+    "infinitive": "anbefale",
+    "present": "anbefaler",
+    "past": "anbefalede",
+    "pastParticiple": "anbefalet",
+    "en": "to recommend",
+    "zh": "推荐；建议"
+  },
+  {
+    "rank": 14,
+    "infinitive": "anbringe",
+    "present": "anbringer",
+    "past": "anbragte",
+    "pastParticiple": "anbragt",
+    "en": "to place; accommodate",
+    "zh": "放置；安置"
+  },
+  {
+    "rank": 15,
+    "infinitive": "ane",
+    "present": "aner",
+    "past": "anede",
+    "pastParticiple": "anet",
+    "en": "to suspect; sense vaguely",
+    "zh": "隐约察觉；猜想"
+  },
+  {
+    "rank": 16,
+    "infinitive": "anerkende",
+    "present": "anerkender",
+    "past": "anerkendte",
+    "pastParticiple": "anerkendt",
+    "en": "to acknowledge; recognize",
+    "zh": "承认；认可"
+  },
+  {
+    "rank": 17,
+    "infinitive": "angive",
+    "present": "angiver",
+    "past": "angav",
+    "pastParticiple": "angivet",
+    "en": "to indicate; report",
+    "zh": "指出；举报"
+  },
+  {
+    "rank": 18,
+    "infinitive": "angå",
+    "present": "angår",
+    "past": "angik",
+    "pastParticiple": "angået",
+    "en": "to concern",
+    "zh": "涉及；关系到"
+  },
+  {
+    "rank": 19,
+    "infinitive": "anholde",
+    "present": "anholder",
+    "past": "anholdt",
+    "pastParticiple": "anholdt",
+    "en": "to arrest",
+    "zh": "逮捕"
+  },
+  {
+    "rank": 20,
+    "infinitive": "ankomme",
+    "present": "ankommer",
+    "past": "ankom",
+    "pastParticiple": "ankommet",
+    "en": "to get to a certain place; to arrive",
+    "zh": "到达"
+  },
+  {
+    "rank": 21,
+    "infinitive": "anmelde",
+    "present": "anmelder",
+    "past": "anmeldte",
+    "pastParticiple": "anmeldt",
+    "en": "to report; review",
+    "zh": "报告；评论"
+  },
+  {
+    "rank": 22,
+    "infinitive": "anse",
+    "present": "anser",
+    "past": "anså",
+    "pastParticiple": "anset",
+    "en": "to consider, regard",
+    "zh": "认为；看作"
+  },
+  {
+    "rank": 23,
+    "infinitive": "ansætte",
+    "present": "ansætter",
+    "past": "ansatte",
+    "pastParticiple": "ansat",
+    "en": "to employ; appoint",
+    "zh": "雇用；任命"
+  },
+  {
+    "rank": 24,
+    "infinitive": "anvende",
+    "present": "anvender",
+    "past": "anvendte",
+    "pastParticiple": "anvendt",
+    "en": "to use, apply, utilize",
+    "zh": "使用；应用"
+  },
+  {
+    "rank": 25,
+    "infinitive": "arbejde",
+    "present": "arbejder",
+    "past": "arbejdede",
+    "pastParticiple": "arbejdet",
+    "en": "to work",
+    "zh": "工作"
+  },
+  {
+    "rank": 26,
+    "infinitive": "arrangere",
+    "present": "arrangerer",
+    "past": "arrangerede",
+    "pastParticiple": "arrangeret",
+    "en": "to arrange; organize",
+    "zh": "安排；组织"
+  },
+  {
+    "rank": 27,
+    "infinitive": "arrestere",
+    "present": "arresterer",
+    "past": "arresterede",
+    "pastParticiple": "arresteret",
+    "en": "to arrest",
+    "zh": "逮捕"
+  },
+  {
+    "rank": 28,
+    "infinitive": "bage",
+    "present": "bager",
+    "past": "bagte",
+    "pastParticiple": "bagt",
+    "en": "to bake",
+    "zh": "烘烤"
+  },
+  {
+    "rank": 29,
+    "infinitive": "banke",
+    "present": "banker",
+    "past": "bankede",
+    "pastParticiple": "banket",
+    "en": "to knock; beat",
+    "zh": "敲打；跳动"
+  },
+  {
+    "rank": 30,
+    "infinitive": "bede",
+    "present": "beder",
+    "past": "bad",
+    "pastParticiple": "bedt",
+    "en": "to ask; pray",
+    "zh": "请求；祈祷"
+  },
+  {
+    "rank": 31,
+    "infinitive": "befinde",
+    "present": "befinder",
+    "past": "befandt",
+    "pastParticiple": "befundet",
+    "en": "to be situated; find",
+    "zh": "处于；位于"
+  },
+  {
+    "rank": 32,
+    "infinitive": "begrave",
+    "present": "begraver",
+    "past": "begravede",
+    "pastParticiple": "begravet",
+    "en": "to bury",
+    "zh": "埋葬"
+  },
+  {
+    "rank": 33,
+    "infinitive": "begrænse",
+    "present": "begrænser",
+    "past": "begrænsede",
+    "pastParticiple": "begrænset",
+    "en": "to limit; restrict",
+    "zh": "限制"
+  },
+  {
+    "rank": 34,
+    "infinitive": "begynde",
+    "present": "begynder",
+    "past": "begyndte",
+    "pastParticiple": "begyndt",
+    "en": "to start, begin, commence, open",
+    "zh": "开始"
+  },
+  {
+    "rank": 35,
+    "infinitive": "begå",
+    "present": "begår",
+    "past": "begik",
+    "pastParticiple": "begået",
+    "en": "to commit",
+    "zh": "犯下；做出"
+  },
+  {
+    "rank": 36,
+    "infinitive": "behandle",
+    "present": "behandler",
+    "past": "behandlede",
+    "pastParticiple": "behandlet",
+    "en": "to treat; handle",
+    "zh": "对待；处理；治疗"
+  },
+  {
+    "rank": 37,
+    "infinitive": "beholde",
+    "present": "beholder",
+    "past": "beholdt",
+    "pastParticiple": "beholdt",
+    "en": "to keep, retain, maintain",
+    "zh": "保留"
+  },
+  {
+    "rank": 38,
+    "infinitive": "behøve",
+    "present": "behøver",
+    "past": "behøvede",
+    "pastParticiple": "behøvet",
+    "en": "to need",
+    "zh": "需要"
+  },
+  {
+    "rank": 39,
+    "infinitive": "beklage",
+    "present": "beklager",
+    "past": "beklagede",
+    "pastParticiple": "beklaget",
+    "en": "to regret; apologize for",
+    "zh": "为……遗憾；道歉"
+  },
+  {
+    "rank": 40,
+    "infinitive": "bekræfte",
+    "present": "bekræfter",
+    "past": "bekræftede",
+    "pastParticiple": "bekræfted",
+    "en": "to confirm",
+    "zh": "确认"
+  },
+  {
+    "rank": 41,
+    "infinitive": "bemærke",
+    "present": "bemærker",
+    "past": "bemærkede",
+    "pastParticiple": "bemærket",
+    "en": "to notice; remark",
+    "zh": "注意到；指出"
+  },
+  {
+    "rank": 42,
+    "infinitive": "benytte",
+    "present": "benytter",
+    "past": "benyttede",
+    "pastParticiple": "benyttet",
+    "en": "to use",
+    "zh": "使用"
+  },
+  {
+    "rank": 43,
+    "infinitive": "beskrive",
+    "present": "beskriver",
+    "past": "beskrev",
+    "pastParticiple": "beskrevet",
+    "en": "to describe",
+    "zh": "描述"
+  },
+  {
+    "rank": 44,
+    "infinitive": "beskytte",
+    "present": "beskytter",
+    "past": "beskyttede",
+    "pastParticiple": "beskyttet",
+    "en": "to defend, protect",
+    "zh": "保护"
+  },
+  {
+    "rank": 45,
+    "infinitive": "beslutte",
+    "present": "beslutter",
+    "past": "besluttede",
+    "pastParticiple": "besluttet",
+    "en": "to decide",
+    "zh": "决定"
+  },
+  {
+    "rank": 46,
+    "infinitive": "bestemme",
+    "present": "bestemmer",
+    "past": "bestemte",
+    "pastParticiple": "bestemt",
+    "en": "to decide; determine",
+    "zh": "决定；确定"
+  },
+  {
+    "rank": 47,
+    "infinitive": "bestille",
+    "present": "bestiller",
+    "past": "bestilte",
+    "pastParticiple": "bestilt",
+    "en": "to order; book",
+    "zh": "订购；预订"
+  },
+  {
+    "rank": 48,
+    "infinitive": "bestå",
+    "present": "består",
+    "past": "bestod",
+    "pastParticiple": "bestået",
+    "en": "to consist; pass an exam",
+    "zh": "由……组成；通过考试"
+  },
+  {
+    "rank": 49,
+    "infinitive": "besætte",
+    "present": "besætter",
+    "past": "besatte",
+    "pastParticiple": "besat",
+    "en": "to occupy",
+    "zh": "占据"
+  },
+  {
+    "rank": 50,
+    "infinitive": "besøge",
+    "present": "besøger",
+    "past": "besøgte",
+    "pastParticiple": "besøgt",
+    "en": "to visit",
+    "zh": "访问；探望"
+  },
+  {
+    "rank": 51,
+    "infinitive": "betale",
+    "present": "betaler",
+    "past": "betalte",
+    "pastParticiple": "betalt",
+    "en": "to pay",
+    "zh": "支付"
+  },
+  {
+    "rank": 52,
+    "infinitive": "betyde",
+    "present": "betyder",
+    "past": "betød",
+    "pastParticiple": "betydet",
+    "en": "to mean",
+    "zh": "意味着"
+  },
+  {
+    "rank": 53,
+    "infinitive": "bevare",
+    "present": "bevarer",
+    "past": "bevarede",
+    "pastParticiple": "bevaret",
+    "en": "to preserve; protect",
+    "zh": "保存；保护"
+  },
+  {
+    "rank": 54,
+    "infinitive": "bevise",
+    "present": "beviser",
+    "past": "beviste",
+    "pastParticiple": "bevist",
+    "en": "to prove",
+    "zh": "证明"
+  },
+  {
+    "rank": 55,
+    "infinitive": "bevæge sig",
+    "present": "bevæger sig",
+    "past": "bevægede sig",
+    "pastParticiple": "bevæget sig",
+    "en": "to move oneself",
+    "zh": "移动；活动"
+  },
+  {
+    "rank": 56,
+    "infinitive": "bide",
+    "present": "bider",
+    "past": "bed",
+    "pastParticiple": "bidt",
+    "en": "to bite",
+    "zh": "咬"
+  },
+  {
+    "rank": 57,
+    "infinitive": "bidrage",
+    "present": "bidrager",
+    "past": "bidrog",
+    "pastParticiple": "bidraget",
+    "en": "to contribute",
+    "zh": "贡献"
+  },
+  {
+    "rank": 58,
+    "infinitive": "binde",
+    "present": "binder",
+    "past": "bandt",
+    "pastParticiple": "bundet",
+    "en": "to tie, bind",
+    "zh": "捆绑；系住"
+  },
+  {
+    "rank": 59,
+    "infinitive": "blande",
+    "present": "blander",
+    "past": "blandede",
+    "pastParticiple": "blandet",
+    "en": "to mix",
+    "zh": "混合"
+  },
+  {
+    "rank": 60,
+    "infinitive": "blive",
+    "present": "bliver",
+    "past": "blev",
+    "pastParticiple": "blevet",
+    "en": "to become; remain",
+    "zh": "变成；留下"
+  },
+  {
+    "rank": 61,
+    "infinitive": "blæse",
+    "present": "blæser",
+    "past": "blæste",
+    "pastParticiple": "blæst",
+    "en": "to blow",
+    "zh": "吹"
+  },
+  {
+    "rank": 62,
+    "infinitive": "bo",
+    "present": "bor",
+    "past": "boede",
+    "pastParticiple": "boet",
+    "en": "to live, reside, dwell",
+    "zh": "居住"
+  },
+  {
+    "rank": 63,
+    "infinitive": "brede sig",
+    "present": "breder sig",
+    "past": "bredte sig",
+    "pastParticiple": "bredt sig",
+    "en": "to spread",
+    "zh": "扩散；蔓延"
+  },
+  {
+    "rank": 64,
+    "infinitive": "bringe",
+    "present": "bringer",
+    "past": "bragte",
+    "pastParticiple": "bragt",
+    "en": "to bring",
+    "zh": "带来"
+  },
+  {
+    "rank": 65,
+    "infinitive": "bruge",
+    "present": "bruger",
+    "past": "brugte",
+    "pastParticiple": "brugt",
+    "en": "to use",
+    "zh": "使用"
+  },
+  {
+    "rank": 66,
+    "infinitive": "bryde",
+    "present": "bryder",
+    "past": "brød",
+    "pastParticiple": "brudt",
+    "en": "to break",
+    "zh": "打破；违反"
+  },
+  {
+    "rank": 67,
+    "infinitive": "bygge",
+    "present": "bygger",
+    "past": "byggede",
+    "pastParticiple": "bygget",
+    "en": "to build, construct",
+    "zh": "建造"
+  },
+  {
+    "rank": 68,
+    "infinitive": "bytte",
+    "present": "bytter",
+    "past": "byttede",
+    "pastParticiple": "byttet",
+    "en": "to exchange; swap",
+    "zh": "交换"
+  },
+  {
+    "rank": 69,
+    "infinitive": "bære",
+    "present": "bærer",
+    "past": "bar",
+    "pastParticiple": "båret",
+    "en": "to carry; bear",
+    "zh": "携带；承受"
+  },
+  {
+    "rank": 70,
+    "infinitive": "citere",
+    "present": "citerer",
+    "past": "citerede",
+    "pastParticiple": "citeret",
+    "en": "to quote",
+    "zh": "引用"
+  },
+  {
+    "rank": 71,
+    "infinitive": "danne",
+    "present": "danner",
+    "past": "dannede",
+    "pastParticiple": "dannet",
+    "en": "to shape, to form",
+    "zh": "形成；构成"
+  },
+  {
+    "rank": 72,
+    "infinitive": "danse",
+    "present": "danser",
+    "past": "dansede",
+    "pastParticiple": "danset",
+    "en": "to dance",
+    "zh": "跳舞"
+  },
+  {
+    "rank": 73,
+    "infinitive": "dele",
+    "present": "deler",
+    "past": "delte",
+    "pastParticiple": "delt",
+    "en": "to divide; share",
+    "zh": "分开；分享"
+  },
+  {
+    "rank": 74,
+    "infinitive": "deltage",
+    "present": "deltager",
+    "past": "deltog",
+    "pastParticiple": "deltaget",
+    "en": "to participate, take part",
+    "zh": "参加"
+  },
+  {
+    "rank": 75,
+    "infinitive": "diskutere",
+    "present": "diskuterer",
+    "past": "diskuterede",
+    "pastParticiple": "diskuteret",
+    "en": "to discuss",
+    "zh": "讨论"
+  },
+  {
+    "rank": 76,
+    "infinitive": "dominere",
+    "present": "dominerer",
+    "past": "dominerede",
+    "pastParticiple": "domineret",
+    "en": "to dominate",
+    "zh": "支配；占主导地位"
+  },
+  {
+    "rank": 77,
+    "infinitive": "drage",
+    "present": "drager",
+    "past": "drog",
+    "pastParticiple": "draget",
+    "en": "to draw; attract; travel",
+    "zh": "拉；吸引；前往"
+  },
+  {
+    "rank": 78,
+    "infinitive": "dreje",
+    "present": "drejer",
+    "past": "drejede",
+    "pastParticiple": "drejet",
+    "en": "to turn",
+    "zh": "转动"
+  },
+  {
+    "rank": 79,
+    "infinitive": "drikke",
+    "present": "drikker",
+    "past": "drak",
+    "pastParticiple": "drukket",
+    "en": "to drink",
+    "zh": "喝"
+  },
+  {
+    "rank": 80,
+    "infinitive": "drive",
+    "present": "driver",
+    "past": "drev",
+    "pastParticiple": "drevet",
+    "en": "to run; operate; drive",
+    "zh": "经营；驱动"
+  },
+  {
+    "rank": 81,
+    "infinitive": "dræbe",
+    "present": "dræber",
+    "past": "dræbte",
+    "pastParticiple": "dræbt",
+    "en": "to kill",
+    "zh": "杀死"
+  },
+  {
+    "rank": 82,
+    "infinitive": "drøfte",
+    "present": "drøfter",
+    "past": "drøftede",
+    "pastParticiple": "drøftet",
+    "en": "to discuss",
+    "zh": "讨论"
+  },
+  {
+    "rank": 83,
+    "infinitive": "drømme",
+    "present": "drømmer",
+    "past": "drømte",
+    "pastParticiple": "drømt",
+    "en": "to dream",
+    "zh": "做梦；梦想"
+  },
+  {
+    "rank": 84,
+    "infinitive": "dukke op",
+    "present": "dukker op",
+    "past": "dukkede op",
+    "pastParticiple": "dukket op",
+    "en": "to emerge, pop up",
+    "zh": "出现"
+  },
+  {
+    "rank": 85,
+    "infinitive": "dække",
+    "present": "dækker",
+    "past": "dækkede",
+    "pastParticiple": "dækket",
+    "en": "to cover",
+    "zh": "覆盖"
+  },
+  {
+    "rank": 86,
+    "infinitive": "dø",
+    "present": "dør",
+    "past": "døde",
+    "pastParticiple": "død",
+    "en": "to die",
+    "zh": "死亡"
+  },
+  {
+    "rank": 87,
+    "infinitive": "dømme",
+    "present": "dømmer",
+    "past": "dømte",
+    "pastParticiple": "dømt",
+    "en": "to judge; sentence",
+    "zh": "判断；判决"
+  },
+  {
+    "rank": 88,
+    "infinitive": "efterlade",
+    "present": "efterlader",
+    "past": "efterlod",
+    "pastParticiple": "efterladt",
+    "en": "to leave, leave behind, abandon",
+    "zh": "留下；遗弃"
+  },
+  {
+    "rank": 89,
+    "infinitive": "eje",
+    "present": "ejer",
+    "past": "ejede",
+    "pastParticiple": "ejet",
+    "en": "to own",
+    "zh": "拥有"
+  },
+  {
+    "rank": 90,
+    "infinitive": "eksistere",
+    "present": "eksisterer",
+    "past": "eksisterede",
+    "pastParticiple": "eksisteret",
+    "en": "to exist",
+    "zh": "存在"
+  },
+  {
+    "rank": 91,
+    "infinitive": "elske",
+    "present": "elsker",
+    "past": "elskede",
+    "pastParticiple": "elsket",
+    "en": "to love",
+    "zh": "爱"
+  },
+  {
+    "rank": 92,
+    "infinitive": "ende",
+    "present": "ender",
+    "past": "endte",
+    "pastParticiple": "endt",
+    "en": "to end, finish",
+    "zh": "结束"
+  },
+  {
+    "rank": 93,
+    "infinitive": "erkende",
+    "present": "erkender",
+    "past": "erkendte",
+    "pastParticiple": "erkendt",
+    "en": "to acknowledge, admit, concede",
+    "zh": "承认；认识到"
+  },
+  {
+    "rank": 94,
+    "infinitive": "erstatte",
+    "present": "erstatter",
+    "past": "erstattede",
+    "pastParticiple": "erstattet",
+    "en": "to replace, substitute",
+    "zh": "替换"
+  },
+  {
+    "rank": 95,
+    "infinitive": "falde",
+    "present": "falder",
+    "past": "faldt",
+    "pastParticiple": "faldet",
+    "en": "to fall",
+    "zh": "落下；跌倒"
+  },
+  {
+    "rank": 96,
+    "infinitive": "fange",
+    "present": "fanger",
+    "past": "fangede",
+    "pastParticiple": "fanget",
+    "en": "to catch, to capture",
+    "zh": "抓住；捕获"
+  },
+  {
+    "rank": 97,
+    "infinitive": "fastholde",
+    "present": "fastholder",
+    "past": "fastholdt",
+    "pastParticiple": "fastholdt",
+    "en": "to maintain; hold firmly",
+    "zh": "保持；坚持"
+  },
+  {
+    "rank": 98,
+    "infinitive": "fastslå",
+    "present": "fastslår",
+    "past": "fastslog",
+    "pastParticiple": "fastslået",
+    "en": "to establish, ascertain, determine",
+    "zh": "查明；确定"
+  },
+  {
+    "rank": 99,
+    "infinitive": "fastsætte",
+    "present": "fastsætter",
+    "past": "fastsatte",
+    "pastParticiple": "fastsat",
+    "en": "to fix, set, determine, stipulate",
+    "zh": "规定；确定"
+  },
+  {
+    "rank": 100,
+    "infinitive": "fatte",
+    "present": "fatter",
+    "past": "fattede",
+    "pastParticiple": "fattet",
+    "en": "to understand; grasp",
+    "zh": "理解；领会"
+  },
+  {
+    "rank": 101,
+    "infinitive": "fejre",
+    "present": "fejrer",
+    "past": "fejrede",
+    "pastParticiple": "fejret",
+    "en": "to celebrate",
+    "zh": "庆祝"
+  },
+  {
+    "rank": 102,
+    "infinitive": "finde",
+    "present": "finder",
+    "past": "fandt",
+    "pastParticiple": "fundet",
+    "en": "to find",
+    "zh": "找到"
+  },
+  {
+    "rank": 103,
+    "infinitive": "fjerne",
+    "present": "fjerner",
+    "past": "fjernede",
+    "pastParticiple": "fjernet",
+    "en": "to remove, take away",
+    "zh": "移除"
+  },
+  {
+    "rank": 104,
+    "infinitive": "flygte",
+    "present": "flygter",
+    "past": "flygtede",
+    "pastParticiple": "flygtet",
+    "en": "to run away, flee",
+    "zh": "逃跑"
+  },
+  {
+    "rank": 105,
+    "infinitive": "flytte",
+    "present": "flytter",
+    "past": "flyttede",
+    "pastParticiple": "flyttet",
+    "en": "to move, remove",
+    "zh": "移动；搬家"
+  },
+  {
+    "rank": 106,
+    "infinitive": "flyve",
+    "present": "flyver",
+    "past": "fløj",
+    "pastParticiple": "fløjet",
+    "en": "to fly",
+    "zh": "飞行"
+  },
+  {
+    "rank": 107,
+    "infinitive": "fodre",
+    "present": "fodrer",
+    "past": "fodrede",
+    "pastParticiple": "fodret",
+    "en": "to feed",
+    "zh": "喂养"
+  },
+  {
+    "rank": 108,
+    "infinitive": "forbedre",
+    "present": "forbedrer",
+    "past": "forbedrede",
+    "pastParticiple": "forbedret",
+    "en": "to improve, better",
+    "zh": "改善"
+  },
+  {
+    "rank": 109,
+    "infinitive": "forberede",
+    "present": "forbereder",
+    "past": "forberedte",
+    "pastParticiple": "forberedt",
+    "en": "to prepare",
+    "zh": "准备"
+  },
+  {
+    "rank": 110,
+    "infinitive": "forbinde",
+    "present": "forbinder",
+    "past": "forbandt",
+    "pastParticiple": "forbundet",
+    "en": "to connect",
+    "zh": "连接；包扎"
+  },
+  {
+    "rank": 111,
+    "infinitive": "forblive",
+    "present": "forbliver",
+    "past": "forblev",
+    "pastParticiple": "forblevet",
+    "en": "to remain, stay",
+    "zh": "保持；留下"
+  },
+  {
+    "rank": 112,
+    "infinitive": "fordele",
+    "present": "fordeler",
+    "past": "fordelte",
+    "pastParticiple": "fordelt",
+    "en": "to distribute",
+    "zh": "分配"
+  },
+  {
+    "rank": 113,
+    "infinitive": "foregå",
+    "present": "foregår",
+    "past": "foregik",
+    "pastParticiple": "foregået",
+    "en": "to happen, to transpire",
+    "zh": "发生；进行"
+  },
+  {
+    "rank": 114,
+    "infinitive": "forekomme",
+    "present": "forekommer",
+    "past": "forekom",
+    "pastParticiple": "forekommet",
+    "en": "to occur; seem",
+    "zh": "发生；似乎"
+  },
+  {
+    "rank": 115,
+    "infinitive": "forelske sig",
+    "present": "forelsker sig",
+    "past": "forelskede sig",
+    "pastParticiple": "forelsket sig",
+    "en": "to fall in love",
+    "zh": "爱上"
+  },
+  {
+    "rank": 116,
+    "infinitive": "forene",
+    "present": "forener",
+    "past": "forenede",
+    "pastParticiple": "forenet",
+    "en": "to unite, combine, join, unify",
+    "zh": "联合；结合"
+  },
+  {
+    "rank": 117,
+    "infinitive": "foreslå",
+    "present": "foreslår",
+    "past": "foreslog",
+    "pastParticiple": "foreslået",
+    "en": "to suggest",
+    "zh": "建议；提议"
+  },
+  {
+    "rank": 118,
+    "infinitive": "forestille sig",
+    "present": "forestiller sig",
+    "past": "forestillede sig",
+    "pastParticiple": "forestillet sig",
+    "en": "to imagine",
+    "zh": "想象"
+  },
+  {
+    "rank": 119,
+    "infinitive": "foretage sig",
+    "present": "foretager sig",
+    "past": "foretog sig",
+    "pastParticiple": "foretaget sig",
+    "en": "to undertake, perform",
+    "zh": "做；从事"
+  },
+  {
+    "rank": 120,
+    "infinitive": "foretrække",
+    "present": "foretrækker",
+    "past": "foretrak",
+    "pastParticiple": "foretrukket",
+    "en": "to prefer",
+    "zh": "更喜欢"
+  },
+  {
+    "rank": 121,
+    "infinitive": "forhandle",
+    "present": "forhandler",
+    "past": "forhandlede",
+    "pastParticiple": "forhandlet",
+    "en": "to negotiate",
+    "zh": "谈判；经销"
+  },
+  {
+    "rank": 122,
+    "infinitive": "forhindre",
+    "present": "forhindrer",
+    "past": "forhindrede",
+    "pastParticiple": "forhindret",
+    "en": "to prevent, hinder, stop",
+    "zh": "阻止"
+  },
+  {
+    "rank": 123,
+    "infinitive": "forholde sig",
+    "present": "forholder sig",
+    "past": "forholdt sig",
+    "pastParticiple": "forholdt sig",
+    "en": "to relate; behave",
+    "zh": "持某种态度；与……相关"
+  },
+  {
+    "rank": 124,
+    "infinitive": "forklare",
+    "present": "forklarer",
+    "past": "forklarede",
+    "pastParticiple": "forklaret",
+    "en": "to explain",
+    "zh": "解释"
+  },
+  {
+    "rank": 125,
+    "infinitive": "forlade",
+    "present": "forlader",
+    "past": "forlod",
+    "pastParticiple": "forladt",
+    "en": "to leave",
+    "zh": "离开"
+  },
+  {
+    "rank": 126,
+    "infinitive": "forlange",
+    "present": "forlanger",
+    "past": "forlangte",
+    "pastParticiple": "forlangt",
+    "en": "to demand",
+    "zh": "要求"
+  },
+  {
+    "rank": 127,
+    "infinitive": "formulere",
+    "present": "formulerer",
+    "past": "formulerede",
+    "pastParticiple": "formuleret",
+    "en": "to phrase",
+    "zh": "表述"
+  },
+  {
+    "rank": 128,
+    "infinitive": "formå",
+    "present": "formår",
+    "past": "formåede",
+    "pastParticiple": "fomået",
+    "en": "to be capable, be able to",
+    "zh": "能够；说服"
+  },
+  {
+    "rank": 129,
+    "infinitive": "forsinke",
+    "present": "forsinker",
+    "past": "forsinkede",
+    "pastParticiple": "forsinket",
+    "en": "to delay; to hold up",
+    "zh": "延误"
+  },
+  {
+    "rank": 130,
+    "infinitive": "forstå",
+    "present": "forstår",
+    "past": "forstod",
+    "pastParticiple": "forstået",
+    "en": "to understand",
+    "zh": "理解"
+  },
+  {
+    "rank": 131,
+    "infinitive": "forsvare",
+    "present": "forsvarer",
+    "past": "forsvarede",
+    "pastParticiple": "forsvaret",
+    "en": "to defend; justify",
+    "zh": "保卫；辩护"
+  },
+  {
+    "rank": 132,
+    "infinitive": "forsvinde",
+    "present": "forsvinder",
+    "past": "forsvandt",
+    "pastParticiple": "forsvundet",
+    "en": "to vanish, to disappear",
+    "zh": "消失"
+  },
+  {
+    "rank": 133,
+    "infinitive": "forsøge",
+    "present": "forsøger",
+    "past": "forsøgte",
+    "pastParticiple": "forsøgt",
+    "en": "to try; attempt",
+    "zh": "尝试"
+  },
+  {
+    "rank": 134,
+    "infinitive": "fortjene",
+    "present": "fortjener",
+    "past": "fortjente",
+    "pastParticiple": "fortjent",
+    "en": "to deserve",
+    "zh": "值得；应得"
+  },
+  {
+    "rank": 135,
+    "infinitive": "fortsætte",
+    "present": "fortsætter",
+    "past": "fortsatte",
+    "pastParticiple": "fortsat",
+    "en": "to continue",
+    "zh": "继续"
+  },
+  {
+    "rank": 136,
+    "infinitive": "fortælle",
+    "present": "fortæller",
+    "past": "fortalte",
+    "pastParticiple": "fortalt",
+    "en": "to tell, to report",
+    "zh": "告诉；讲述"
+  },
+  {
+    "rank": 137,
+    "infinitive": "forudsætte",
+    "present": "forudsætter",
+    "past": "forudsatte",
+    "pastParticiple": "forudsat",
+    "en": "to presuppose; require",
+    "zh": "以……为前提；假定"
+  },
+  {
+    "rank": 138,
+    "infinitive": "forvandle",
+    "present": "forvandler",
+    "past": "forvandlede",
+    "pastParticiple": "forvandlet",
+    "en": "to transform",
+    "zh": "改变；转变"
+  },
+  {
+    "rank": 139,
+    "infinitive": "forvente",
+    "present": "forventer",
+    "past": "forventede",
+    "pastParticiple": "forventet",
+    "en": "to expect",
+    "zh": "期待"
+  },
+  {
+    "rank": 140,
+    "infinitive": "fremgå",
+    "present": "fremgår",
+    "past": "fremgik",
+    "pastParticiple": "fremgået",
+    "en": "to appear , be indicated",
+    "zh": "显现；可看出"
+  },
+  {
+    "rank": 141,
+    "infinitive": "fremhæve",
+    "present": "fremhæver",
+    "past": "fremhævede",
+    "pastParticiple": "fremhævet",
+    "en": "to accentuate, to stress",
+    "zh": "强调"
+  },
+  {
+    "rank": 142,
+    "infinitive": "fremlægge",
+    "present": "fremlægger",
+    "past": "fremlagde",
+    "pastParticiple": "fremlagt",
+    "en": "to present, exhibit",
+    "zh": "提出；展示"
+  },
+  {
+    "rank": 143,
+    "infinitive": "fremstille",
+    "present": "fremstiller",
+    "past": "fremstillede",
+    "pastParticiple": "fremstillet",
+    "en": "to produce; portray",
+    "zh": "制造；描绘"
+  },
+  {
+    "rank": 144,
+    "infinitive": "fremsætte",
+    "present": "fremsætter",
+    "past": "fremsatte",
+    "pastParticiple": "fremsat",
+    "en": "to put forward; propose",
+    "zh": "提出"
+  },
+  {
+    "rank": 145,
+    "infinitive": "friste",
+    "present": "frister",
+    "past": "fristede",
+    "pastParticiple": "fristet",
+    "en": "to tempt",
+    "zh": "诱惑"
+  },
+  {
+    "rank": 146,
+    "infinitive": "frygte",
+    "present": "frygter",
+    "past": "frygtede",
+    "pastParticiple": "frygtet",
+    "en": "to fear, to be afraid",
+    "zh": "害怕"
+  },
+  {
+    "rank": 147,
+    "infinitive": "fungere",
+    "present": "fungerer",
+    "past": "fungerede",
+    "pastParticiple": "fungeret",
+    "en": "to function",
+    "zh": "运转；起作用"
+  },
+  {
+    "rank": 148,
+    "infinitive": "fylde",
+    "present": "fylder",
+    "past": "fyldte",
+    "pastParticiple": "fyldt",
+    "en": "to fill",
+    "zh": "装满；占用"
+  },
+  {
+    "rank": 149,
+    "infinitive": "fyre",
+    "present": "fyrer",
+    "past": "fyrede",
+    "pastParticiple": "fyret",
+    "en": "to dismiss; fire",
+    "zh": "解雇；开火"
+  },
+  {
+    "rank": 150,
+    "infinitive": "føde",
+    "present": "føder",
+    "past": "fødte",
+    "pastParticiple": "født",
+    "en": "to give birth; feed",
+    "zh": "生育；喂养"
+  },
+  {
+    "rank": 151,
+    "infinitive": "føle",
+    "present": "føler",
+    "past": "følte",
+    "pastParticiple": "følt",
+    "en": "to feel, sense",
+    "zh": "感觉"
+  },
+  {
+    "rank": 152,
+    "infinitive": "følge",
+    "present": "følger",
+    "past": "fulgte",
+    "pastParticiple": "fulgt",
+    "en": "to follow",
+    "zh": "跟随"
+  },
+  {
+    "rank": 153,
+    "infinitive": "føre",
+    "present": "fører",
+    "past": "førte",
+    "pastParticiple": "ført",
+    "en": "to lead, guide",
+    "zh": "引领；带领"
+  },
+  {
+    "rank": 154,
+    "infinitive": "få",
+    "present": "får",
+    "past": "fik",
+    "pastParticiple": "fået",
+    "en": "to get; receive",
+    "zh": "得到"
+  },
+  {
+    "rank": 155,
+    "infinitive": "gemme",
+    "present": "gemmer",
+    "past": "gemte",
+    "pastParticiple": "gemt",
+    "en": "to hide, conceal",
+    "zh": "藏；保存"
+  },
+  {
+    "rank": 156,
+    "infinitive": "genere",
+    "present": "generer",
+    "past": "generede",
+    "pastParticiple": "generet",
+    "en": "to bother, trouble, disturb, annoy",
+    "zh": "打扰"
+  },
+  {
+    "rank": 157,
+    "infinitive": "gennemføre",
+    "present": "gennemfører",
+    "past": "gennemførte",
+    "pastParticiple": "gennemført",
+    "en": "to carry out; complete",
+    "zh": "实施；完成"
+  },
+  {
+    "rank": 158,
+    "infinitive": "gennemgå",
+    "present": "gennemgår",
+    "past": "gennemgik",
+    "pastParticiple": "gennemgået",
+    "en": "to examine; go through",
+    "zh": "检查；经历"
+  },
+  {
+    "rank": 159,
+    "infinitive": "gentage",
+    "present": "gentager",
+    "past": "gentog",
+    "pastParticiple": "gentaget",
+    "en": "to repeat",
+    "zh": "重复"
+  },
+  {
+    "rank": 160,
+    "infinitive": "gide",
+    "present": "gider",
+    "past": "gad",
+    "pastParticiple": "gidet",
+    "en": "to feel like; be willing to",
+    "zh": "愿意；有心情做"
+  },
+  {
+    "rank": 161,
+    "infinitive": "gifte sig",
+    "present": "gifter sig",
+    "past": "giftede sig",
+    "pastParticiple": "giftet sig",
+    "en": "to marry",
+    "zh": "结婚"
+  },
+  {
+    "rank": 162,
+    "infinitive": "give",
+    "present": "giver",
+    "past": "gav",
+    "pastParticiple": "givet",
+    "en": "to give",
+    "zh": "给"
+  },
+  {
+    "rank": 163,
+    "infinitive": "glemme",
+    "present": "glemmer",
+    "past": "glemte",
+    "pastParticiple": "glemt",
+    "en": "to forget",
+    "zh": "忘记"
+  },
+  {
+    "rank": 164,
+    "infinitive": "glide",
+    "present": "glider",
+    "past": "gled",
+    "pastParticiple": "gledet",
+    "en": "to slide",
+    "zh": "滑动"
+  },
+  {
+    "rank": 165,
+    "infinitive": "glæde sig",
+    "present": "glæder sig",
+    "past": "glædede sig",
+    "pastParticiple": "glædet sig",
+    "en": "to look forward to; be pleased",
+    "zh": "期待；感到高兴"
+  },
+  {
+    "rank": 166,
+    "infinitive": "godkende",
+    "present": "godkender",
+    "past": "godkendte",
+    "pastParticiple": "godkendt",
+    "en": "to approve, to allow",
+    "zh": "批准"
+  },
+  {
+    "rank": 167,
+    "infinitive": "gribe",
+    "present": "griber",
+    "past": "greb",
+    "pastParticiple": "grebet",
+    "en": "to catch; grasp",
+    "zh": "抓住"
+  },
+  {
+    "rank": 168,
+    "infinitive": "grine",
+    "present": "griner",
+    "past": "grinede",
+    "pastParticiple": "grinet",
+    "en": "to laugh",
+    "zh": "笑"
+  },
+  {
+    "rank": 169,
+    "infinitive": "græde",
+    "present": "græder",
+    "past": "græd",
+    "pastParticiple": "grædt",
+    "en": "to cry",
+    "zh": "哭"
+  },
+  {
+    "rank": 170,
+    "infinitive": "gøre",
+    "present": "gør",
+    "past": "gjorde",
+    "pastParticiple": "gjort",
+    "en": "to do; make",
+    "zh": "做；使"
+  },
+  {
+    "rank": 171,
+    "infinitive": "gå",
+    "present": "går",
+    "past": "gik",
+    "pastParticiple": "gået",
+    "en": "to walk; go",
+    "zh": "走；去"
+  },
+  {
+    "rank": 172,
+    "infinitive": "hade",
+    "present": "hader",
+    "past": "hadede",
+    "pastParticiple": "hadet",
+    "en": "to hate",
+    "zh": "恨"
+  },
+  {
+    "rank": 173,
+    "infinitive": "handle",
+    "present": "handler",
+    "past": "handlede",
+    "pastParticiple": "handlet",
+    "en": "to act; shop",
+    "zh": "行动；购物"
+  },
+  {
+    "rank": 174,
+    "infinitive": "have",
+    "present": "har",
+    "past": "havde",
+    "pastParticiple": "haft",
+    "en": "to have; to have got",
+    "zh": "有"
+  },
+  {
+    "rank": 175,
+    "infinitive": "hedde",
+    "present": "hedder",
+    "past": "hed",
+    "pastParticiple": "heddet",
+    "en": "to be called",
+    "zh": "名叫"
+  },
+  {
+    "rank": 176,
+    "infinitive": "hente",
+    "present": "henter",
+    "past": "hentede",
+    "pastParticiple": "hentet",
+    "en": "to fetch, retrieve",
+    "zh": "取来；接来"
+  },
+  {
+    "rank": 177,
+    "infinitive": "henvende sig",
+    "present": "henvender sig",
+    "past": "henvendte sig",
+    "pastParticiple": "henvendt sig",
+    "en": "to contact; turn to",
+    "zh": "联系；向……求助"
+  },
+  {
+    "rank": 178,
+    "infinitive": "henvise",
+    "present": "henviser",
+    "past": "henviste",
+    "pastParticiple": "henvist",
+    "en": "to refer",
+    "zh": "指向；转介"
+  },
+  {
+    "rank": 179,
+    "infinitive": "herske",
+    "present": "hersker",
+    "past": "herskede",
+    "pastParticiple": "hersket",
+    "en": "to rule, reign",
+    "zh": "统治"
+  },
+  {
+    "rank": 180,
+    "infinitive": "hilse",
+    "present": "hilser",
+    "past": "hilste",
+    "pastParticiple": "hilst",
+    "en": "to greet",
+    "zh": "打招呼"
+  },
+  {
+    "rank": 181,
+    "infinitive": "hindre",
+    "present": "hindrer",
+    "past": "hindrede",
+    "pastParticiple": "hindret",
+    "en": "to hinder",
+    "zh": "阻碍"
+  },
+  {
+    "rank": 182,
+    "infinitive": "hjælpe",
+    "present": "hjælper",
+    "past": "hjalp",
+    "pastParticiple": "hjulpet",
+    "en": "to help",
+    "zh": "帮助"
+  },
+  {
+    "rank": 183,
+    "infinitive": "holde",
+    "present": "holder",
+    "past": "holdt",
+    "pastParticiple": "holdt",
+    "en": "to hold; keep",
+    "zh": "拿住；保持"
+  },
+  {
+    "rank": 184,
+    "infinitive": "hoppe",
+    "present": "hopper",
+    "past": "hoppede",
+    "pastParticiple": "hoppet",
+    "en": "to jump, leap, hop",
+    "zh": "跳"
+  },
+  {
+    "rank": 185,
+    "infinitive": "huske",
+    "present": "husker",
+    "past": "huskede",
+    "pastParticiple": "husket",
+    "en": "to remember",
+    "zh": "记得"
+  },
+  {
+    "rank": 186,
+    "infinitive": "hvile sig",
+    "present": "hviler sig",
+    "past": "hvilede sig",
+    "pastParticiple": "hvilet sig",
+    "en": "to rest",
+    "zh": "休息"
+  },
+  {
+    "rank": 187,
+    "infinitive": "hviske",
+    "present": "hvisker",
+    "past": "hviskede",
+    "pastParticiple": "hvisket",
+    "en": "to whisper",
+    "zh": "低声说；耳语"
+  },
+  {
+    "rank": 188,
+    "infinitive": "hælde",
+    "present": "hælder",
+    "past": "hældte",
+    "pastParticiple": "hældt",
+    "en": "to pour",
+    "zh": "倒；倾斜"
+  },
+  {
+    "rank": 189,
+    "infinitive": "hænge, (tr).",
+    "present": "hænger",
+    "past": "hængte",
+    "pastParticiple": "hængt",
+    "en": "to hang something (transitive)",
+    "zh": "悬挂某物（及物）"
+  },
+  {
+    "rank": 190,
+    "infinitive": "hænge (intr).",
+    "present": "hænger",
+    "past": "hang",
+    "pastParticiple": "hængt",
+    "en": "to hang (intransitive)",
+    "zh": "悬挂着（不及物）"
+  },
+  {
+    "rank": 191,
+    "infinitive": "hævde",
+    "present": "hævder",
+    "past": "Hævdede",
+    "pastParticiple": "hævdet",
+    "en": "to claim; assert",
+    "zh": "声称；坚持认为"
+  },
+  {
+    "rank": 192,
+    "infinitive": "hæve",
+    "present": "hæver",
+    "past": "hævede",
+    "pastParticiple": "hævet",
+    "en": "to raise; withdraw",
+    "zh": "举起；提取"
+  },
+  {
+    "rank": 193,
+    "infinitive": "høre",
+    "present": "hører",
+    "past": "hørte",
+    "pastParticiple": "hørt",
+    "en": "to hear",
+    "zh": "听见"
+  },
+  {
+    "rank": 194,
+    "infinitive": "håbe",
+    "present": "håber",
+    "past": "håbede",
+    "pastParticiple": "håbet",
+    "en": "to hope",
+    "zh": "希望"
+  },
+  {
+    "rank": 195,
+    "infinitive": "inddrage",
+    "present": "inddrager",
+    "past": "inddrog",
+    "pastParticiple": "inddraget",
+    "en": "to involve; include",
+    "zh": "牵涉；纳入"
+  },
+  {
+    "rank": 196,
+    "infinitive": "indebære",
+    "present": "indebærer",
+    "past": "indebar",
+    "pastParticiple": "indebåret",
+    "en": "to imply; entail",
+    "zh": "意味着；带来"
+  },
+  {
+    "rank": 197,
+    "infinitive": "indeholde",
+    "present": "indeholder",
+    "past": "indeholdt",
+    "pastParticiple": "indeholdt",
+    "en": "to contain",
+    "zh": "包含"
+  },
+  {
+    "rank": 198,
+    "infinitive": "indføre",
+    "present": "indfører",
+    "past": "indførte",
+    "pastParticiple": "indført",
+    "en": "to introduce, bring something new into effect",
+    "zh": "引入；实施"
+  },
+  {
+    "rank": 199,
+    "infinitive": "indgå",
+    "present": "indgår",
+    "past": "indgik",
+    "pastParticiple": "indgået",
+    "en": "to form part of; enter into",
+    "zh": "成为一部分；订立"
+  },
+  {
+    "rank": 200,
+    "infinitive": "indlede",
+    "present": "indleder",
+    "past": "indledte",
+    "pastParticiple": "indledt",
+    "en": "to begin; initiate",
+    "zh": "开始；开启"
+  },
+  {
+    "rank": 201,
+    "infinitive": "indrette",
+    "present": "indretter",
+    "past": "indrettede",
+    "pastParticiple": "indrettet",
+    "en": "to arrange; furnish",
+    "zh": "布置；安排"
+  },
+  {
+    "rank": 202,
+    "infinitive": "indrømme",
+    "present": "indrømmer",
+    "past": "indrømmede",
+    "pastParticiple": "indrømmet",
+    "en": "to admit, confess, recognize",
+    "zh": "承认"
+  },
+  {
+    "rank": 203,
+    "infinitive": "indstille",
+    "present": "indstiller",
+    "past": "indstillede",
+    "pastParticiple": "indstillet",
+    "en": "to adjust; discontinue",
+    "zh": "调整；停止"
+  },
+  {
+    "rank": 204,
+    "infinitive": "indtage",
+    "present": "indtager",
+    "past": "indtog",
+    "pastParticiple": "indtaget",
+    "en": "to consume; occupy",
+    "zh": "摄入；占据"
+  },
+  {
+    "rank": 205,
+    "infinitive": "installere",
+    "present": "installerer",
+    "past": "installerede",
+    "pastParticiple": "installeret",
+    "en": "to install",
+    "zh": "安装"
+  },
+  {
+    "rank": 206,
+    "infinitive": "inspirere",
+    "present": "inspirerer",
+    "past": "inspirerede",
+    "pastParticiple": "inspireret",
+    "en": "to inspire",
+    "zh": "启发"
+  },
+  {
+    "rank": 207,
+    "infinitive": "interessere",
+    "present": "interesserer",
+    "past": "interesserede",
+    "pastParticiple": "interesseret",
+    "en": "to interest",
+    "zh": "使感兴趣"
+  },
+  {
+    "rank": 208,
+    "infinitive": "investere",
+    "present": "investerer",
+    "past": "investerede",
+    "pastParticiple": "investeret",
+    "en": "to invest",
+    "zh": "投资"
+  },
+  {
+    "rank": 209,
+    "infinitive": "invitere",
+    "present": "inviterer",
+    "past": "inviterede",
+    "pastParticiple": "inviteret",
+    "en": "to invite",
+    "zh": "邀请"
+  },
+  {
+    "rank": 210,
+    "infinitive": "irritere",
+    "present": "irriterer",
+    "past": "irriterede",
+    "pastParticiple": "irriteret",
+    "en": "to irritate",
+    "zh": "使烦躁"
+  },
+  {
+    "rank": 211,
+    "infinitive": "kalde",
+    "present": "kalder",
+    "past": "kaldte",
+    "pastParticiple": "kaldt",
+    "en": "to call, to refer to",
+    "zh": "叫；称为"
+  },
+  {
+    "rank": 212,
+    "infinitive": "kaste",
+    "present": "kaster",
+    "past": "kastede",
+    "pastParticiple": "kastet",
+    "en": "to throw, to chuck",
+    "zh": "投掷"
+  },
+  {
+    "rank": 213,
+    "infinitive": "kende",
+    "present": "kender",
+    "past": "kendte",
+    "pastParticiple": "kendt",
+    "en": "to know",
+    "zh": "认识；熟悉"
+  },
+  {
+    "rank": 214,
+    "infinitive": "kigge",
+    "present": "kigger",
+    "past": "kiggede",
+    "pastParticiple": "kigget",
+    "en": "to look",
+    "zh": "看"
+  },
+  {
+    "rank": 215,
+    "infinitive": "klare",
+    "present": "klarer",
+    "past": "klarede",
+    "pastParticiple": "klaret",
+    "en": "to manage, to handle, to cope",
+    "zh": "应付；完成"
+  },
+  {
+    "rank": 216,
+    "infinitive": "klippe",
+    "present": "klipper",
+    "past": "klippede",
+    "pastParticiple": "klippet",
+    "en": "to cut with scissors",
+    "zh": "剪"
+  },
+  {
+    "rank": 217,
+    "infinitive": "klæde",
+    "present": "klæder",
+    "past": "klædte",
+    "pastParticiple": "klædt",
+    "en": "to dress; suit",
+    "zh": "给……穿衣；适合"
+  },
+  {
+    "rank": 218,
+    "infinitive": "knuse",
+    "present": "knuser",
+    "past": "knuste",
+    "pastParticiple": "knust",
+    "en": "to crush",
+    "zh": "压碎"
+  },
+  {
+    "rank": 219,
+    "infinitive": "knytte",
+    "present": "knytter",
+    "past": "knyttede",
+    "pastParticiple": "knyttet",
+    "en": "to tie; connect",
+    "zh": "系；建立联系"
+  },
+  {
+    "rank": 220,
+    "infinitive": "koge",
+    "present": "koger",
+    "past": "kogte",
+    "pastParticiple": "kogt",
+    "en": "to boil",
+    "zh": "煮"
+  },
+  {
+    "rank": 221,
+    "infinitive": "kombinere",
+    "present": "kombinerer",
+    "past": "kombinerede",
+    "pastParticiple": "kombineret",
+    "en": "to combine",
+    "zh": "组合"
+  },
+  {
+    "rank": 222,
+    "infinitive": "komme",
+    "present": "kommer",
+    "past": "kom",
+    "pastParticiple": "kommet",
+    "en": "to come",
+    "zh": "来"
+  },
+  {
+    "rank": 223,
+    "infinitive": "kommentere",
+    "present": "kommenterer",
+    "past": "kommenterede",
+    "pastParticiple": "kommenteret",
+    "en": "to comment",
+    "zh": "评论"
+  },
+  {
+    "rank": 224,
+    "infinitive": "koncentrere sig",
+    "present": "koncentrerer sig",
+    "past": "koncentrede sig",
+    "pastParticiple": "koncentreret sig",
+    "en": "to concentrate",
+    "zh": "集中注意力"
+  },
+  {
+    "rank": 225,
+    "infinitive": "konstatere",
+    "present": "konstaterer",
+    "past": "konstaterede",
+    "pastParticiple": "konstateret",
+    "en": "to ascertain, establish, determine",
+    "zh": "查明；确定"
+  },
+  {
+    "rank": 226,
+    "infinitive": "kontakte",
+    "present": "kontakter",
+    "past": "kontaktede",
+    "pastParticiple": "kontaktet",
+    "en": "to contact",
+    "zh": "联系"
+  },
+  {
+    "rank": 227,
+    "infinitive": "kontrollere",
+    "present": "kontrollerer",
+    "past": "kontrollerede",
+    "pastParticiple": "kontrolleret",
+    "en": "to check; control",
+    "zh": "检查；控制"
+  },
+  {
+    "rank": 228,
+    "infinitive": "koste",
+    "present": "koster",
+    "past": "kostede",
+    "pastParticiple": "kostet",
+    "en": "to cost",
+    "zh": "花费"
+  },
+  {
+    "rank": 229,
+    "infinitive": "kritisere",
+    "present": "kritiserer",
+    "past": "kritiserede",
+    "pastParticiple": "kritiseret",
+    "en": "to criticise / criticize",
+    "zh": "批评"
+  },
+  {
+    "rank": 230,
+    "infinitive": "kræve",
+    "present": "kræver",
+    "past": "krævede",
+    "pastParticiple": "krævet",
+    "en": "to demand; require",
+    "zh": "要求"
+  },
+  {
+    "rank": 231,
+    "infinitive": "kunne",
+    "present": "kan",
+    "past": "kunne",
+    "pastParticiple": "kunnet",
+    "en": "to be able to; can",
+    "zh": "能够；会"
+  },
+  {
+    "rank": 232,
+    "infinitive": "kunne lide",
+    "present": "kan lide",
+    "past": "kunne lide",
+    "pastParticiple": "kunnet lide",
+    "en": "to like",
+    "zh": "喜欢"
+  },
+  {
+    "rank": 233,
+    "infinitive": "kysse",
+    "present": "kysser",
+    "past": "kyssede",
+    "pastParticiple": "kysset",
+    "en": "to kiss",
+    "zh": "亲吻"
+  },
+  {
+    "rank": 234,
+    "infinitive": "kæmpe",
+    "present": "kæmper",
+    "past": "kæmpede",
+    "pastParticiple": "kæmpet",
+    "en": "to fight; struggle",
+    "zh": "战斗；奋斗"
+  },
+  {
+    "rank": 235,
+    "infinitive": "købe",
+    "present": "køber",
+    "past": "købte",
+    "pastParticiple": "købt",
+    "en": "to buy",
+    "zh": "购买"
+  },
+  {
+    "rank": 236,
+    "infinitive": "køre",
+    "present": "kører",
+    "past": "kørte",
+    "pastParticiple": "kørt",
+    "en": "to drive; ride",
+    "zh": "驾驶；乘车"
+  },
+  {
+    "rank": 237,
+    "infinitive": "lade",
+    "present": "lader",
+    "past": "lod",
+    "pastParticiple": "ladet",
+    "en": "to let; leave",
+    "zh": "让；留下"
+  },
+  {
+    "rank": 238,
+    "infinitive": "lade som om",
+    "present": "lader som om",
+    "past": "lod som om",
+    "pastParticiple": "ladet som om",
+    "en": "to pretend",
+    "zh": "假装"
+  },
+  {
+    "rank": 239,
+    "infinitive": "lande",
+    "present": "lander",
+    "past": "landede",
+    "pastParticiple": "landet",
+    "en": "to land",
+    "zh": "降落"
+  },
+  {
+    "rank": 240,
+    "infinitive": "lave",
+    "present": "laver",
+    "past": "lavede",
+    "pastParticiple": "lavet",
+    "en": "to do; make",
+    "zh": "做；制作"
+  },
+  {
+    "rank": 241,
+    "infinitive": "le",
+    "present": "ler",
+    "past": "lo",
+    "pastParticiple": "leet",
+    "en": "to laugh",
+    "zh": "笑"
+  },
+  {
+    "rank": 242,
+    "infinitive": "lede",
+    "present": "leder",
+    "past": "ledte",
+    "pastParticiple": "ledt",
+    "en": "to lead; search",
+    "zh": "领导；寻找"
+  },
+  {
+    "rank": 243,
+    "infinitive": "lege",
+    "present": "leger",
+    "past": "legede",
+    "pastParticiple": "leget",
+    "en": "to play",
+    "zh": "玩耍"
+  },
+  {
+    "rank": 244,
+    "infinitive": "leje",
+    "present": "lejer",
+    "past": "lejede",
+    "pastParticiple": "lejet",
+    "en": "to rent",
+    "zh": "租用"
+  },
+  {
+    "rank": 245,
+    "infinitive": "lette",
+    "present": "letter",
+    "past": "lettede",
+    "pastParticiple": "lettet",
+    "en": "to lighten; ease; take off",
+    "zh": "减轻；起飞"
+  },
+  {
+    "rank": 246,
+    "infinitive": "leve",
+    "present": "lever",
+    "past": "levede",
+    "pastParticiple": "levet",
+    "en": "to live, be alive",
+    "zh": "活着；生活"
+  },
+  {
+    "rank": 247,
+    "infinitive": "levere",
+    "present": "leverer",
+    "past": "leverede",
+    "pastParticiple": "leveret",
+    "en": "to supply; deliver",
+    "zh": "提供；交付"
+  },
+  {
+    "rank": 248,
+    "infinitive": "lide",
+    "present": "lider",
+    "past": "led",
+    "pastParticiple": "lidt",
+    "en": "to suffer",
+    "zh": "遭受"
+  },
+  {
+    "rank": 249,
+    "infinitive": "ligge (intr.)",
+    "present": "ligger",
+    "past": "lå",
+    "pastParticiple": "ligget",
+    "en": "to lie; be situated",
+    "zh": "躺；位于"
+  },
+  {
+    "rank": 250,
+    "infinitive": "ligne",
+    "present": "ligner",
+    "past": "lignede",
+    "pastParticiple": "lignet",
+    "en": "to resemble",
+    "zh": "像；相似"
+  },
+  {
+    "rank": 251,
+    "infinitive": "lokke",
+    "present": "lokker",
+    "past": "lokkede",
+    "pastParticiple": "lokket",
+    "en": "to tempt, entice, lure, seduce",
+    "zh": "引诱"
+  },
+  {
+    "rank": 252,
+    "infinitive": "love",
+    "present": "lover",
+    "past": "lovede",
+    "pastParticiple": "lovet",
+    "en": "to promise",
+    "zh": "承诺"
+  },
+  {
+    "rank": 253,
+    "infinitive": "lukke",
+    "present": "lukker",
+    "past": "lukkede",
+    "pastParticiple": "lukket",
+    "en": "to close",
+    "zh": "关闭"
+  },
+  {
+    "rank": 254,
+    "infinitive": "lyde",
+    "present": "lyder",
+    "past": "lød",
+    "pastParticiple": "lydt",
+    "en": "to sound",
+    "zh": "听起来"
+  },
+  {
+    "rank": 255,
+    "infinitive": "lykkes",
+    "present": "lykkes",
+    "past": "lykkedes",
+    "pastParticiple": "lykkedes",
+    "en": "to succeed",
+    "zh": "成功"
+  },
+  {
+    "rank": 256,
+    "infinitive": "lyse",
+    "present": "lyser",
+    "past": "lyste",
+    "pastParticiple": "lyst",
+    "en": "to shine",
+    "zh": "发光"
+  },
+  {
+    "rank": 257,
+    "infinitive": "lytte",
+    "present": "lytter",
+    "past": "lyttede",
+    "pastParticiple": "lyttet",
+    "en": "to listen",
+    "zh": "听"
+  },
+  {
+    "rank": 258,
+    "infinitive": "lægge (tr.)",
+    "present": "lægger",
+    "past": "lagde",
+    "pastParticiple": "lagt",
+    "en": "to lay; put down",
+    "zh": "放下；放置"
+  },
+  {
+    "rank": 259,
+    "infinitive": "lære",
+    "present": "lærer",
+    "past": "lærte",
+    "pastParticiple": "lært",
+    "en": "to learn; teach",
+    "zh": "学习；教"
+  },
+  {
+    "rank": 260,
+    "infinitive": "læse",
+    "present": "læser",
+    "past": "læste",
+    "pastParticiple": "læst",
+    "en": "to read",
+    "zh": "阅读"
+  },
+  {
+    "rank": 261,
+    "infinitive": "løbe",
+    "present": "løber",
+    "past": "løb",
+    "pastParticiple": "løbet",
+    "en": "to run",
+    "zh": "跑"
+  },
+  {
+    "rank": 262,
+    "infinitive": "løfte",
+    "present": "løfter",
+    "past": "løftede",
+    "pastParticiple": "løftet",
+    "en": "to lift",
+    "zh": "举起"
+  },
+  {
+    "rank": 263,
+    "infinitive": "løse",
+    "present": "løser",
+    "past": "løste",
+    "pastParticiple": "løst",
+    "en": "to solve",
+    "zh": "解决；解开"
+  },
+  {
+    "rank": 264,
+    "infinitive": "låne",
+    "present": "låner",
+    "past": "lånte",
+    "pastParticiple": "lånt",
+    "en": "to borrow; lend",
+    "zh": "借入；借出"
+  },
+  {
+    "rank": 265,
+    "infinitive": "male",
+    "present": "maler",
+    "past": "malede",
+    "pastParticiple": "malet",
+    "en": "to paint; grind",
+    "zh": "绘画；研磨"
+  },
+  {
+    "rank": 266,
+    "infinitive": "mangle",
+    "present": "mangler",
+    "past": "manglede",
+    "pastParticiple": "manglet",
+    "en": "to lack; be missing",
+    "zh": "缺少"
+  },
+  {
+    "rank": 267,
+    "infinitive": "meddele",
+    "present": "meddeler",
+    "past": "meddelte",
+    "pastParticiple": "meddelt",
+    "en": "to inform, communicate, tell",
+    "zh": "通知"
+  },
+  {
+    "rank": 268,
+    "infinitive": "medføre",
+    "present": "medfører",
+    "past": "medførte",
+    "pastParticiple": "medført",
+    "en": "to cause; bring about",
+    "zh": "导致；带来"
+  },
+  {
+    "rank": 269,
+    "infinitive": "medvirke",
+    "present": "medvirker",
+    "past": "medvirkede",
+    "pastParticiple": "medvirket",
+    "en": "to participate; assist",
+    "zh": "参与；协助"
+  },
+  {
+    "rank": 270,
+    "infinitive": "melde",
+    "present": "melder",
+    "past": "meldte",
+    "pastParticiple": "meldt",
+    "en": "to report; announce",
+    "zh": "报告；宣布"
+  },
+  {
+    "rank": 271,
+    "infinitive": "mene",
+    "present": "mener",
+    "past": "mente",
+    "pastParticiple": "ment",
+    "en": "to think; mean",
+    "zh": "认为；意指"
+  },
+  {
+    "rank": 272,
+    "infinitive": "minde",
+    "present": "minder",
+    "past": "mindede",
+    "pastParticiple": "mindet",
+    "en": "to remind",
+    "zh": "使想起"
+  },
+  {
+    "rank": 273,
+    "infinitive": "miste",
+    "present": "mister",
+    "past": "mistede",
+    "pastParticiple": "mistet",
+    "en": "to lose",
+    "zh": "失去"
+  },
+  {
+    "rank": 274,
+    "infinitive": "modtage",
+    "present": "modtager",
+    "past": "modtog",
+    "pastParticiple": "modtaget",
+    "en": "to receive, get, accept",
+    "zh": "收到"
+  },
+  {
+    "rank": 275,
+    "infinitive": "myrde",
+    "present": "myrder",
+    "past": "myrdede",
+    "pastParticiple": "myrdet",
+    "en": "to murder",
+    "zh": "谋杀"
+  },
+  {
+    "rank": 276,
+    "infinitive": "mærke",
+    "present": "mærker",
+    "past": "mærkede",
+    "pastParticiple": "mærket",
+    "en": "to notice; feel; mark",
+    "zh": "察觉；感觉；标记"
+  },
+  {
+    "rank": 277,
+    "infinitive": "møde",
+    "present": "møder",
+    "past": "mødte",
+    "pastParticiple": "mødt",
+    "en": "to meet, encounter",
+    "zh": "遇见"
+  },
+  {
+    "rank": 278,
+    "infinitive": "mødes",
+    "present": "mødes",
+    "past": "mødtes",
+    "pastParticiple": "mødtes",
+    "en": "to meet",
+    "zh": "见面"
+  },
+  {
+    "rank": 279,
+    "infinitive": "måle",
+    "present": "måler",
+    "past": "målte",
+    "pastParticiple": "målt",
+    "en": "to measure",
+    "zh": "测量"
+  },
+  {
+    "rank": 280,
+    "infinitive": "måtte",
+    "present": "må",
+    "past": "måtte",
+    "pastParticiple": "måttet",
+    "en": "must; may",
+    "zh": "必须；可以"
+  },
+  {
+    "rank": 281,
+    "infinitive": "nedlægge",
+    "present": "nedlægger",
+    "past": "nedlagde",
+    "pastParticiple": "nedlagt",
+    "en": "to close down; abolish",
+    "zh": "关闭；撤销"
+  },
+  {
+    "rank": 282,
+    "infinitive": "nedsætte",
+    "present": "nedsætter",
+    "past": "nedsatte",
+    "pastParticiple": "nedsat",
+    "en": "to reduce; appoint a committee",
+    "zh": "降低；设立委员会"
+  },
+  {
+    "rank": 283,
+    "infinitive": "nikke",
+    "present": "nikker",
+    "past": "nikkede",
+    "pastParticiple": "nikket",
+    "en": "to nod",
+    "zh": "点头"
+  },
+  {
+    "rank": 284,
+    "infinitive": "notere",
+    "present": "noterer",
+    "past": "noterede",
+    "pastParticiple": "noteret",
+    "en": "to note; record",
+    "zh": "记录"
+  },
+  {
+    "rank": 285,
+    "infinitive": "nyde",
+    "present": "nyder",
+    "past": "nød",
+    "pastParticiple": "nydt",
+    "en": "to enjoy",
+    "zh": "享受"
+  },
+  {
+    "rank": 286,
+    "infinitive": "nægte",
+    "present": "nægter",
+    "past": "nægtede",
+    "pastParticiple": "nægtet",
+    "en": "to refuse; deny",
+    "zh": "拒绝；否认"
+  },
+  {
+    "rank": 287,
+    "infinitive": "nærme sig",
+    "present": "nærmer sig",
+    "past": "nærmede sig",
+    "pastParticiple": "nærmet sig",
+    "en": "to approach",
+    "zh": "接近"
+  },
+  {
+    "rank": 288,
+    "infinitive": "nøjes med",
+    "present": "nøjes med",
+    "past": "nøjedes med",
+    "pastParticiple": "nøjedes",
+    "en": "to make do with; be content with",
+    "zh": "满足于；凑合"
+  },
+  {
+    "rank": 289,
+    "infinitive": "nå",
+    "present": "når",
+    "past": "nåede",
+    "pastParticiple": "nået",
+    "en": "to reach; make it in time",
+    "zh": "到达；赶上"
+  },
+  {
+    "rank": 290,
+    "infinitive": "offentliggøre",
+    "present": "offentliggør",
+    "past": "offentliggjorde",
+    "pastParticiple": "offentlig-gjort",
+    "en": "to publish; make public",
+    "zh": "公布"
+  },
+  {
+    "rank": 291,
+    "infinitive": "omfatte",
+    "present": "omfatter",
+    "past": "omfattede",
+    "pastParticiple": "omfattet",
+    "en": "to include",
+    "zh": "包括"
+  },
+  {
+    "rank": 292,
+    "infinitive": "omgive",
+    "present": "omgiver",
+    "past": "omgav",
+    "pastParticiple": "omgivet",
+    "en": "to surround, girdle, enclose",
+    "zh": "围绕"
+  },
+  {
+    "rank": 293,
+    "infinitive": "opbygge",
+    "present": "opbygger",
+    "past": "opbyggede",
+    "pastParticiple": "opbygget",
+    "en": "to build up, construct",
+    "zh": "建立；建设"
+  },
+  {
+    "rank": 294,
+    "infinitive": "opdage",
+    "present": "opdager",
+    "past": "opdagede",
+    "pastParticiple": "opdaget",
+    "en": "to discover, detect",
+    "zh": "发现"
+  },
+  {
+    "rank": 295,
+    "infinitive": "operere",
+    "present": "opererer",
+    "past": "opererede",
+    "pastParticiple": "opereret",
+    "en": "to operate",
+    "zh": "操作；做手术"
+  },
+  {
+    "rank": 296,
+    "infinitive": "opfatte",
+    "present": "opfatter",
+    "past": "opfattede",
+    "pastParticiple": "opfattet",
+    "en": "to perceive, grasp, understand",
+    "zh": "理解；感知"
+  },
+  {
+    "rank": 297,
+    "infinitive": "opfinde",
+    "present": "opfinder",
+    "past": "opfandt",
+    "pastParticiple": "opfundet",
+    "en": "to invent, devise",
+    "zh": "发明"
+  },
+  {
+    "rank": 298,
+    "infinitive": "opfordre",
+    "present": "opfordrer",
+    "past": "opfordrede",
+    "pastParticiple": "opfordret",
+    "en": "to encourage; urge",
+    "zh": "鼓励；敦促"
+  },
+  {
+    "rank": 299,
+    "infinitive": "opfylde",
+    "present": "opfylder",
+    "past": "opfyldte",
+    "pastParticiple": "opfyldt",
+    "en": "to fulfill, satisfy, quench",
+    "zh": "满足；履行"
+  },
+  {
+    "rank": 300,
+    "infinitive": "opføre",
+    "present": "opfører",
+    "past": "opførte",
+    "pastParticiple": "opført",
+    "en": "to erect; stage",
+    "zh": "建造；上演"
+  },
+  {
+    "rank": 301,
+    "infinitive": "opgive",
+    "present": "opgiver",
+    "past": "opgav",
+    "pastParticiple": "opgivet",
+    "en": "to abandon, give up",
+    "zh": "放弃"
+  },
+  {
+    "rank": 302,
+    "infinitive": "ophæve",
+    "present": "ophæver",
+    "past": "ophævede",
+    "pastParticiple": "ophævet",
+    "en": "to abrogate, annul, abolish",
+    "zh": "废除；取消"
+  },
+  {
+    "rank": 303,
+    "infinitive": "opleve",
+    "present": "oplever",
+    "past": "oplevede",
+    "pastParticiple": "oplevet",
+    "en": "to experience",
+    "zh": "经历；体验"
+  },
+  {
+    "rank": 304,
+    "infinitive": "oplyse",
+    "present": "oplyser",
+    "past": "oplyste",
+    "pastParticiple": "oplyst",
+    "en": "to light up, illuminate",
+    "zh": "照亮；告知"
+  },
+  {
+    "rank": 305,
+    "infinitive": "opnå",
+    "present": "opnår",
+    "past": "opnåede",
+    "pastParticiple": "opnået",
+    "en": "to achieve, obtain, accomplish",
+    "zh": "获得；达到"
+  },
+  {
+    "rank": 306,
+    "infinitive": "oprette",
+    "present": "opretter",
+    "past": "oprettede",
+    "pastParticiple": "oprettet",
+    "en": "to create",
+    "zh": "创建"
+  },
+  {
+    "rank": 307,
+    "infinitive": "opstille",
+    "present": "opstiller",
+    "past": "opstillede",
+    "pastParticiple": "opstillet",
+    "en": "to set up; list",
+    "zh": "竖立；列出"
+  },
+  {
+    "rank": 308,
+    "infinitive": "opstå",
+    "present": "opstår",
+    "past": "opstod",
+    "pastParticiple": "opstået",
+    "en": "to arise",
+    "zh": "发生；产生"
+  },
+  {
+    "rank": 309,
+    "infinitive": "optage",
+    "present": "optager",
+    "past": "optog",
+    "pastParticiple": "optaget",
+    "en": "to record; occupy; admit",
+    "zh": "录制；占用；接纳"
+  },
+  {
+    "rank": 310,
+    "infinitive": "optræde",
+    "present": "optræder",
+    "past": "optrådte",
+    "pastParticiple": "optrådt",
+    "en": "to perform, act",
+    "zh": "表演；表现"
+  },
+  {
+    "rank": 311,
+    "infinitive": "orientere",
+    "present": "orienterer",
+    "past": "orienterede",
+    "pastParticiple": "orienteret",
+    "en": "to inform; orient",
+    "zh": "告知；确定方向"
+  },
+  {
+    "rank": 312,
+    "infinitive": "overbevise",
+    "present": "overbeviser",
+    "past": "overbeviste",
+    "pastParticiple": "overbevist",
+    "en": "to convince",
+    "zh": "说服"
+  },
+  {
+    "rank": 313,
+    "infinitive": "overføre",
+    "present": "overfører",
+    "past": "overførte",
+    "pastParticiple": "overført",
+    "en": "to transfer, move from one place to another",
+    "zh": "转移；转账"
+  },
+  {
+    "rank": 314,
+    "infinitive": "overholde",
+    "present": "overholder",
+    "past": "overholdt",
+    "pastParticiple": "overholdt",
+    "en": "to comply, keep to, respect",
+    "zh": "遵守"
+  },
+  {
+    "rank": 315,
+    "infinitive": "overlade",
+    "present": "overlader",
+    "past": "overlod",
+    "pastParticiple": "overladt",
+    "en": "to hand over, hand, leave",
+    "zh": "交给；委托"
+  },
+  {
+    "rank": 316,
+    "infinitive": "overleve",
+    "present": "overlever",
+    "past": "overlevede",
+    "pastParticiple": "overlevet",
+    "en": "to survive",
+    "zh": "幸存"
+  },
+  {
+    "rank": 317,
+    "infinitive": "overraske",
+    "present": "overrasker",
+    "past": "overraskede",
+    "pastParticiple": "overrasket",
+    "en": "to surprise",
+    "zh": "使惊讶"
+  },
+  {
+    "rank": 318,
+    "infinitive": "overtage",
+    "present": "overtager",
+    "past": "overtog",
+    "pastParticiple": "overtaget",
+    "en": "to take over",
+    "zh": "接管"
+  },
+  {
+    "rank": 319,
+    "infinitive": "overveje",
+    "present": "overvejer",
+    "past": "overvejede",
+    "pastParticiple": "overvejet",
+    "en": "to consider",
+    "zh": "考虑"
+  },
+  {
+    "rank": 320,
+    "infinitive": "pakke",
+    "present": "pakker",
+    "past": "pakkede",
+    "pastParticiple": "pakket",
+    "en": "to pack",
+    "zh": "打包"
+  },
+  {
+    "rank": 321,
+    "infinitive": "passe",
+    "present": "passer",
+    "past": "passede",
+    "pastParticiple": "passet",
+    "en": "to fit; look after",
+    "zh": "合适；照顾"
+  },
+  {
+    "rank": 322,
+    "infinitive": "pege",
+    "present": "peger",
+    "past": "pegede",
+    "pastParticiple": "peget",
+    "en": "to point",
+    "zh": "指向"
+  },
+  {
+    "rank": 323,
+    "infinitive": "placere",
+    "present": "placerer",
+    "past": "placerede",
+    "pastParticiple": "placeret",
+    "en": "to place",
+    "zh": "放置"
+  },
+  {
+    "rank": 324,
+    "infinitive": "planlægge",
+    "present": "planlægger",
+    "past": "planlagde",
+    "pastParticiple": "planlagt",
+    "en": "to plan",
+    "zh": "计划"
+  },
+  {
+    "rank": 325,
+    "infinitive": "pleje",
+    "present": "plejer",
+    "past": "plejede",
+    "pastParticiple": "plejet",
+    "en": "to care for; be in the habit of",
+    "zh": "照顾；惯常做"
+  },
+  {
+    "rank": 326,
+    "infinitive": "presse",
+    "present": "presser",
+    "past": "pressede",
+    "pastParticiple": "presset",
+    "en": "to press, squeeze",
+    "zh": "按压；施压"
+  },
+  {
+    "rank": 327,
+    "infinitive": "producere",
+    "present": "producerer",
+    "past": "producerede",
+    "pastParticiple": "produceret",
+    "en": "to produce",
+    "zh": "生产"
+  },
+  {
+    "rank": 328,
+    "infinitive": "præge",
+    "present": "præger",
+    "past": "prægede",
+    "pastParticiple": "præget",
+    "en": "to shape; characterize",
+    "zh": "塑造；使具有特征"
+  },
+  {
+    "rank": 329,
+    "infinitive": "præsentere",
+    "present": "præsenterer",
+    "past": "præsenterede",
+    "pastParticiple": "præsenteret",
+    "en": "to present; introduce",
+    "zh": "介绍；呈现"
+  },
+  {
+    "rank": 330,
+    "infinitive": "prøve",
+    "present": "prøver",
+    "past": "prøvede",
+    "pastParticiple": "prøvet",
+    "en": "to try; test",
+    "zh": "尝试；测试"
+  },
+  {
+    "rank": 331,
+    "infinitive": "pudse",
+    "present": "pudser",
+    "past": "pudsede",
+    "pastParticiple": "pudset",
+    "en": "to polish; clean",
+    "zh": "擦亮；清洁"
+  },
+  {
+    "rank": 332,
+    "infinitive": "påvirke",
+    "present": "påvirker",
+    "past": "påvirkede",
+    "pastParticiple": "påvirket",
+    "en": "to affect, to influence",
+    "zh": "影响"
+  },
+  {
+    "rank": 333,
+    "infinitive": "ramme",
+    "present": "rammer",
+    "past": "ramte",
+    "pastParticiple": "ramt",
+    "en": "to hit; affect",
+    "zh": "击中；影响"
+  },
+  {
+    "rank": 334,
+    "infinitive": "reagere",
+    "present": "reagerer",
+    "past": "reagerede",
+    "pastParticiple": "reageret",
+    "en": "to react",
+    "zh": "反应"
+  },
+  {
+    "rank": 335,
+    "infinitive": "redde",
+    "present": "redder",
+    "past": "reddede",
+    "pastParticiple": "reddet",
+    "en": "to save, rescue",
+    "zh": "救；拯救"
+  },
+  {
+    "rank": 336,
+    "infinitive": "reducere",
+    "present": "reducerer",
+    "past": "reducerede",
+    "pastParticiple": "reduceret",
+    "en": "to reduce, lessen",
+    "zh": "减少"
+  },
+  {
+    "rank": 337,
+    "infinitive": "registrere",
+    "present": "registrerer",
+    "past": "registrerede",
+    "pastParticiple": "registreret",
+    "en": "to record",
+    "zh": "登记"
+  },
+  {
+    "rank": 338,
+    "infinitive": "regne",
+    "present": "regner",
+    "past": "regnede",
+    "pastParticiple": "regnet",
+    "en": "to rain; calculate",
+    "zh": "下雨；计算"
+  },
+  {
+    "rank": 339,
+    "infinitive": "rejse",
+    "present": "rejser",
+    "past": "rejste",
+    "pastParticiple": "rejst",
+    "en": "to travel; raise",
+    "zh": "旅行；竖起"
+  },
+  {
+    "rank": 340,
+    "infinitive": "rense",
+    "present": "renser",
+    "past": "rensede",
+    "pastParticiple": "renset",
+    "en": "to clean, cleanse, rinse, purify",
+    "zh": "清洁"
+  },
+  {
+    "rank": 341,
+    "infinitive": "repræsentere",
+    "present": "repræsenterer",
+    "past": "repræsenterede",
+    "pastParticiple": "repræsen-teret",
+    "en": "to represent",
+    "zh": "代表"
+  },
+  {
+    "rank": 342,
+    "infinitive": "respektere",
+    "present": "respekterer",
+    "past": "respekterede",
+    "pastParticiple": "respekteret",
+    "en": "to respect",
+    "zh": "尊重"
+  },
+  {
+    "rank": 343,
+    "infinitive": "rette",
+    "present": "retter",
+    "past": "rettede",
+    "pastParticiple": "rettet",
+    "en": "to correct; straighten",
+    "zh": "纠正；弄直"
+  },
+  {
+    "rank": 344,
+    "infinitive": "ride",
+    "present": "rider",
+    "past": "red",
+    "pastParticiple": "redet",
+    "en": "to ride",
+    "zh": "骑"
+  },
+  {
+    "rank": 345,
+    "infinitive": "ringe",
+    "present": "ringer",
+    "past": "ringede",
+    "pastParticiple": "ringet",
+    "en": "to telephone; ring",
+    "zh": "打电话；响铃"
+  },
+  {
+    "rank": 346,
+    "infinitive": "risikere",
+    "present": "risikerer",
+    "past": "risikerede",
+    "pastParticiple": "risikeret",
+    "en": "to risk",
+    "zh": "冒险"
+  },
+  {
+    "rank": 347,
+    "infinitive": "rive",
+    "present": "river",
+    "past": "rev",
+    "pastParticiple": "revet",
+    "en": "to tear; grate; rake",
+    "zh": "撕；刨碎；耙"
+  },
+  {
+    "rank": 348,
+    "infinitive": "rose",
+    "present": "roser",
+    "past": "roste",
+    "pastParticiple": "rost",
+    "en": "to praise, commend",
+    "zh": "赞扬"
+  },
+  {
+    "rank": 349,
+    "infinitive": "rulle",
+    "present": "ruller",
+    "past": "rullede",
+    "pastParticiple": "rullet",
+    "en": "to roll",
+    "zh": "滚动"
+  },
+  {
+    "rank": 350,
+    "infinitive": "rumme",
+    "present": "rummer",
+    "past": "rummede",
+    "pastParticiple": "rummet",
+    "en": "to contain",
+    "zh": "容纳"
+  },
+  {
+    "rank": 351,
+    "infinitive": "rydde",
+    "present": "rydder",
+    "past": "ryddede",
+    "pastParticiple": "ryddet",
+    "en": "to clear",
+    "zh": "清理"
+  },
+  {
+    "rank": 352,
+    "infinitive": "ryge",
+    "present": "ryger",
+    "past": "røg",
+    "pastParticiple": "røget",
+    "en": "to smoke",
+    "zh": "吸烟；冒烟"
+  },
+  {
+    "rank": 353,
+    "infinitive": "rykke",
+    "present": "rykker",
+    "past": "rykkede",
+    "pastParticiple": "rykket",
+    "en": "to move; tug",
+    "zh": "移动；猛拉"
+  },
+  {
+    "rank": 354,
+    "infinitive": "ryste",
+    "present": "ryster",
+    "past": "rystede",
+    "pastParticiple": "rystet",
+    "en": "to shake",
+    "zh": "摇动"
+  },
+  {
+    "rank": 355,
+    "infinitive": "række",
+    "present": "rækker",
+    "past": "rakte",
+    "pastParticiple": "rakt",
+    "en": "to reach; hand; suffice",
+    "zh": "到达；递给；足够"
+  },
+  {
+    "rank": 356,
+    "infinitive": "røre",
+    "present": "rører",
+    "past": "rørte",
+    "pastParticiple": "rørt",
+    "en": "to touch; stir",
+    "zh": "触摸；搅拌"
+  },
+  {
+    "rank": 357,
+    "infinitive": "råbe",
+    "present": "råber",
+    "past": "råbte",
+    "pastParticiple": "råbt",
+    "en": "to shout",
+    "zh": "喊叫"
+  },
+  {
+    "rank": 358,
+    "infinitive": "råde",
+    "present": "råder",
+    "past": "rådede",
+    "pastParticiple": "rådet",
+    "en": "to advise; rule",
+    "zh": "建议；统治"
+  },
+  {
+    "rank": 359,
+    "infinitive": "samle",
+    "present": "samler",
+    "past": "samlede",
+    "pastParticiple": "samlet",
+    "en": "to collect; gather",
+    "zh": "收集；聚集"
+  },
+  {
+    "rank": 360,
+    "infinitive": "sammenligne",
+    "present": "sammenligner",
+    "past": "sammenlignede",
+    "pastParticiple": "sammen-lignet",
+    "en": "to compare",
+    "zh": "比较"
+  },
+  {
+    "rank": 361,
+    "infinitive": "satse",
+    "present": "satser",
+    "past": "satsede",
+    "pastParticiple": "satset",
+    "en": "to bet; commit resources",
+    "zh": "下注；投入"
+  },
+  {
+    "rank": 362,
+    "infinitive": "savne",
+    "present": "savner",
+    "past": "savnede",
+    "pastParticiple": "savnet",
+    "en": "to miss; lack",
+    "zh": "想念；缺少"
+  },
+  {
+    "rank": 363,
+    "infinitive": "se",
+    "present": "ser",
+    "past": "så",
+    "pastParticiple": "set",
+    "en": "to see",
+    "zh": "看见"
+  },
+  {
+    "rank": 364,
+    "infinitive": "sejle",
+    "present": "sejler",
+    "past": "sejlede",
+    "pastParticiple": "sejlet",
+    "en": "to sail",
+    "zh": "航行"
+  },
+  {
+    "rank": 365,
+    "infinitive": "sende",
+    "present": "sender",
+    "past": "sendte",
+    "pastParticiple": "sendt",
+    "en": "to send",
+    "zh": "发送"
+  },
+  {
+    "rank": 366,
+    "infinitive": "servere",
+    "present": "serverer",
+    "past": "serverede",
+    "pastParticiple": "serveret",
+    "en": "to serve food or drink",
+    "zh": "端上；提供餐饮"
+  },
+  {
+    "rank": 367,
+    "infinitive": "ses",
+    "present": "ses",
+    "past": "sås",
+    "pastParticiple": "sets",
+    "en": "to see one another; see you",
+    "zh": "见面；再见"
+  },
+  {
+    "rank": 368,
+    "infinitive": "sidde",
+    "present": "sidder",
+    "past": "sad",
+    "pastParticiple": "siddet",
+    "en": "to sit",
+    "zh": "坐"
+  },
+  {
+    "rank": 369,
+    "infinitive": "sige",
+    "present": "siger",
+    "past": "sagde",
+    "pastParticiple": "sagt",
+    "en": "to say",
+    "zh": "说"
+  },
+  {
+    "rank": 370,
+    "infinitive": "sikre",
+    "present": "sikrer",
+    "past": "sikrede",
+    "pastParticiple": "sikret",
+    "en": "to ensure, make sure",
+    "zh": "确保"
+  },
+  {
+    "rank": 371,
+    "infinitive": "skabe",
+    "present": "skaber",
+    "past": "skabte",
+    "pastParticiple": "skabt",
+    "en": "to create, make",
+    "zh": "创造"
+  },
+  {
+    "rank": 372,
+    "infinitive": "skade",
+    "present": "skader",
+    "past": "skadede",
+    "pastParticiple": "skadet",
+    "en": "to harm, damage",
+    "zh": "损害"
+  },
+  {
+    "rank": 373,
+    "infinitive": "skaffe",
+    "present": "skaffer",
+    "past": "skaffede",
+    "pastParticiple": "skaffet",
+    "en": "to obtain; provide",
+    "zh": "弄到；提供"
+  },
+  {
+    "rank": 374,
+    "infinitive": "ske",
+    "present": "sker",
+    "past": "skete",
+    "pastParticiple": "sket",
+    "en": "to happen",
+    "zh": "发生"
+  },
+  {
+    "rank": 375,
+    "infinitive": "skifte",
+    "present": "skifter",
+    "past": "skiftede",
+    "pastParticiple": "skiftet",
+    "en": "to change; replace",
+    "zh": "更换"
+  },
+  {
+    "rank": 376,
+    "infinitive": "skinne",
+    "present": "skinner",
+    "past": "skinnede",
+    "pastParticiple": "skinnet",
+    "en": "to shine",
+    "zh": "发光"
+  },
+  {
+    "rank": 377,
+    "infinitive": "skjule",
+    "present": "skjuler",
+    "past": "skjulte",
+    "pastParticiple": "skjult",
+    "en": "to hide, conceal",
+    "zh": "隐藏"
+  },
+  {
+    "rank": 378,
+    "infinitive": "skrige",
+    "present": "skriger",
+    "past": "skreg",
+    "pastParticiple": "skreget",
+    "en": "to scream",
+    "zh": "尖叫"
+  },
+  {
+    "rank": 379,
+    "infinitive": "skrive",
+    "present": "skriver",
+    "past": "skrev",
+    "pastParticiple": "skrevet",
+    "en": "to write",
+    "zh": "写"
+  },
+  {
+    "rank": 380,
+    "infinitive": "skræmme",
+    "present": "skræmmer",
+    "past": "skræmte",
+    "pastParticiple": "skræmt",
+    "en": "to frighten, scare",
+    "zh": "吓唬"
+  },
+  {
+    "rank": 381,
+    "infinitive": "skubbe",
+    "present": "skubber",
+    "past": "skubbede",
+    "pastParticiple": "skubbet",
+    "en": "to push",
+    "zh": "推"
+  },
+  {
+    "rank": 382,
+    "infinitive": "skuffe",
+    "present": "skuffer",
+    "past": "skuffede",
+    "pastParticiple": "skuffet",
+    "en": "to disappoint",
+    "zh": "使失望"
+  },
+  {
+    "rank": 383,
+    "infinitive": "skulle",
+    "present": "skal",
+    "past": "skulle",
+    "pastParticiple": "skullet",
+    "en": "should; must; shall",
+    "zh": "应当；必须；将要"
+  },
+  {
+    "rank": 384,
+    "infinitive": "skyde",
+    "present": "skyder",
+    "past": "skød",
+    "pastParticiple": "skudt",
+    "en": "to shoot",
+    "zh": "射击"
+  },
+  {
+    "rank": 385,
+    "infinitive": "skyldes",
+    "present": "skyldes",
+    "past": "skyldtes",
+    "pastParticiple": "skyldtes",
+    "en": "to be due to",
+    "zh": "由……引起"
+  },
+  {
+    "rank": 386,
+    "infinitive": "skære",
+    "present": "skærer",
+    "past": "skar",
+    "pastParticiple": "skåret",
+    "en": "to cut",
+    "zh": "切"
+  },
+  {
+    "rank": 387,
+    "infinitive": "slippe",
+    "present": "slipper",
+    "past": "slap",
+    "pastParticiple": "sluppet",
+    "en": "to let go; escape",
+    "zh": "放开；逃脱"
+  },
+  {
+    "rank": 388,
+    "infinitive": "slukke",
+    "present": "slukker",
+    "past": "slukkede",
+    "pastParticiple": "slukket",
+    "en": "to put out",
+    "zh": "熄灭；关闭"
+  },
+  {
+    "rank": 389,
+    "infinitive": "slutte",
+    "present": "slutter",
+    "past": "sluttede",
+    "pastParticiple": "sluttet",
+    "en": "to end, to finish",
+    "zh": "结束"
+  },
+  {
+    "rank": 390,
+    "infinitive": "slå",
+    "present": "slår",
+    "past": "slog",
+    "pastParticiple": "slået",
+    "en": "to hit; beat",
+    "zh": "打；击打"
+  },
+  {
+    "rank": 391,
+    "infinitive": "slås",
+    "present": "slås",
+    "past": "sloges",
+    "pastParticiple": "sloges",
+    "en": "to fight",
+    "zh": "打架"
+  },
+  {
+    "rank": 392,
+    "infinitive": "smage",
+    "present": "smager",
+    "past": "smagte",
+    "pastParticiple": "smagt",
+    "en": "to taste",
+    "zh": "尝；有某种味道"
+  },
+  {
+    "rank": 393,
+    "infinitive": "smide",
+    "present": "smider",
+    "past": "smed",
+    "pastParticiple": "smidt",
+    "en": "to throw, toss",
+    "zh": "扔"
+  },
+  {
+    "rank": 394,
+    "infinitive": "smile",
+    "present": "smiler",
+    "past": "smilede",
+    "pastParticiple": "smilet",
+    "en": "to smile",
+    "zh": "微笑"
+  },
+  {
+    "rank": 395,
+    "infinitive": "smitte",
+    "present": "smitter",
+    "past": "smittede",
+    "pastParticiple": "smittet",
+    "en": "to infect",
+    "zh": "传染"
+  },
+  {
+    "rank": 396,
+    "infinitive": "snakke",
+    "present": "snakker",
+    "past": "snakkede",
+    "pastParticiple": "snakket",
+    "en": "to talk, speak",
+    "zh": "聊天；说话"
+  },
+  {
+    "rank": 397,
+    "infinitive": "sove",
+    "present": "sover",
+    "past": "sov",
+    "pastParticiple": "sovet",
+    "en": "to sleep",
+    "zh": "睡觉"
+  },
+  {
+    "rank": 398,
+    "infinitive": "spare",
+    "present": "sparer",
+    "past": "sparede",
+    "pastParticiple": "sparet",
+    "en": "to save; economize",
+    "zh": "节省；储蓄"
+  },
+  {
+    "rank": 399,
+    "infinitive": "spille",
+    "present": "spiller",
+    "past": "spillede",
+    "pastParticiple": "spillet",
+    "en": "to play",
+    "zh": "玩；演奏"
+  },
+  {
+    "rank": 400,
+    "infinitive": "spise",
+    "present": "spiser",
+    "past": "spiste",
+    "pastParticiple": "spist",
+    "en": "to eat",
+    "zh": "吃"
+  },
+  {
+    "rank": 401,
+    "infinitive": "sprede",
+    "present": "spreder",
+    "past": "spredte",
+    "pastParticiple": "spredt",
+    "en": "to spread",
+    "zh": "传播；散开"
+  },
+  {
+    "rank": 402,
+    "infinitive": "springe",
+    "present": "springer",
+    "past": "sprang",
+    "pastParticiple": "sprunget",
+    "en": "to jump, leap, spring",
+    "zh": "跳；爆裂"
+  },
+  {
+    "rank": 403,
+    "infinitive": "spørge",
+    "present": "spørger",
+    "past": "spurgte",
+    "pastParticiple": "spurgt",
+    "en": "to ask, inquire",
+    "zh": "问"
+  },
+  {
+    "rank": 404,
+    "infinitive": "stamme",
+    "present": "stammer",
+    "past": "stammede",
+    "pastParticiple": "stammet",
+    "en": "to stem from; stutter",
+    "zh": "源自；口吃"
+  },
+  {
+    "rank": 405,
+    "infinitive": "standse",
+    "present": "standser",
+    "past": "standsede",
+    "pastParticiple": "standset",
+    "en": "to stop, halt",
+    "zh": "停止"
+  },
+  {
+    "rank": 406,
+    "infinitive": "starte",
+    "present": "starter",
+    "past": "startede",
+    "pastParticiple": "startet",
+    "en": "to start",
+    "zh": "开始"
+  },
+  {
+    "rank": 407,
+    "infinitive": "stemme",
+    "present": "stemmer",
+    "past": "stemte",
+    "pastParticiple": "stemt",
+    "en": "to vote; tune",
+    "zh": "投票；调音"
+  },
+  {
+    "rank": 408,
+    "infinitive": "stege",
+    "present": "steger",
+    "past": "stegte",
+    "pastParticiple": "stegt",
+    "en": "to fry; roast",
+    "zh": "煎；烤"
+  },
+  {
+    "rank": 409,
+    "infinitive": "stige",
+    "present": "stiger",
+    "past": "steg",
+    "pastParticiple": "steget",
+    "en": "to rise; ascend",
+    "zh": "上升"
+  },
+  {
+    "rank": 410,
+    "infinitive": "stikke",
+    "present": "stikker",
+    "past": "stak",
+    "pastParticiple": "stukket",
+    "en": "to sting; stick into",
+    "zh": "刺；插入"
+  },
+  {
+    "rank": 411,
+    "infinitive": "stikke af",
+    "present": "stikker af",
+    "past": "stak af",
+    "pastParticiple": "stukket af",
+    "en": "to run away",
+    "zh": "逃跑"
+  },
+  {
+    "rank": 412,
+    "infinitive": "stille",
+    "present": "stiller",
+    "past": "stillede",
+    "pastParticiple": "stillet",
+    "en": "to place; set",
+    "zh": "放置；设置"
+  },
+  {
+    "rank": 413,
+    "infinitive": "stjæle",
+    "present": "stjæler",
+    "past": "stjal",
+    "pastParticiple": "stjålet",
+    "en": "to steal",
+    "zh": "偷"
+  },
+  {
+    "rank": 414,
+    "infinitive": "stole på",
+    "present": "stoler på",
+    "past": "stolede på",
+    "pastParticiple": "stolet på",
+    "en": "to rely on",
+    "zh": "信赖"
+  },
+  {
+    "rank": 415,
+    "infinitive": "stoppe",
+    "present": "stopper",
+    "past": "stoppede",
+    "pastParticiple": "stoppet",
+    "en": "to stop, halt",
+    "zh": "停止"
+  },
+  {
+    "rank": 416,
+    "infinitive": "straffe",
+    "present": "straffer",
+    "past": "straffede",
+    "pastParticiple": "straffet",
+    "en": "to punish",
+    "zh": "惩罚"
+  },
+  {
+    "rank": 417,
+    "infinitive": "stramme",
+    "present": "strammer",
+    "past": "strammede",
+    "pastParticiple": "strammet",
+    "en": "to tighten",
+    "zh": "拉紧；收紧"
+  },
+  {
+    "rank": 418,
+    "infinitive": "strække",
+    "present": "strækker",
+    "past": "strakte",
+    "pastParticiple": "strakt",
+    "en": "to stretch",
+    "zh": "伸展"
+  },
+  {
+    "rank": 419,
+    "infinitive": "studere",
+    "present": "studerer",
+    "past": "studerede",
+    "pastParticiple": "studeret",
+    "en": "to study, learn",
+    "zh": "学习；研究"
+  },
+  {
+    "rank": 420,
+    "infinitive": "styre",
+    "present": "styrer",
+    "past": "styrede",
+    "pastParticiple": "styret",
+    "en": "to control; steer",
+    "zh": "控制；驾驶"
+  },
+  {
+    "rank": 421,
+    "infinitive": "styrke",
+    "present": "styrker",
+    "past": "styrkede",
+    "pastParticiple": "styrket",
+    "en": "to strengthen, invigorate",
+    "zh": "加强"
+  },
+  {
+    "rank": 422,
+    "infinitive": "støde",
+    "present": "støder",
+    "past": "stødte",
+    "pastParticiple": "stødt",
+    "en": "to bump; collide",
+    "zh": "碰撞"
+  },
+  {
+    "rank": 423,
+    "infinitive": "støde på",
+    "present": "støder på",
+    "past": "stødte på",
+    "pastParticiple": "stødt på",
+    "en": "to encounter",
+    "zh": "遇到"
+  },
+  {
+    "rank": 424,
+    "infinitive": "støtte",
+    "present": "støtter",
+    "past": "støttede",
+    "pastParticiple": "støttet",
+    "en": "to support",
+    "zh": "支持"
+  },
+  {
+    "rank": 425,
+    "infinitive": "stå",
+    "present": "står",
+    "past": "stod",
+    "pastParticiple": "stået",
+    "en": "to stand",
+    "zh": "站立"
+  },
+  {
+    "rank": 426,
+    "infinitive": "stå op",
+    "present": "står op",
+    "past": "stod op",
+    "pastParticiple": "stået op",
+    "en": "to get up, to leave a place one has been sleeping",
+    "zh": "起床"
+  },
+  {
+    "rank": 427,
+    "infinitive": "svare",
+    "present": "svarer",
+    "past": "svarede",
+    "pastParticiple": "svaret",
+    "en": "to answer, reply, respond",
+    "zh": "回答"
+  },
+  {
+    "rank": 428,
+    "infinitive": "svigte",
+    "present": "svigter",
+    "past": "svigtede",
+    "pastParticiple": "sviget",
+    "en": "to fail, to let down",
+    "zh": "辜负；失灵"
+  },
+  {
+    "rank": 429,
+    "infinitive": "svinge",
+    "present": "svinger",
+    "past": "svingede",
+    "pastParticiple": "svinget",
+    "en": "to swing, sway",
+    "zh": "摆动；转弯"
+  },
+  {
+    "rank": 430,
+    "infinitive": "sy",
+    "present": "syr",
+    "past": "syede",
+    "pastParticiple": "syet",
+    "en": "to sew",
+    "zh": "缝纫"
+  },
+  {
+    "rank": 431,
+    "infinitive": "synes",
+    "present": "synes",
+    "past": "syntes",
+    "pastParticiple": "syntes",
+    "en": "to think; seem",
+    "zh": "认为；似乎"
+  },
+  {
+    "rank": 432,
+    "infinitive": "synge",
+    "present": "synger",
+    "past": "sang",
+    "pastParticiple": "sunget",
+    "en": "to sing",
+    "zh": "唱歌"
+  },
+  {
+    "rank": 433,
+    "infinitive": "synke",
+    "present": "synker",
+    "past": "sank",
+    "pastParticiple": "sunket",
+    "en": "to sink",
+    "zh": "下沉"
+  },
+  {
+    "rank": 434,
+    "infinitive": "sælge",
+    "present": "sælger",
+    "past": "solgte",
+    "pastParticiple": "solgt",
+    "en": "to sell",
+    "zh": "卖"
+  },
+  {
+    "rank": 435,
+    "infinitive": "sænke",
+    "present": "sænker",
+    "past": "sænkede",
+    "pastParticiple": "sænket",
+    "en": "to lower, to reduce",
+    "zh": "降低；使下沉"
+  },
+  {
+    "rank": 436,
+    "infinitive": "sætte",
+    "present": "sætter",
+    "past": "satte",
+    "pastParticiple": "sat",
+    "en": "to put, place, set",
+    "zh": "放置；设置"
+  },
+  {
+    "rank": 437,
+    "infinitive": "søge",
+    "present": "søger",
+    "past": "søgte",
+    "pastParticiple": "søgt",
+    "en": "to search, look",
+    "zh": "寻找；申请"
+  },
+  {
+    "rank": 438,
+    "infinitive": "sørge for",
+    "present": "sørger for",
+    "past": "sørgede for",
+    "pastParticiple": "sørget for",
+    "en": "to take care of; ensure",
+    "zh": "照顾；确保"
+  },
+  {
+    "rank": 439,
+    "infinitive": "tabe",
+    "present": "taber",
+    "past": "tabte",
+    "pastParticiple": "tabt",
+    "en": "to lose",
+    "zh": "丢失；输掉"
+  },
+  {
+    "rank": 440,
+    "infinitive": "tage",
+    "present": "tager",
+    "past": "tog",
+    "pastParticiple": "taget",
+    "en": "to take",
+    "zh": "拿；带"
+  },
+  {
+    "rank": 441,
+    "infinitive": "tage hjem",
+    "present": "tager hjem",
+    "past": "tog hjem",
+    "pastParticiple": "taget hjem",
+    "en": "to go home",
+    "zh": "回家"
+  },
+  {
+    "rank": 442,
+    "infinitive": "takke",
+    "present": "takker",
+    "past": "takkede",
+    "pastParticiple": "takket",
+    "en": "to thank",
+    "zh": "感谢"
+  },
+  {
+    "rank": 443,
+    "infinitive": "tale",
+    "present": "taler",
+    "past": "talte",
+    "pastParticiple": "talt",
+    "en": "to speak",
+    "zh": "说话"
+  },
+  {
+    "rank": 444,
+    "infinitive": "tegne",
+    "present": "tegner",
+    "past": "tegnede",
+    "pastParticiple": "tegnet",
+    "en": "to draw; design",
+    "zh": "画；设计"
+  },
+  {
+    "rank": 445,
+    "infinitive": "tilbringe",
+    "present": "tilbringer",
+    "past": "tilbragte",
+    "pastParticiple": "tilbragt",
+    "en": "to spend, pass",
+    "zh": "度过"
+  },
+  {
+    "rank": 446,
+    "infinitive": "tilbyde",
+    "present": "tilbyder",
+    "past": "tilbød",
+    "pastParticiple": "tilbudt",
+    "en": "to offer",
+    "zh": "提供"
+  },
+  {
+    "rank": 447,
+    "infinitive": "tilføje",
+    "present": "tilføjer",
+    "past": "tilføjede",
+    "pastParticiple": "tilføjet",
+    "en": "to add, append",
+    "zh": "添加"
+  },
+  {
+    "rank": 448,
+    "infinitive": "tilhøre",
+    "present": "tilhører",
+    "past": "tilhørte",
+    "pastParticiple": "tilhørt",
+    "en": "to belong",
+    "zh": "属于"
+  },
+  {
+    "rank": 449,
+    "infinitive": "tillade",
+    "present": "tillader",
+    "past": "tillod",
+    "pastParticiple": "tilladt",
+    "en": "to allow, permit",
+    "zh": "允许"
+  },
+  {
+    "rank": 450,
+    "infinitive": "tjene",
+    "present": "tjener",
+    "past": "tjente",
+    "pastParticiple": "tjent",
+    "en": "to serve",
+    "zh": "服务；挣钱"
+  },
+  {
+    "rank": 451,
+    "infinitive": "tro",
+    "present": "tror",
+    "past": "troede",
+    "pastParticiple": "troet",
+    "en": "to believe",
+    "zh": "相信"
+  },
+  {
+    "rank": 452,
+    "infinitive": "true",
+    "present": "truer",
+    "past": "truede",
+    "pastParticiple": "truet",
+    "en": "to threaten",
+    "zh": "威胁"
+  },
+  {
+    "rank": 453,
+    "infinitive": "trykke",
+    "present": "trykker",
+    "past": "trykkede",
+    "pastParticiple": "trykket",
+    "en": "to press",
+    "zh": "按；印刷"
+  },
+  {
+    "rank": 454,
+    "infinitive": "træde",
+    "present": "træder",
+    "past": "trådte",
+    "pastParticiple": "trådt",
+    "en": "to step; tread",
+    "zh": "踩；迈步"
+  },
+  {
+    "rank": 455,
+    "infinitive": "træffe",
+    "present": "træffer",
+    "past": "traf",
+    "pastParticiple": "truffet",
+    "en": "to meet; make a decision",
+    "zh": "遇见；作出决定"
+  },
+  {
+    "rank": 456,
+    "infinitive": "trække",
+    "present": "trækker",
+    "past": "trak",
+    "pastParticiple": "trukket",
+    "en": "to pull, drag, haul, tow",
+    "zh": "拉"
+  },
+  {
+    "rank": 457,
+    "infinitive": "trænge",
+    "present": "trænger",
+    "past": "trængte",
+    "pastParticiple": "trængt",
+    "en": "to need; press",
+    "zh": "需要；挤"
+  },
+  {
+    "rank": 458,
+    "infinitive": "trænge ind",
+    "present": "trænger ind",
+    "past": "trængte ind",
+    "pastParticiple": "trængt ind",
+    "en": "to penetrate; force entry",
+    "zh": "闯入；渗入"
+  },
+  {
+    "rank": 459,
+    "infinitive": "turde",
+    "present": "tør",
+    "past": "turde",
+    "pastParticiple": "turdet",
+    "en": "to dare",
+    "zh": "敢"
+  },
+  {
+    "rank": 460,
+    "infinitive": "tvinge",
+    "present": "tvinger",
+    "past": "tvang",
+    "pastParticiple": "tvunget",
+    "en": "to force",
+    "zh": "强迫"
+  },
+  {
+    "rank": 461,
+    "infinitive": "tyde",
+    "present": "tyder",
+    "past": "tydede",
+    "pastParticiple": "tydet",
+    "en": "to interpret; decipher",
+    "zh": "解读"
+  },
+  {
+    "rank": 462,
+    "infinitive": "tælle",
+    "present": "tæller",
+    "past": "talte",
+    "pastParticiple": "talt",
+    "en": "to count",
+    "zh": "数；计数"
+  },
+  {
+    "rank": 463,
+    "infinitive": "tænde",
+    "present": "tænder",
+    "past": "tændte",
+    "pastParticiple": "tændt",
+    "en": "to kindle, ignite, set fire to",
+    "zh": "点燃；打开电源"
+  },
+  {
+    "rank": 464,
+    "infinitive": "tænke",
+    "present": "tænker",
+    "past": "tænkte",
+    "pastParticiple": "tænkt",
+    "en": "to think",
+    "zh": "思考"
+  },
+  {
+    "rank": 465,
+    "infinitive": "tømme",
+    "present": "tømmer",
+    "past": "tømte",
+    "pastParticiple": "tømt",
+    "en": "to empty",
+    "zh": "倒空"
+  },
+  {
+    "rank": 466,
+    "infinitive": "tørre",
+    "present": "tørrer",
+    "past": "tørrede",
+    "pastParticiple": "tørret",
+    "en": "to dry, to cause to become dry",
+    "zh": "擦干；变干"
+  },
+  {
+    "rank": 467,
+    "infinitive": "tåle",
+    "present": "tåler",
+    "past": "tålte",
+    "pastParticiple": "tålt",
+    "en": "to put up with, bear, endure, stand, tolerate",
+    "zh": "忍受"
+  },
+  {
+    "rank": 468,
+    "infinitive": "udarbejde",
+    "present": "udarbejder",
+    "past": "udarbejdede",
+    "pastParticiple": "udarbejdet",
+    "en": "to prepare, produce, develop",
+    "zh": "制定；编写"
+  },
+  {
+    "rank": 469,
+    "infinitive": "udbrede",
+    "present": "udbreder",
+    "past": "udbredte",
+    "pastParticiple": "udbredt",
+    "en": "to propagate",
+    "zh": "传播"
+  },
+  {
+    "rank": 470,
+    "infinitive": "uddanne",
+    "present": "uddanner",
+    "past": "uddannede",
+    "pastParticiple": "uddannet",
+    "en": "to educate",
+    "zh": "教育；培训"
+  },
+  {
+    "rank": 471,
+    "infinitive": "udelukke",
+    "present": "udelukker",
+    "past": "udelukkede",
+    "pastParticiple": "udelukket",
+    "en": "to shut out, exclude",
+    "zh": "排除"
+  },
+  {
+    "rank": 472,
+    "infinitive": "udføre",
+    "present": "udfører",
+    "past": "udførte",
+    "pastParticiple": "udført",
+    "en": "to perform, to carry out, to execute, to do",
+    "zh": "执行"
+  },
+  {
+    "rank": 473,
+    "infinitive": "udgive",
+    "present": "udgiver",
+    "past": "udgav",
+    "pastParticiple": "udgivet",
+    "en": "to publish, release",
+    "zh": "出版"
+  },
+  {
+    "rank": 474,
+    "infinitive": "udgøre",
+    "present": "udgør",
+    "past": "udgjorde",
+    "pastParticiple": "udgjort",
+    "en": "to form, make up, constitute",
+    "zh": "构成"
+  },
+  {
+    "rank": 475,
+    "infinitive": "udkomme",
+    "present": "udkommer",
+    "past": "udkom",
+    "pastParticiple": "udkommet",
+    "en": "to be published; come out",
+    "zh": "出版；发行"
+  },
+  {
+    "rank": 476,
+    "infinitive": "udlevere",
+    "present": "udleverer",
+    "past": "udleverede",
+    "pastParticiple": "udleveret",
+    "en": "to hand over; distribute",
+    "zh": "交付；交出"
+  },
+  {
+    "rank": 477,
+    "infinitive": "udløse",
+    "present": "udløser",
+    "past": "udløste",
+    "pastParticiple": "udløst",
+    "en": "to trigger; release",
+    "zh": "触发；引起"
+  },
+  {
+    "rank": 478,
+    "infinitive": "udnytte",
+    "present": "udnytter",
+    "past": "udnyttede",
+    "pastParticiple": "udnyttet",
+    "en": "to use; exploit",
+    "zh": "利用"
+  },
+  {
+    "rank": 479,
+    "infinitive": "udstyre",
+    "present": "udstyrer",
+    "past": "udstyrede",
+    "pastParticiple": "udstyret",
+    "en": "to equip",
+    "zh": "装备"
+  },
+  {
+    "rank": 480,
+    "infinitive": "udsætte",
+    "present": "udsætter",
+    "past": "udsatte",
+    "pastParticiple": "udsat",
+    "en": "to postpone; expose",
+    "zh": "推迟；使遭受"
+  },
+  {
+    "rank": 481,
+    "infinitive": "udtale",
+    "present": "udtaler",
+    "past": "udtalte",
+    "pastParticiple": "udtalt",
+    "en": "to pronounce; state",
+    "zh": "发音；表态"
+  },
+  {
+    "rank": 482,
+    "infinitive": "udtrykke",
+    "present": "udtrykker",
+    "past": "udtrykte",
+    "pastParticiple": "udtrykt",
+    "en": "to express",
+    "zh": "表达"
+  },
+  {
+    "rank": 483,
+    "infinitive": "udvide",
+    "present": "udvider",
+    "past": "uvidede",
+    "pastParticiple": "udvidet",
+    "en": "to widen",
+    "zh": "扩大"
+  },
+  {
+    "rank": 484,
+    "infinitive": "udvikle",
+    "present": "udvikler",
+    "past": "udviklede",
+    "pastParticiple": "udviklet",
+    "en": "to develop",
+    "zh": "发展"
+  },
+  {
+    "rank": 485,
+    "infinitive": "underholde",
+    "present": "underholder",
+    "past": "underholdt",
+    "pastParticiple": "underholdt",
+    "en": "to amuse, entertain",
+    "zh": "娱乐；供养"
+  },
+  {
+    "rank": 486,
+    "infinitive": "understrege",
+    "present": "under-streger",
+    "past": "understregede",
+    "pastParticiple": "under-streget",
+    "en": "to emphasize; underline",
+    "zh": "强调；在下方画线"
+  },
+  {
+    "rank": 487,
+    "infinitive": "undersøge",
+    "present": "undersøger",
+    "past": "undersøgte",
+    "pastParticiple": "undersøgt",
+    "en": "to examine, go over, look over, scrutinize",
+    "zh": "调查；检查"
+  },
+  {
+    "rank": 488,
+    "infinitive": "undgå",
+    "present": "undgår",
+    "past": "undgik",
+    "pastParticiple": "undgået",
+    "en": "to avoid, evade, escape",
+    "zh": "避免"
+  },
+  {
+    "rank": 489,
+    "infinitive": "undre sig",
+    "present": "undrer sig",
+    "past": "undrede sig",
+    "pastParticiple": "undret sig",
+    "en": "to wonder; be surprised",
+    "zh": "感到惊讶；想知道"
+  },
+  {
+    "rank": 490,
+    "infinitive": "vaccinere",
+    "present": "vaccinerer",
+    "past": "vaccinerede",
+    "pastParticiple": "vaccineret",
+    "en": "to vaccinate",
+    "zh": "接种疫苗"
+  },
+  {
+    "rank": 491,
+    "infinitive": "vare",
+    "present": "varer",
+    "past": "varede",
+    "pastParticiple": "varet",
+    "en": "to last",
+    "zh": "持续"
+  },
+  {
+    "rank": 492,
+    "infinitive": "variere",
+    "present": "varierer",
+    "past": "varierede",
+    "pastParticiple": "varieret",
+    "en": "to vary",
+    "zh": "变化"
+  },
+  {
+    "rank": 493,
+    "infinitive": "vaske",
+    "present": "vasker",
+    "past": "vaskede",
+    "pastParticiple": "vasket",
+    "en": "to wash",
+    "zh": "清洗"
+  },
+  {
+    "rank": 494,
+    "infinitive": "vedtage",
+    "present": "vedtager",
+    "past": "vedtog",
+    "pastParticiple": "vedtaget",
+    "en": "to adopt; decide",
+    "zh": "通过决议；决定"
+  },
+  {
+    "rank": 495,
+    "infinitive": "veje",
+    "present": "vejer",
+    "past": "vejede",
+    "pastParticiple": "vejet",
+    "en": "to weigh",
+    "zh": "称重；重达"
+  },
+  {
+    "rank": 496,
+    "infinitive": "vende",
+    "present": "vender",
+    "past": "vendte",
+    "pastParticiple": "vendt",
+    "en": "to turn",
+    "zh": "转动"
+  },
+  {
+    "rank": 497,
+    "infinitive": "vente",
+    "present": "venter",
+    "past": "ventede",
+    "pastParticiple": "ventet",
+    "en": "to wait; expect",
+    "zh": "等待；期待"
+  },
+  {
+    "rank": 498,
+    "infinitive": "vide",
+    "present": "ved",
+    "past": "vidste",
+    "pastParticiple": "vidst",
+    "en": "to know",
+    "zh": "知道"
+  },
+  {
+    "rank": 499,
+    "infinitive": "ville",
+    "present": "vil",
+    "past": "ville",
+    "pastParticiple": "villet",
+    "en": "to want to; will",
+    "zh": "想要；将会"
+  },
+  {
+    "rank": 500,
+    "infinitive": "vinde",
+    "present": "vinder",
+    "past": "vandt",
+    "pastParticiple": "vundet",
+    "en": "to win",
+    "zh": "赢"
+  },
+  {
+    "rank": 501,
+    "infinitive": "virke",
+    "present": "virker",
+    "past": "virkede",
+    "pastParticiple": "virket",
+    "en": "to work; seem",
+    "zh": "运作；似乎"
+  },
+  {
+    "rank": 502,
+    "infinitive": "vise",
+    "present": "viser",
+    "past": "viste",
+    "pastParticiple": "vist",
+    "en": "to show",
+    "zh": "展示"
+  },
+  {
+    "rank": 503,
+    "infinitive": "vokse",
+    "present": "vokser",
+    "past": "voksede",
+    "pastParticiple": "vokset",
+    "en": "to grow",
+    "zh": "生长"
+  },
+  {
+    "rank": 504,
+    "infinitive": "vurdere",
+    "present": "vurderer",
+    "past": "vurderede",
+    "pastParticiple": "vurderet",
+    "en": "to assess, evaluate",
+    "zh": "评估"
+  },
+  {
+    "rank": 505,
+    "infinitive": "vække",
+    "present": "vækker",
+    "past": "vækkede",
+    "pastParticiple": "vækket",
+    "en": "to wake someone up",
+    "zh": "叫醒"
+  },
+  {
+    "rank": 506,
+    "infinitive": "vælge",
+    "present": "vælger",
+    "past": "valgte",
+    "pastParticiple": "valgt",
+    "en": "to choose",
+    "zh": "选择"
+  },
+  {
+    "rank": 507,
+    "infinitive": "vælte",
+    "present": "vælter",
+    "past": "væltede",
+    "pastParticiple": "væltet",
+    "en": "to overturn, roll",
+    "zh": "推倒；翻倒"
+  },
+  {
+    "rank": 508,
+    "infinitive": "være",
+    "present": "er",
+    "past": "var",
+    "pastParticiple": "været",
+    "en": "to be",
+    "zh": "是；存在"
+  },
+  {
+    "rank": 509,
+    "infinitive": "vågne",
+    "present": "vågner",
+    "past": "vågnede",
+    "pastParticiple": "vågnet",
+    "en": "to wake up",
+    "zh": "醒来"
+  },
+  {
+    "rank": 510,
+    "infinitive": "yde",
+    "present": "yder",
+    "past": "ydede",
+    "pastParticiple": "ydet",
+    "en": "to provide; perform",
+    "zh": "提供；做出"
+  },
+  {
+    "rank": 511,
+    "infinitive": "ændre",
+    "present": "ændrer",
+    "past": "ændrede",
+    "pastParticiple": "ændret",
+    "en": "to change, to alter",
+    "zh": "改变"
+  },
+  {
+    "rank": 512,
+    "infinitive": "ødelægge",
+    "present": "ødelægger",
+    "past": "ødelagde",
+    "pastParticiple": "ødelagt",
+    "en": "to destroy",
+    "zh": "破坏"
+  },
+  {
+    "rank": 513,
+    "infinitive": "øge",
+    "present": "øger",
+    "past": "øgede",
+    "pastParticiple": "øget",
+    "en": "to increase, enhance",
+    "zh": "增加"
+  },
+  {
+    "rank": 514,
+    "infinitive": "ønske",
+    "present": "ønsker",
+    "past": "ønskede",
+    "pastParticiple": "ønsket",
+    "en": "to wish; want",
+    "zh": "希望；想要"
+  },
+  {
+    "rank": 515,
+    "infinitive": "åbne",
+    "present": "åbner",
+    "past": "åbnede",
+    "pastParticiple": "åbnet",
+    "en": "to open",
+    "zh": "打开"
+  }
+]

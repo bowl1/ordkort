@@ -16,4 +16,8 @@
     <PackageReference Include="Scalar.AspNetCore" Version="3.3.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Content Update="Data/verbs.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

@@ -153,7 +153,7 @@ public class Card : Entity
 | MeaningEn | string | 英文意思 |
 | MeaningZh | string | 中文意思 |
 | Example | string? | 例句，可选 |
-| FrequencyRank | int | 常用程度排名，来自动词表 |
+| FrequencyRank | int | 词表顺序编号；为兼容既有 API 保留字段名，不代表真实词频 |
 | EaseFactor | double | 难度系数，初始 2.5，最低 1.3 |
 | IntervalDays | int | 当前复习间隔，初始 0 |
 | Repetitions | int | 连续答对次数，初始 0 |
@@ -312,28 +312,22 @@ public sealed class Sm2Scheduler : IScheduler
 
 ## 种子数据
 
-词汇表为 500 个丹麦语常用动词，存成 `Data/verbs.json`，应用启动时导入。先用前 100 个跑通功能，再补齐 500 个。
+词汇表来自用户提供的 `verblist copy.pdf`。标题虽为“500 MOST COMMON VERBS IN DANISH”，实际逐行核对为 **515 个不同词条**，包含短语、反身动词及带及物/不及物标记的条目。完整保留，不截断为 500。来源、提取规则和待校对项见 `docs/VERB_DATA.md`。
 
-```json
-[
-  { "rank": 1, "infinitive": "være", "present": "er",  "past": "var",   "pastParticiple": "været", "en": "to be",       "zh": "是" },
-  { "rank": 2, "infinitive": "have", "present": "har", "past": "havde", "pastParticiple": "haft",  "en": "to have",     "zh": "有" },
-  { "rank": 3, "infinitive": "gå",   "present": "går", "past": "gik",   "pastParticiple": "gået",  "en": "to walk, go", "zh": "走" }
-]
-```
-
-以上只是格式示例，排名以最终词汇表为准。
+`Data/verbs.json` 为 UTF-8 数组，每项包含 `{ rank, infinitive, present, past, pastParticiple, en, zh }`。rank 使用 PDF 顺序 1–515，不冒充词频排名；写入现有 `FrequencyRank` 字段，保留现有 API 和数据库列名。过去分词由现在完成时去除 har/er 助动词获得，原完成时等额外列保存在 `docs/data/verblist-source.json`。英文释义参考词典整理，中文为结合该词义编写的学习释义；PDF 的疑似拼写错误保留原值并记录。
 
 **导入流程：**
 
-1. 启动时先执行数据库迁移。
-2. 没有卡组时，按排名每 100 个建一个卡组：“常用动词 1–100”、“101–200”……
-3. 已存在的不定式跳过，重复启动不会重复导入。
-4. 新卡的 `DueAt` 设为导入时刻，所以一开始都在待复习列表里。
+1. 默认启动时先执行迁移，再调用 SeedData 导入；`SeedData:Enabled=false`（环境变量 `SeedData__Enabled=false`）关闭整段启动初始化，供测试自行安排数据库。
+2. 若已有任意卡组，直接跳过导入，不补词、不覆盖内容、不重置复习进度。只有空应用才初始化。
+3. 按 rank 升序、每 100 个编号区间建一组：`Common verbs 1–100`、`Common verbs 101–200`……`Common verbs 501–600`，实际数量分别为 100、100、100、100、100、15。
+4. 每条单独校验并反序列化；缺失必填字段、非正 rank、重复 rank、不定式重复或字段类型错误的条目记录警告并跳过，其余有效条目继续。重复不定式按整份输入判重，区分大小写；先出现的有效条目保留。
+5. 所有新卡和卡组共用一次 TimeProvider 的 UTC 时间，新卡 DueAt 等于导入时刻。卡组和词卡通过一次 SaveChangesAsync 原子保存，不留下半批数据或空卡组。
+6. 空数组或全无效数据不创建卡组；整个文件不是合法 JSON 数组或文件缺失时启动失败，不静默用样本替代正式词表。
 
-**校验：** 导入前检查必填字段非空、排名不重复、不定式不重复，有问题的条目写入日志并跳过。不规则动词的变位用 ordnet.dk 等词典抽查。
+**资源与测试：** verbs.json 随构建和发布复制到 Data/，应用读取 ContentRootPath 下的文件，不读取开发者桌面文件。普通 API 测试通过 ApiFactory 关闭启动初始化；独立启动测试显式开启，验证空库迁移、完整数据导入及重复启动幂等性。
 
-**来源与许可：** 词汇表来源待定。如果来自网站、书或公开数据集，在 README 里注明来源，并确认许可允许放在公开仓库里。
+**来源与许可：** PDF 元数据作者为 Anders Basby，文件日期为 2012-01-25，未附再分发许可；按用户要求将原文件以 `docs/data/verblist.pdf` 原样加入仓库，供核对来源。词典参考和 Wiktionary 衍生释义署名/许可说明见 `docs/VERB_DATA.md`。公开分发前仍需确认 PDF 词表的再利用许可。
 
 ## 测试策略
 

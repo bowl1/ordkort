@@ -1,5 +1,6 @@
 using System.Net;
 using Microsoft.AspNetCore.Hosting;
+using Ordkort.Tests.Infrastructure;
 
 namespace Ordkort.Tests.Api;
 
@@ -10,7 +11,7 @@ public sealed class ApiDocumentationTests
     [InlineData("/scalar/v1", "text/html")]
     public async Task GetDocumentation_InDevelopment_ReturnsOk(string path, string contentType)
     {
-        await using var factory = new Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory<Program>()
+        await using var factory = new ApiFactory()
             .WithWebHostBuilder(builder => builder.UseEnvironment("Development"));
         using var client = factory.CreateClient();
 
@@ -25,7 +26,7 @@ public sealed class ApiDocumentationTests
     [InlineData("/scalar/v1")]
     public async Task GetDocumentation_InProduction_ReturnsNotFound(string path)
     {
-        await using var factory = new Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory<Program>()
+        await using var factory = new ApiFactory()
             .WithWebHostBuilder(builder => builder.UseEnvironment("Production"));
         using var client = factory.CreateClient();
 

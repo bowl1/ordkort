@@ -1,0 +1,5152 @@
+[
+  {
+    "rank": 1,
+    "page": 1,
+    "infinitive": "acceptere",
+    "presentPerfect": "har accepteret",
+    "pastPerfect": "havde accepteret",
+    "imperative": "accepter",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/acceptere#Danish"
+  },
+  {
+    "rank": 2,
+    "page": 1,
+    "infinitive": "adskille",
+    "presentPerfect": "har adskilt",
+    "pastPerfect": "havde adskilt",
+    "imperative": "adskil",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/adskille#Danish"
+  },
+  {
+    "rank": 3,
+    "page": 1,
+    "infinitive": "advare",
+    "presentPerfect": "har advaret",
+    "pastPerfect": "havde advaret",
+    "imperative": "advar",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/advare#Danish"
+  },
+  {
+    "rank": 4,
+    "page": 1,
+    "infinitive": "afbryde",
+    "presentPerfect": "har afbrudt",
+    "pastPerfect": "havde afbrudt",
+    "imperative": "afbryd",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/afbryde#Danish"
+  },
+  {
+    "rank": 5,
+    "page": 1,
+    "infinitive": "afgive",
+    "presentPerfect": "har afgivet",
+    "pastPerfect": "havde afgivet",
+    "imperative": "afgiv",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/afgive#Danish"
+  },
+  {
+    "rank": 6,
+    "page": 1,
+    "infinitive": "afgøre",
+    "presentPerfect": "har afgjort",
+    "pastPerfect": "havde afgjort",
+    "imperative": "afgør",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/afg%C3%B8re#Danish"
+  },
+  {
+    "rank": 7,
+    "page": 1,
+    "infinitive": "aflevere",
+    "presentPerfect": "har afleveret",
+    "pastPerfect": "havde afleveret",
+    "imperative": "aflever",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/aflevere#Danish"
+  },
+  {
+    "rank": 8,
+    "page": 1,
+    "infinitive": "aflyse",
+    "presentPerfect": "har aflyst",
+    "pastPerfect": "havde aflyst",
+    "imperative": "aflys",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/aflyse#Danish"
+  },
+  {
+    "rank": 9,
+    "page": 1,
+    "infinitive": "afløse",
+    "presentPerfect": "har afløst",
+    "pastPerfect": "havde afløst",
+    "imperative": "afløs",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/afl%C3%B8se#Danish"
+  },
+  {
+    "rank": 10,
+    "page": 1,
+    "infinitive": "afskaffe",
+    "presentPerfect": "har afskaffet",
+    "pastPerfect": "havde afskaffet",
+    "imperative": "afskaf",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/afskaffe#Danish"
+  },
+  {
+    "rank": 11,
+    "page": 1,
+    "infinitive": "afslutte",
+    "presentPerfect": "har afsluttet",
+    "pastPerfect": "havde afsluttet",
+    "imperative": "afslut",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/afslutte#Danish"
+  },
+  {
+    "rank": 12,
+    "page": 1,
+    "infinitive": "afvise",
+    "presentPerfect": "har afvist",
+    "pastPerfect": "havde afvist",
+    "imperative": "afvis",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/afvise#Danish"
+  },
+  {
+    "rank": 13,
+    "page": 1,
+    "infinitive": "anbefale",
+    "presentPerfect": "har anbefalet",
+    "pastPerfect": "havde anbefalet",
+    "imperative": "anbefal",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/anbefale#Danish"
+  },
+  {
+    "rank": 14,
+    "page": 1,
+    "infinitive": "anbringe",
+    "presentPerfect": "har anbragt",
+    "pastPerfect": "havde anbragt",
+    "imperative": "anbring",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/anbringe#Danish"
+  },
+  {
+    "rank": 15,
+    "page": 1,
+    "infinitive": "ane",
+    "presentPerfect": "har anet",
+    "pastPerfect": "havde anet",
+    "imperative": "",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/ane#Danish"
+  },
+  {
+    "rank": 16,
+    "page": 1,
+    "infinitive": "anerkende",
+    "presentPerfect": "har anerkendt",
+    "pastPerfect": "havde anerkendt",
+    "imperative": "anerkend",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/anerkende#Danish"
+  },
+  {
+    "rank": 17,
+    "page": 1,
+    "infinitive": "angive",
+    "presentPerfect": "har angivet",
+    "pastPerfect": "havde angivet",
+    "imperative": "angiv",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/angive#Danish"
+  },
+  {
+    "rank": 18,
+    "page": 1,
+    "infinitive": "angå",
+    "presentPerfect": "har angået",
+    "pastPerfect": "havde angået",
+    "imperative": "",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/ang%C3%A5#Danish"
+  },
+  {
+    "rank": 19,
+    "page": 1,
+    "infinitive": "anholde",
+    "presentPerfect": "har anholdt",
+    "pastPerfect": "havde anholdt",
+    "imperative": "anhold",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/anholde#Danish"
+  },
+  {
+    "rank": 20,
+    "page": 1,
+    "infinitive": "ankomme",
+    "presentPerfect": "er ankommet",
+    "pastPerfect": "var ankommet",
+    "imperative": "",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/ankomme#Danish"
+  },
+  {
+    "rank": 21,
+    "page": 1,
+    "infinitive": "anmelde",
+    "presentPerfect": "har anmeldt",
+    "pastPerfect": "havde anmeldt",
+    "imperative": "anmeld",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/anmelde#Danish"
+  },
+  {
+    "rank": 22,
+    "page": 1,
+    "infinitive": "anse",
+    "presentPerfect": "har anset",
+    "pastPerfect": "havde anset",
+    "imperative": "",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/anse#Danish"
+  },
+  {
+    "rank": 23,
+    "page": 1,
+    "infinitive": "ansætte",
+    "presentPerfect": "har ansat",
+    "pastPerfect": "havde ansat",
+    "imperative": "ansæt",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/ans%C3%A6tte#Danish"
+  },
+  {
+    "rank": 24,
+    "page": 1,
+    "infinitive": "anvende",
+    "presentPerfect": "har anvendt",
+    "pastPerfect": "havde anvendt",
+    "imperative": "anvend",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/anvende#Danish"
+  },
+  {
+    "rank": 25,
+    "page": 1,
+    "infinitive": "arbejde",
+    "presentPerfect": "har arbejdet",
+    "pastPerfect": "havde arbejdet",
+    "imperative": "arbejd",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/arbejde#Danish"
+  },
+  {
+    "rank": 26,
+    "page": 1,
+    "infinitive": "arrangere",
+    "presentPerfect": "har arrangeret",
+    "pastPerfect": "havde arrangeret",
+    "imperative": "arranger",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/arrangere#Danish"
+  },
+  {
+    "rank": 27,
+    "page": 1,
+    "infinitive": "arrestere",
+    "presentPerfect": "har arresteret",
+    "pastPerfect": "havde arresteret",
+    "imperative": "arrester",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/arrestere#Danish"
+  },
+  {
+    "rank": 28,
+    "page": 1,
+    "infinitive": "bage",
+    "presentPerfect": "har bagt",
+    "pastPerfect": "havde bagt",
+    "imperative": "bag",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/bage#Danish"
+  },
+  {
+    "rank": 29,
+    "page": 1,
+    "infinitive": "banke",
+    "presentPerfect": "har banket",
+    "pastPerfect": "havde banket",
+    "imperative": "bank",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/banke#Danish"
+  },
+  {
+    "rank": 30,
+    "page": 1,
+    "infinitive": "bede",
+    "presentPerfect": "har bedt",
+    "pastPerfect": "havde bedt",
+    "imperative": "bed",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/bede#Danish"
+  },
+  {
+    "rank": 31,
+    "page": 1,
+    "infinitive": "befinde",
+    "presentPerfect": "har befundet",
+    "pastPerfect": "havde befundet",
+    "imperative": "",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/befinde#Danish"
+  },
+  {
+    "rank": 32,
+    "page": 1,
+    "infinitive": "begrave",
+    "presentPerfect": "har begravet",
+    "pastPerfect": "havde begravet",
+    "imperative": "begrav",
+    "conjugation": "b1",
+    "meaningReference": "https://ordnet.dk/ddo/ordbog/begrave"
+  },
+  {
+    "rank": 33,
+    "page": 1,
+    "infinitive": "begrænse",
+    "presentPerfect": "har begrænset",
+    "pastPerfect": "havde begrænset",
+    "imperative": "begræns",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/begr%C3%A6nse#Danish"
+  },
+  {
+    "rank": 34,
+    "page": 1,
+    "infinitive": "begynde",
+    "presentPerfect": "er begyndt",
+    "pastPerfect": "var begyndt",
+    "imperative": "begynd",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/begynde#Danish"
+  },
+  {
+    "rank": 35,
+    "page": 1,
+    "infinitive": "begå",
+    "presentPerfect": "har begået",
+    "pastPerfect": "havde begået",
+    "imperative": "begå",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/beg%C3%A5#Danish"
+  },
+  {
+    "rank": 36,
+    "page": 1,
+    "infinitive": "behandle",
+    "presentPerfect": "har behandlet",
+    "pastPerfect": "havde behandlet",
+    "imperative": "behandl",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/behandle#Danish"
+  },
+  {
+    "rank": 37,
+    "page": 1,
+    "infinitive": "beholde",
+    "presentPerfect": "har beholdt",
+    "pastPerfect": "havde beholdt",
+    "imperative": "behold",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/beholde#Danish"
+  },
+  {
+    "rank": 38,
+    "page": 1,
+    "infinitive": "behøve",
+    "presentPerfect": "har behøvet",
+    "pastPerfect": "havde behøvet",
+    "imperative": "",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/beh%C3%B8ve#Danish"
+  },
+  {
+    "rank": 39,
+    "page": 1,
+    "infinitive": "beklage",
+    "presentPerfect": "har beklaget",
+    "pastPerfect": "havde beklaget",
+    "imperative": "beklag",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/beklage#Danish"
+  },
+  {
+    "rank": 40,
+    "page": 1,
+    "infinitive": "bekræfte",
+    "presentPerfect": "har bekræfted",
+    "pastPerfect": "havde bekræftet",
+    "imperative": "bekræft",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/bekr%C3%A6fte#Danish"
+  },
+  {
+    "rank": 41,
+    "page": 1,
+    "infinitive": "bemærke",
+    "presentPerfect": "har bemærket",
+    "pastPerfect": "havde bemærket",
+    "imperative": "bemærk",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/bem%C3%A6rke#Danish"
+  },
+  {
+    "rank": 42,
+    "page": 1,
+    "infinitive": "benytte",
+    "presentPerfect": "har benyttet",
+    "pastPerfect": "havde benyttet",
+    "imperative": "benyt",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/benytte#Danish"
+  },
+  {
+    "rank": 43,
+    "page": 1,
+    "infinitive": "beskrive",
+    "presentPerfect": "har beskrevet",
+    "pastPerfect": "havde beskrevet",
+    "imperative": "beskriv",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/beskrive#Danish"
+  },
+  {
+    "rank": 44,
+    "page": 2,
+    "infinitive": "beskytte",
+    "presentPerfect": "har beskyttet",
+    "pastPerfect": "havde beskyttet",
+    "imperative": "beskyt",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/beskytte#Danish"
+  },
+  {
+    "rank": 45,
+    "page": 2,
+    "infinitive": "beslutte",
+    "presentPerfect": "har besluttet",
+    "pastPerfect": "havde besluttet",
+    "imperative": "beslut",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/beslutte#Danish"
+  },
+  {
+    "rank": 46,
+    "page": 2,
+    "infinitive": "bestemme",
+    "presentPerfect": "har bestemt",
+    "pastPerfect": "havde bestemt",
+    "imperative": "bestem",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/bestemme#Danish"
+  },
+  {
+    "rank": 47,
+    "page": 2,
+    "infinitive": "bestille",
+    "presentPerfect": "har bestilt",
+    "pastPerfect": "havde bestilt",
+    "imperative": "bestil",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/bestille#Danish"
+  },
+  {
+    "rank": 48,
+    "page": 2,
+    "infinitive": "bestå",
+    "presentPerfect": "har bestået",
+    "pastPerfect": "havde bestået",
+    "imperative": "bestå",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/best%C3%A5#Danish"
+  },
+  {
+    "rank": 49,
+    "page": 2,
+    "infinitive": "besætte",
+    "presentPerfect": "har besat",
+    "pastPerfect": "havde besat",
+    "imperative": "besæt",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/bes%C3%A6tte#Danish"
+  },
+  {
+    "rank": 50,
+    "page": 2,
+    "infinitive": "besøge",
+    "presentPerfect": "har besøgt",
+    "pastPerfect": "havde besøgt",
+    "imperative": "besøg",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/bes%C3%B8ge#Danish"
+  },
+  {
+    "rank": 51,
+    "page": 2,
+    "infinitive": "betale",
+    "presentPerfect": "har betalt",
+    "pastPerfect": "havde betalt",
+    "imperative": "betal",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/betale#Danish"
+  },
+  {
+    "rank": 52,
+    "page": 2,
+    "infinitive": "betyde",
+    "presentPerfect": "har betydet",
+    "pastPerfect": "havde betydet",
+    "imperative": "betyd",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/betyde#Danish"
+  },
+  {
+    "rank": 53,
+    "page": 2,
+    "infinitive": "bevare",
+    "presentPerfect": "har bevaret",
+    "pastPerfect": "havde bevaret",
+    "imperative": "bevar",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/bevare#Danish"
+  },
+  {
+    "rank": 54,
+    "page": 2,
+    "infinitive": "bevise",
+    "presentPerfect": "har bevist",
+    "pastPerfect": "havde bevist",
+    "imperative": "bevis",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/bevise#Danish"
+  },
+  {
+    "rank": 55,
+    "page": 2,
+    "infinitive": "bevæge sig",
+    "presentPerfect": "har bevæget sig",
+    "pastPerfect": "havde bevæget sig",
+    "imperative": "bevæg dig",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/bev%C3%A6ge#Danish"
+  },
+  {
+    "rank": 56,
+    "page": 2,
+    "infinitive": "bide",
+    "presentPerfect": "har bidt",
+    "pastPerfect": "havde bidt",
+    "imperative": "bid",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/bide#Danish"
+  },
+  {
+    "rank": 57,
+    "page": 2,
+    "infinitive": "bidrage",
+    "presentPerfect": "har bidraget",
+    "pastPerfect": "havde bidraget",
+    "imperative": "bidrag",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/bidrage#Danish"
+  },
+  {
+    "rank": 58,
+    "page": 2,
+    "infinitive": "binde",
+    "presentPerfect": "har bundet",
+    "pastPerfect": "havde bundet",
+    "imperative": "bind",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/binde#Danish"
+  },
+  {
+    "rank": 59,
+    "page": 2,
+    "infinitive": "blande",
+    "presentPerfect": "har blandet",
+    "pastPerfect": "havde blandet",
+    "imperative": "bland",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/blande#Danish"
+  },
+  {
+    "rank": 60,
+    "page": 2,
+    "infinitive": "blive",
+    "presentPerfect": "er blevet",
+    "pastPerfect": "var blevet",
+    "imperative": "bliv",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/blive#Danish"
+  },
+  {
+    "rank": 61,
+    "page": 2,
+    "infinitive": "blæse",
+    "presentPerfect": "har blæst",
+    "pastPerfect": "havde blæst",
+    "imperative": "blæs",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/bl%C3%A6se#Danish"
+  },
+  {
+    "rank": 62,
+    "page": 2,
+    "infinitive": "bo",
+    "presentPerfect": "har boet",
+    "pastPerfect": "havde boet",
+    "imperative": "bo",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/bo#Danish"
+  },
+  {
+    "rank": 63,
+    "page": 2,
+    "infinitive": "brede sig",
+    "presentPerfect": "har bredt sig",
+    "pastPerfect": "havde bredt sig",
+    "imperative": "bred dig",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/brede#Danish"
+  },
+  {
+    "rank": 64,
+    "page": 2,
+    "infinitive": "bringe",
+    "presentPerfect": "har bragt",
+    "pastPerfect": "havde bragt",
+    "imperative": "bring",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/bringe#Danish"
+  },
+  {
+    "rank": 65,
+    "page": 2,
+    "infinitive": "bruge",
+    "presentPerfect": "har brugt",
+    "pastPerfect": "havde brugt",
+    "imperative": "brug",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/bruge#Danish"
+  },
+  {
+    "rank": 66,
+    "page": 2,
+    "infinitive": "bryde",
+    "presentPerfect": "har brudt",
+    "pastPerfect": "havde brudt",
+    "imperative": "bryd",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/bryde#Danish"
+  },
+  {
+    "rank": 67,
+    "page": 2,
+    "infinitive": "bygge",
+    "presentPerfect": "har bygget",
+    "pastPerfect": "havde bygget",
+    "imperative": "byg",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/bygge#Danish"
+  },
+  {
+    "rank": 68,
+    "page": 2,
+    "infinitive": "bytte",
+    "presentPerfect": "har byttet",
+    "pastPerfect": "havde byttet",
+    "imperative": "byt",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/bytte#Danish"
+  },
+  {
+    "rank": 69,
+    "page": 2,
+    "infinitive": "bære",
+    "presentPerfect": "har båret",
+    "pastPerfect": "havde båret",
+    "imperative": "bær",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/b%C3%A6re#Danish"
+  },
+  {
+    "rank": 70,
+    "page": 2,
+    "infinitive": "citere",
+    "presentPerfect": "har citeret",
+    "pastPerfect": "havde citeret",
+    "imperative": "citer",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/citere#Danish"
+  },
+  {
+    "rank": 71,
+    "page": 2,
+    "infinitive": "danne",
+    "presentPerfect": "har dannet",
+    "pastPerfect": "havde dannet",
+    "imperative": "dan",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/danne#Danish"
+  },
+  {
+    "rank": 72,
+    "page": 2,
+    "infinitive": "danse",
+    "presentPerfect": "har danset",
+    "pastPerfect": "havde danset",
+    "imperative": "dans",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/danse#Danish"
+  },
+  {
+    "rank": 73,
+    "page": 2,
+    "infinitive": "dele",
+    "presentPerfect": "har delt",
+    "pastPerfect": "havde delt",
+    "imperative": "del",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/dele#Danish"
+  },
+  {
+    "rank": 74,
+    "page": 2,
+    "infinitive": "deltage",
+    "presentPerfect": "har deltaget",
+    "pastPerfect": "havde deltaget",
+    "imperative": "deltag",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/deltage#Danish"
+  },
+  {
+    "rank": 75,
+    "page": 2,
+    "infinitive": "diskutere",
+    "presentPerfect": "har diskuteret",
+    "pastPerfect": "havde diskuteret",
+    "imperative": "diskuter",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/diskutere#Danish"
+  },
+  {
+    "rank": 76,
+    "page": 2,
+    "infinitive": "dominere",
+    "presentPerfect": "har domineret",
+    "pastPerfect": "havde domineret",
+    "imperative": "dominer",
+    "conjugation": "b1",
+    "meaningReference": "https://ordnet.dk/ddo/ordbog/dominere"
+  },
+  {
+    "rank": 77,
+    "page": 2,
+    "infinitive": "drage",
+    "presentPerfect": "har draget",
+    "pastPerfect": "havde draget",
+    "imperative": "drag",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/drage#Danish"
+  },
+  {
+    "rank": 78,
+    "page": 2,
+    "infinitive": "dreje",
+    "presentPerfect": "har drejet",
+    "pastPerfect": "havde drejet",
+    "imperative": "dreje",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/dreje#Danish"
+  },
+  {
+    "rank": 79,
+    "page": 2,
+    "infinitive": "drikke",
+    "presentPerfect": "har drukket",
+    "pastPerfect": "havde drukket",
+    "imperative": "drik",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/drikke#Danish"
+  },
+  {
+    "rank": 80,
+    "page": 2,
+    "infinitive": "drive",
+    "presentPerfect": "har drevet",
+    "pastPerfect": "havde drevet",
+    "imperative": "driv",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/drive#Danish"
+  },
+  {
+    "rank": 81,
+    "page": 2,
+    "infinitive": "dræbe",
+    "presentPerfect": "har dræbt",
+    "pastPerfect": "havde dræbt",
+    "imperative": "dræb",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/dr%C3%A6be#Danish"
+  },
+  {
+    "rank": 82,
+    "page": 2,
+    "infinitive": "drøfte",
+    "presentPerfect": "har drøftet",
+    "pastPerfect": "havde drøftet",
+    "imperative": "drøft",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/dr%C3%B8fte#Danish"
+  },
+  {
+    "rank": 83,
+    "page": 2,
+    "infinitive": "drømme",
+    "presentPerfect": "har drømt",
+    "pastPerfect": "havde drømt",
+    "imperative": "drøm",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/dr%C3%B8mme#Danish"
+  },
+  {
+    "rank": 84,
+    "page": 2,
+    "infinitive": "dukke op",
+    "presentPerfect": "er dukket op",
+    "pastPerfect": "var dukket op",
+    "imperative": "duk op",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/dukke%20op#Danish"
+  },
+  {
+    "rank": 85,
+    "page": 2,
+    "infinitive": "dække",
+    "presentPerfect": "har dækket",
+    "pastPerfect": "havde dækket",
+    "imperative": "dæk",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/d%C3%A6kke#Danish"
+  },
+  {
+    "rank": 86,
+    "page": 2,
+    "infinitive": "dø",
+    "presentPerfect": "er død",
+    "pastPerfect": "var død",
+    "imperative": "dø",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/d%C3%B8#Danish"
+  },
+  {
+    "rank": 87,
+    "page": 3,
+    "infinitive": "dømme",
+    "presentPerfect": "har dømt",
+    "pastPerfect": "havde dømt",
+    "imperative": "døm",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/d%C3%B8mme#Danish"
+  },
+  {
+    "rank": 88,
+    "page": 3,
+    "infinitive": "efterlade",
+    "presentPerfect": "har efterladt",
+    "pastPerfect": "havde efterladt",
+    "imperative": "efterlad",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/efterlade#Danish"
+  },
+  {
+    "rank": 89,
+    "page": 3,
+    "infinitive": "eje",
+    "presentPerfect": "har ejet",
+    "pastPerfect": "havde ejet",
+    "imperative": "",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/eje#Danish"
+  },
+  {
+    "rank": 90,
+    "page": 3,
+    "infinitive": "eksistere",
+    "presentPerfect": "har eksisteret",
+    "pastPerfect": "havde eksisteret",
+    "imperative": "",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/eksistere#Danish"
+  },
+  {
+    "rank": 91,
+    "page": 3,
+    "infinitive": "elske",
+    "presentPerfect": "har elsket",
+    "pastPerfect": "havde elsket",
+    "imperative": "elsk",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/elske#Danish"
+  },
+  {
+    "rank": 92,
+    "page": 3,
+    "infinitive": "ende",
+    "presentPerfect": "er endt",
+    "pastPerfect": "var endt",
+    "imperative": "",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/ende#Danish"
+  },
+  {
+    "rank": 93,
+    "page": 3,
+    "infinitive": "erkende",
+    "presentPerfect": "har erkendt",
+    "pastPerfect": "havde erkendt",
+    "imperative": "erkend",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/erkende#Danish"
+  },
+  {
+    "rank": 94,
+    "page": 3,
+    "infinitive": "erstatte",
+    "presentPerfect": "har erstattet",
+    "pastPerfect": "havde erstatte",
+    "imperative": "erstat",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/erstatte#Danish"
+  },
+  {
+    "rank": 95,
+    "page": 3,
+    "infinitive": "falde",
+    "presentPerfect": "er faldet",
+    "pastPerfect": "var faldet",
+    "imperative": "fald",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/falde#Danish"
+  },
+  {
+    "rank": 96,
+    "page": 3,
+    "infinitive": "fange",
+    "presentPerfect": "har fanget",
+    "pastPerfect": "havde fanget",
+    "imperative": "fang",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/fange#Danish"
+  },
+  {
+    "rank": 97,
+    "page": 3,
+    "infinitive": "fastholde",
+    "presentPerfect": "har fastholdt",
+    "pastPerfect": "havde fastholdt",
+    "imperative": "fasthold",
+    "conjugation": "uv",
+    "meaningReference": "https://ordnet.dk/ddo/ordbog/fastholde"
+  },
+  {
+    "rank": 98,
+    "page": 3,
+    "infinitive": "fastslå",
+    "presentPerfect": "har fastslået",
+    "pastPerfect": "havde fastslået",
+    "imperative": "slå fast",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/fastsl%C3%A5#Danish"
+  },
+  {
+    "rank": 99,
+    "page": 3,
+    "infinitive": "fastsætte",
+    "presentPerfect": "har fastsat",
+    "pastPerfect": "havde fastsat",
+    "imperative": "fastsæt",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/fasts%C3%A6tte#Danish"
+  },
+  {
+    "rank": 100,
+    "page": 3,
+    "infinitive": "fatte",
+    "presentPerfect": "har fattet",
+    "pastPerfect": "havde fattet",
+    "imperative": "fat",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/fatte#Danish"
+  },
+  {
+    "rank": 101,
+    "page": 3,
+    "infinitive": "fejre",
+    "presentPerfect": "har fejret",
+    "pastPerfect": "havde fejret",
+    "imperative": "fejr",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/fejre#Danish"
+  },
+  {
+    "rank": 102,
+    "page": 3,
+    "infinitive": "finde",
+    "presentPerfect": "har fundet",
+    "pastPerfect": "havde fundet",
+    "imperative": "find",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/finde#Danish"
+  },
+  {
+    "rank": 103,
+    "page": 3,
+    "infinitive": "fjerne",
+    "presentPerfect": "har fjernet",
+    "pastPerfect": "havde fjernet",
+    "imperative": "fjern",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/fjerne#Danish"
+  },
+  {
+    "rank": 104,
+    "page": 3,
+    "infinitive": "flygte",
+    "presentPerfect": "er flygtet",
+    "pastPerfect": "var flygtet",
+    "imperative": "flygt",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/flygte#Danish"
+  },
+  {
+    "rank": 105,
+    "page": 3,
+    "infinitive": "flytte",
+    "presentPerfect": "er flyttet",
+    "pastPerfect": "var flyttet",
+    "imperative": "flyt",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/flytte#Danish"
+  },
+  {
+    "rank": 106,
+    "page": 3,
+    "infinitive": "flyve",
+    "presentPerfect": "har / er fløjet",
+    "pastPerfect": "havde / var fløjet",
+    "imperative": "flyv",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/flyve#Danish"
+  },
+  {
+    "rank": 107,
+    "page": 3,
+    "infinitive": "fodre",
+    "presentPerfect": "har fodret",
+    "pastPerfect": "havde fodret",
+    "imperative": "fodr",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/fodre#Danish"
+  },
+  {
+    "rank": 108,
+    "page": 3,
+    "infinitive": "forbedre",
+    "presentPerfect": "har forbedret",
+    "pastPerfect": "havde forbedret",
+    "imperative": "forbedr",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/forbedre#Danish"
+  },
+  {
+    "rank": 109,
+    "page": 3,
+    "infinitive": "forberede",
+    "presentPerfect": "har forberedt",
+    "pastPerfect": "havde forberedt",
+    "imperative": "forbered",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/forberede#Danish"
+  },
+  {
+    "rank": 110,
+    "page": 3,
+    "infinitive": "forbinde",
+    "presentPerfect": "har forbundet",
+    "pastPerfect": "havde forfundet",
+    "imperative": "forbind",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/forbinde#Danish"
+  },
+  {
+    "rank": 111,
+    "page": 3,
+    "infinitive": "forblive",
+    "presentPerfect": "er forblevet",
+    "pastPerfect": "var forblevet",
+    "imperative": "forbliv",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/forblive#Danish"
+  },
+  {
+    "rank": 112,
+    "page": 3,
+    "infinitive": "fordele",
+    "presentPerfect": "har fordelt",
+    "pastPerfect": "havde fordelt",
+    "imperative": "fordel",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/fordele#Danish"
+  },
+  {
+    "rank": 113,
+    "page": 3,
+    "infinitive": "foregå",
+    "presentPerfect": "er foregået",
+    "pastPerfect": "var foregået",
+    "imperative": "foregå",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/foreg%C3%A5#Danish"
+  },
+  {
+    "rank": 114,
+    "page": 3,
+    "infinitive": "forekomme",
+    "presentPerfect": "er forekommet",
+    "pastPerfect": "var forekommet",
+    "imperative": "forekom",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/forekomme#Danish"
+  },
+  {
+    "rank": 115,
+    "page": 3,
+    "infinitive": "forelske sig",
+    "presentPerfect": "har forelsket sig",
+    "pastPerfect": "havde forelsket sig",
+    "imperative": "forelsk dig",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/forelske#Danish"
+  },
+  {
+    "rank": 116,
+    "page": 3,
+    "infinitive": "forene",
+    "presentPerfect": "har forenet",
+    "pastPerfect": "havde forenet",
+    "imperative": "foren",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/forene#Danish"
+  },
+  {
+    "rank": 117,
+    "page": 3,
+    "infinitive": "foreslå",
+    "presentPerfect": "har foreslået",
+    "pastPerfect": "havde foreslået",
+    "imperative": "foreslå",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/foresl%C3%A5#Danish"
+  },
+  {
+    "rank": 118,
+    "page": 3,
+    "infinitive": "forestille sig",
+    "presentPerfect": "har forestillet sig",
+    "pastPerfect": "havde forestillet sig",
+    "imperative": "forestil dig",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/forestille#Danish"
+  },
+  {
+    "rank": 119,
+    "page": 3,
+    "infinitive": "foretage sig",
+    "presentPerfect": "har foretaget sig",
+    "pastPerfect": "havde foretaget sig",
+    "imperative": "foretag dig",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/foretage#Danish"
+  },
+  {
+    "rank": 120,
+    "page": 3,
+    "infinitive": "foretrække",
+    "presentPerfect": "har foretrukket",
+    "pastPerfect": "havde foretrukket",
+    "imperative": "",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/foretr%C3%A6kke#Danish"
+  },
+  {
+    "rank": 121,
+    "page": 3,
+    "infinitive": "forhandle",
+    "presentPerfect": "har forhandlet",
+    "pastPerfect": "havde forhandlet",
+    "imperative": "forhandl",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/forhandle#Danish"
+  },
+  {
+    "rank": 122,
+    "page": 3,
+    "infinitive": "forhindre",
+    "presentPerfect": "har forhindret",
+    "pastPerfect": "havde forhindret",
+    "imperative": "forhindr",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/forhindre#Danish"
+  },
+  {
+    "rank": 123,
+    "page": 3,
+    "infinitive": "forholde sig",
+    "presentPerfect": "har forholdt sig",
+    "pastPerfect": "havde forholdt sig",
+    "imperative": "forhold dig",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/forholde#Danish"
+  },
+  {
+    "rank": 124,
+    "page": 3,
+    "infinitive": "forklare",
+    "presentPerfect": "har forklaret",
+    "pastPerfect": "havde forklaret",
+    "imperative": "forklar",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/forklare#Danish"
+  },
+  {
+    "rank": 125,
+    "page": 3,
+    "infinitive": "forlade",
+    "presentPerfect": "har forladt",
+    "pastPerfect": "havde forladt",
+    "imperative": "forlad",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/forlade#Danish"
+  },
+  {
+    "rank": 126,
+    "page": 3,
+    "infinitive": "forlange",
+    "presentPerfect": "har forlangt",
+    "pastPerfect": "havde forlangt",
+    "imperative": "forlang",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/forlange#Danish"
+  },
+  {
+    "rank": 127,
+    "page": 3,
+    "infinitive": "formulere",
+    "presentPerfect": "har formuleret",
+    "pastPerfect": "havde formuleret",
+    "imperative": "formuler",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/formulere#Danish"
+  },
+  {
+    "rank": 128,
+    "page": 4,
+    "infinitive": "formå",
+    "presentPerfect": "har fomået",
+    "pastPerfect": "havde formået",
+    "imperative": "formå",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/form%C3%A5#Danish"
+  },
+  {
+    "rank": 129,
+    "page": 4,
+    "infinitive": "forsinke",
+    "presentPerfect": "har forsinket",
+    "pastPerfect": "havde forsinket",
+    "imperative": "forsink",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/forsinke#Danish"
+  },
+  {
+    "rank": 130,
+    "page": 4,
+    "infinitive": "forstå",
+    "presentPerfect": "har forstået",
+    "pastPerfect": "havde forstået",
+    "imperative": "forstå",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/forst%C3%A5#Danish"
+  },
+  {
+    "rank": 131,
+    "page": 4,
+    "infinitive": "forsvare",
+    "presentPerfect": "har forsvaret",
+    "pastPerfect": "havde forsvaret",
+    "imperative": "forsvar",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/forsvare#Danish"
+  },
+  {
+    "rank": 132,
+    "page": 4,
+    "infinitive": "forsvinde",
+    "presentPerfect": "er forsvundet",
+    "pastPerfect": "var forsvundet",
+    "imperative": "forsvind",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/forsvinde#Danish"
+  },
+  {
+    "rank": 133,
+    "page": 4,
+    "infinitive": "forsøge",
+    "presentPerfect": "har forsøgt",
+    "pastPerfect": "havde forsøgt",
+    "imperative": "forsøg",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/fors%C3%B8ge#Danish"
+  },
+  {
+    "rank": 134,
+    "page": 4,
+    "infinitive": "fortjene",
+    "presentPerfect": "har fortjent",
+    "pastPerfect": "havde fortjent",
+    "imperative": "fortjen",
+    "conjugation": "b2",
+    "meaningReference": "https://ordnet.dk/ddo/ordbog/fortjene"
+  },
+  {
+    "rank": 135,
+    "page": 4,
+    "infinitive": "fortsætte",
+    "presentPerfect": "har / er fortsat",
+    "pastPerfect": "havde / var fortsat",
+    "imperative": "fortsæt",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/forts%C3%A6tte#Danish"
+  },
+  {
+    "rank": 136,
+    "page": 4,
+    "infinitive": "fortælle",
+    "presentPerfect": "har fortalt",
+    "pastPerfect": "havde fortalt",
+    "imperative": "fortæl",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/fort%C3%A6lle#Danish"
+  },
+  {
+    "rank": 137,
+    "page": 4,
+    "infinitive": "forudsætte",
+    "presentPerfect": "har / erforudsat",
+    "pastPerfect": "havde / var forudsat",
+    "imperative": "forudsæt",
+    "conjugation": "uv",
+    "meaningReference": "https://ordnet.dk/ddo/ordbog/foruds%C3%A6tte"
+  },
+  {
+    "rank": 138,
+    "page": 4,
+    "infinitive": "forvandle",
+    "presentPerfect": "har forvandlet",
+    "pastPerfect": "havde forvandlet",
+    "imperative": "forvandl",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/forvandle#Danish"
+  },
+  {
+    "rank": 139,
+    "page": 4,
+    "infinitive": "forvente",
+    "presentPerfect": "har forventet",
+    "pastPerfect": "havde forventet",
+    "imperative": "forvent",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/forvente#Danish"
+  },
+  {
+    "rank": 140,
+    "page": 4,
+    "infinitive": "fremgå",
+    "presentPerfect": "er fremgået",
+    "pastPerfect": "var fremgået",
+    "imperative": "fremgå",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/fremg%C3%A5#Danish"
+  },
+  {
+    "rank": 141,
+    "page": 4,
+    "infinitive": "fremhæve",
+    "presentPerfect": "har fremhævet",
+    "pastPerfect": "havde fremhævet",
+    "imperative": "fremhæv",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/fremh%C3%A6ve#Danish"
+  },
+  {
+    "rank": 142,
+    "page": 4,
+    "infinitive": "fremlægge",
+    "presentPerfect": "har fremlagt",
+    "pastPerfect": "havde fremlagt",
+    "imperative": "fremlæg",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/freml%C3%A6gge#Danish"
+  },
+  {
+    "rank": 143,
+    "page": 4,
+    "infinitive": "fremstille",
+    "presentPerfect": "har fremstillet",
+    "pastPerfect": "havde fremstillet",
+    "imperative": "fremstil",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/fremstille#Danish"
+  },
+  {
+    "rank": 144,
+    "page": 4,
+    "infinitive": "fremsætte",
+    "presentPerfect": "har fremsat",
+    "pastPerfect": "havde fremsat",
+    "imperative": "fremsæt",
+    "conjugation": "uv",
+    "meaningReference": "https://ordnet.dk/ddo/ordbog/frems%C3%A6tte"
+  },
+  {
+    "rank": 145,
+    "page": 4,
+    "infinitive": "friste",
+    "presentPerfect": "har fristet",
+    "pastPerfect": "havde fristet",
+    "imperative": "frist",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/friste#Danish"
+  },
+  {
+    "rank": 146,
+    "page": 4,
+    "infinitive": "frygte",
+    "presentPerfect": "har frygtet",
+    "pastPerfect": "havde frygtet",
+    "imperative": "frygt",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/frygte#Danish"
+  },
+  {
+    "rank": 147,
+    "page": 4,
+    "infinitive": "fungere",
+    "presentPerfect": "har fungeret",
+    "pastPerfect": "havde fungeret",
+    "imperative": "funger",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/fungere#Danish"
+  },
+  {
+    "rank": 148,
+    "page": 4,
+    "infinitive": "fylde",
+    "presentPerfect": "har fyldt",
+    "pastPerfect": "havde fyldt",
+    "imperative": "fyld",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/fylde#Danish"
+  },
+  {
+    "rank": 149,
+    "page": 4,
+    "infinitive": "fyre",
+    "presentPerfect": "har fyret",
+    "pastPerfect": "havde fyret",
+    "imperative": "fyr",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/fyre#Danish"
+  },
+  {
+    "rank": 150,
+    "page": 4,
+    "infinitive": "føde",
+    "presentPerfect": "har født",
+    "pastPerfect": "havde født",
+    "imperative": "fød",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/f%C3%B8de#Danish"
+  },
+  {
+    "rank": 151,
+    "page": 4,
+    "infinitive": "føle",
+    "presentPerfect": "har følt",
+    "pastPerfect": "havde følt",
+    "imperative": "føl",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/f%C3%B8le#Danish"
+  },
+  {
+    "rank": 152,
+    "page": 4,
+    "infinitive": "følge",
+    "presentPerfect": "har fulgt",
+    "pastPerfect": "havde fulgt",
+    "imperative": "følg",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/f%C3%B8lge#Danish"
+  },
+  {
+    "rank": 153,
+    "page": 4,
+    "infinitive": "føre",
+    "presentPerfect": "har ført",
+    "pastPerfect": "havde ført",
+    "imperative": "før",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/f%C3%B8re#Danish"
+  },
+  {
+    "rank": 154,
+    "page": 4,
+    "infinitive": "få",
+    "presentPerfect": "har fået",
+    "pastPerfect": "havde fået",
+    "imperative": "få",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/f%C3%A5#Danish"
+  },
+  {
+    "rank": 155,
+    "page": 4,
+    "infinitive": "gemme",
+    "presentPerfect": "har gemt",
+    "pastPerfect": "havde gemt",
+    "imperative": "gem",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/gemme#Danish"
+  },
+  {
+    "rank": 156,
+    "page": 4,
+    "infinitive": "genere",
+    "presentPerfect": "har generet",
+    "pastPerfect": "havde generet",
+    "imperative": "gener",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/genere#Danish"
+  },
+  {
+    "rank": 157,
+    "page": 4,
+    "infinitive": "gennemføre",
+    "presentPerfect": "har gennemført",
+    "pastPerfect": "havde gennemført",
+    "imperative": "gennemfør",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/gennemf%C3%B8re#Danish"
+  },
+  {
+    "rank": 158,
+    "page": 4,
+    "infinitive": "gennemgå",
+    "presentPerfect": "har gennemgået",
+    "pastPerfect": "havde gennemgået",
+    "imperative": "gennemgå",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/gennemg%C3%A5#Danish"
+  },
+  {
+    "rank": 159,
+    "page": 4,
+    "infinitive": "gentage",
+    "presentPerfect": "har gentaget",
+    "pastPerfect": "havde gentaget",
+    "imperative": "gentag",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/gentage#Danish"
+  },
+  {
+    "rank": 160,
+    "page": 4,
+    "infinitive": "gide",
+    "presentPerfect": "har gidet",
+    "pastPerfect": "havde gidet",
+    "imperative": "gid",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/gide#Danish"
+  },
+  {
+    "rank": 161,
+    "page": 4,
+    "infinitive": "gifte sig",
+    "presentPerfect": "har giftet sig",
+    "pastPerfect": "havde giftet sig",
+    "imperative": "gift dig",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/gifte#Danish"
+  },
+  {
+    "rank": 162,
+    "page": 4,
+    "infinitive": "give",
+    "presentPerfect": "har givet",
+    "pastPerfect": "havde givet",
+    "imperative": "giv",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/give#Danish"
+  },
+  {
+    "rank": 163,
+    "page": 4,
+    "infinitive": "glemme",
+    "presentPerfect": "har glemt",
+    "pastPerfect": "havde glemt",
+    "imperative": "glem",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/glemme#Danish"
+  },
+  {
+    "rank": 164,
+    "page": 4,
+    "infinitive": "glide",
+    "presentPerfect": "er gledet",
+    "pastPerfect": "var gledet",
+    "imperative": "glid",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/glide#Danish"
+  },
+  {
+    "rank": 165,
+    "page": 4,
+    "infinitive": "glæde sig",
+    "presentPerfect": "har glædet sig",
+    "pastPerfect": "havde glædet sig",
+    "imperative": "glæd dig",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/gl%C3%A6de#Danish"
+  },
+  {
+    "rank": 166,
+    "page": 4,
+    "infinitive": "godkende",
+    "presentPerfect": "har godkendt",
+    "pastPerfect": "havde godkendt",
+    "imperative": "godkend",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/godkende#Danish"
+  },
+  {
+    "rank": 167,
+    "page": 4,
+    "infinitive": "gribe",
+    "presentPerfect": "har grebet",
+    "pastPerfect": "havde grebet",
+    "imperative": "grib",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/gribe#Danish"
+  },
+  {
+    "rank": 168,
+    "page": 4,
+    "infinitive": "grine",
+    "presentPerfect": "har grinet",
+    "pastPerfect": "havde grinet",
+    "imperative": "grin",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/grine#Danish"
+  },
+  {
+    "rank": 169,
+    "page": 4,
+    "infinitive": "græde",
+    "presentPerfect": "har grædt",
+    "pastPerfect": "havde grædt",
+    "imperative": "græd",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/gr%C3%A6de#Danish"
+  },
+  {
+    "rank": 170,
+    "page": 5,
+    "infinitive": "gøre",
+    "presentPerfect": "har gjort",
+    "pastPerfect": "havde gjort",
+    "imperative": "gør",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/g%C3%B8re#Danish"
+  },
+  {
+    "rank": 171,
+    "page": 5,
+    "infinitive": "gå",
+    "presentPerfect": "har / er gået",
+    "pastPerfect": "havde / var gået",
+    "imperative": "gå",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/g%C3%A5#Danish"
+  },
+  {
+    "rank": 172,
+    "page": 5,
+    "infinitive": "hade",
+    "presentPerfect": "har hadet",
+    "pastPerfect": "havde hadet",
+    "imperative": "had",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/hade#Danish"
+  },
+  {
+    "rank": 173,
+    "page": 5,
+    "infinitive": "handle",
+    "presentPerfect": "har handlet",
+    "pastPerfect": "havde handlet",
+    "imperative": "handl",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/handle#Danish"
+  },
+  {
+    "rank": 174,
+    "page": 5,
+    "infinitive": "have",
+    "presentPerfect": "har haft",
+    "pastPerfect": "havde haft",
+    "imperative": "hav",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/have#Danish"
+  },
+  {
+    "rank": 175,
+    "page": 5,
+    "infinitive": "hedde",
+    "presentPerfect": "har heddet",
+    "pastPerfect": "havde heddet",
+    "imperative": "",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/hedde#Danish"
+  },
+  {
+    "rank": 176,
+    "page": 5,
+    "infinitive": "hente",
+    "presentPerfect": "har hentet",
+    "pastPerfect": "havde hentet",
+    "imperative": "hent",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/hente#Danish"
+  },
+  {
+    "rank": 177,
+    "page": 5,
+    "infinitive": "henvende sig",
+    "presentPerfect": "har henvendt sig",
+    "pastPerfect": "havde henvendt sig",
+    "imperative": "henvend dig",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/henvende#Danish"
+  },
+  {
+    "rank": 178,
+    "page": 5,
+    "infinitive": "henvise",
+    "presentPerfect": "har henvist",
+    "pastPerfect": "havde henvist",
+    "imperative": "henvis",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/henvise#Danish"
+  },
+  {
+    "rank": 179,
+    "page": 5,
+    "infinitive": "herske",
+    "presentPerfect": "har hersket",
+    "pastPerfect": "havde hersket",
+    "imperative": "hersk",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/herske#Danish"
+  },
+  {
+    "rank": 180,
+    "page": 5,
+    "infinitive": "hilse",
+    "presentPerfect": "har hilst",
+    "pastPerfect": "havde hilst",
+    "imperative": "hils",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/hilse#Danish"
+  },
+  {
+    "rank": 181,
+    "page": 5,
+    "infinitive": "hindre",
+    "presentPerfect": "har hindret",
+    "pastPerfect": "havde hindret",
+    "imperative": "hindr",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/hindre#Danish"
+  },
+  {
+    "rank": 182,
+    "page": 5,
+    "infinitive": "hjælpe",
+    "presentPerfect": "har hjulpet",
+    "pastPerfect": "havde hjulpet",
+    "imperative": "hjælp",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/hj%C3%A6lpe#Danish"
+  },
+  {
+    "rank": 183,
+    "page": 5,
+    "infinitive": "holde",
+    "presentPerfect": "har holdt",
+    "pastPerfect": "havde holdt",
+    "imperative": "hold",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/holde#Danish"
+  },
+  {
+    "rank": 184,
+    "page": 5,
+    "infinitive": "hoppe",
+    "presentPerfect": "har / er hoppet",
+    "pastPerfect": "havde / var hoppet",
+    "imperative": "hop",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/hoppe#Danish"
+  },
+  {
+    "rank": 185,
+    "page": 5,
+    "infinitive": "huske",
+    "presentPerfect": "har husket",
+    "pastPerfect": "havde husket",
+    "imperative": "husk",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/huske#Danish"
+  },
+  {
+    "rank": 186,
+    "page": 5,
+    "infinitive": "hvile sig",
+    "presentPerfect": "har hvilet sig",
+    "pastPerfect": "havde hvilet sig",
+    "imperative": "hvil dig",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/hvile#Danish"
+  },
+  {
+    "rank": 187,
+    "page": 5,
+    "infinitive": "hviske",
+    "presentPerfect": "har hvisket",
+    "pastPerfect": "havde hvisket",
+    "imperative": "hvisk",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/hviske#Danish"
+  },
+  {
+    "rank": 188,
+    "page": 5,
+    "infinitive": "hælde",
+    "presentPerfect": "har hældt",
+    "pastPerfect": "havde hældt",
+    "imperative": "hæld",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/h%C3%A6lde#Danish"
+  },
+  {
+    "rank": 189,
+    "page": 5,
+    "infinitive": "hænge, (tr).",
+    "presentPerfect": "har hængt",
+    "pastPerfect": "havde hængt",
+    "imperative": "hæng",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/h%C3%A6nge#Danish"
+  },
+  {
+    "rank": 190,
+    "page": 5,
+    "infinitive": "hænge (intr).",
+    "presentPerfect": "har hængt",
+    "pastPerfect": "havde hængt",
+    "imperative": "hæng",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/h%C3%A6nge#Danish"
+  },
+  {
+    "rank": 191,
+    "page": 5,
+    "infinitive": "hævde",
+    "presentPerfect": "har hævdet",
+    "pastPerfect": "havde hævdet",
+    "imperative": "hævd",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/h%C3%A6vde#Danish"
+  },
+  {
+    "rank": 192,
+    "page": 5,
+    "infinitive": "hæve",
+    "presentPerfect": "har hævet",
+    "pastPerfect": "havde hævet",
+    "imperative": "hæv",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/h%C3%A6ve#Danish"
+  },
+  {
+    "rank": 193,
+    "page": 5,
+    "infinitive": "høre",
+    "presentPerfect": "har hørt",
+    "pastPerfect": "havde hørt",
+    "imperative": "hør",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/h%C3%B8re#Danish"
+  },
+  {
+    "rank": 194,
+    "page": 5,
+    "infinitive": "håbe",
+    "presentPerfect": "har håbet",
+    "pastPerfect": "havde håbet",
+    "imperative": "håb",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/h%C3%A5be#Danish"
+  },
+  {
+    "rank": 195,
+    "page": 5,
+    "infinitive": "inddrage",
+    "presentPerfect": "har inddraget",
+    "pastPerfect": "havde inddraget",
+    "imperative": "inddrag",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/inddrage#Danish"
+  },
+  {
+    "rank": 196,
+    "page": 5,
+    "infinitive": "indebære",
+    "presentPerfect": "har indebåret",
+    "pastPerfect": "havde indebåret",
+    "imperative": "",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/indeb%C3%A6re#Danish"
+  },
+  {
+    "rank": 197,
+    "page": 5,
+    "infinitive": "indeholde",
+    "presentPerfect": "har indeholdt",
+    "pastPerfect": "havde indeholdt",
+    "imperative": "",
+    "conjugation": "uv",
+    "meaningReference": "https://ordnet.dk/ddo/ordbog/indeholde"
+  },
+  {
+    "rank": 198,
+    "page": 5,
+    "infinitive": "indføre",
+    "presentPerfect": "har indført",
+    "pastPerfect": "havde indført",
+    "imperative": "indfør",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/indf%C3%B8re#Danish"
+  },
+  {
+    "rank": 199,
+    "page": 5,
+    "infinitive": "indgå",
+    "presentPerfect": "har indgået",
+    "pastPerfect": "havde indgået",
+    "imperative": "indgå",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/indg%C3%A5#Danish"
+  },
+  {
+    "rank": 200,
+    "page": 5,
+    "infinitive": "indlede",
+    "presentPerfect": "har indledt",
+    "pastPerfect": "havde indledt",
+    "imperative": "indled",
+    "conjugation": "b2",
+    "meaningReference": "https://ordnet.dk/ddo/ordbog/indlede"
+  },
+  {
+    "rank": 201,
+    "page": 5,
+    "infinitive": "indrette",
+    "presentPerfect": "har indrettet",
+    "pastPerfect": "havde indrettet",
+    "imperative": "indret",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/indrette#Danish"
+  },
+  {
+    "rank": 202,
+    "page": 5,
+    "infinitive": "indrømme",
+    "presentPerfect": "har indrømmet",
+    "pastPerfect": "havde indrømmet",
+    "imperative": "indrøm",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/indr%C3%B8mme#Danish"
+  },
+  {
+    "rank": 203,
+    "page": 5,
+    "infinitive": "indstille",
+    "presentPerfect": "har indstillet",
+    "pastPerfect": "havde indstillet",
+    "imperative": "indstil",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/indstille#Danish"
+  },
+  {
+    "rank": 204,
+    "page": 5,
+    "infinitive": "indtage",
+    "presentPerfect": "har indtaget",
+    "pastPerfect": "havde indtaget",
+    "imperative": "indtag",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/indtage#Danish"
+  },
+  {
+    "rank": 205,
+    "page": 5,
+    "infinitive": "installere",
+    "presentPerfect": "har installeret",
+    "pastPerfect": "havde installeret",
+    "imperative": "installer",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/installere#Danish"
+  },
+  {
+    "rank": 206,
+    "page": 5,
+    "infinitive": "inspirere",
+    "presentPerfect": "har inspireret",
+    "pastPerfect": "havde inspireret",
+    "imperative": "inspirer",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/inspirere#Danish"
+  },
+  {
+    "rank": 207,
+    "page": 5,
+    "infinitive": "interessere",
+    "presentPerfect": "har interesseret",
+    "pastPerfect": "havde interesseret",
+    "imperative": "interesser",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/interessere#Danish"
+  },
+  {
+    "rank": 208,
+    "page": 5,
+    "infinitive": "investere",
+    "presentPerfect": "har investeret",
+    "pastPerfect": "havde investeret",
+    "imperative": "invester",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/investere#Danish"
+  },
+  {
+    "rank": 209,
+    "page": 5,
+    "infinitive": "invitere",
+    "presentPerfect": "har inviteret",
+    "pastPerfect": "havde inviteret",
+    "imperative": "inviter",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/invitere#Danish"
+  },
+  {
+    "rank": 210,
+    "page": 5,
+    "infinitive": "irritere",
+    "presentPerfect": "har irriteret",
+    "pastPerfect": "havde irriteret",
+    "imperative": "irriter",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/irritere#Danish"
+  },
+  {
+    "rank": 211,
+    "page": 5,
+    "infinitive": "kalde",
+    "presentPerfect": "har kaldt",
+    "pastPerfect": "havde kaldt",
+    "imperative": "kald",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/kalde#Danish"
+  },
+  {
+    "rank": 212,
+    "page": 6,
+    "infinitive": "kaste",
+    "presentPerfect": "har kastet",
+    "pastPerfect": "havde kastet",
+    "imperative": "kast",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/kaste#Danish"
+  },
+  {
+    "rank": 213,
+    "page": 6,
+    "infinitive": "kende",
+    "presentPerfect": "har kendt",
+    "pastPerfect": "havde kendt",
+    "imperative": "kend",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/kende#Danish"
+  },
+  {
+    "rank": 214,
+    "page": 6,
+    "infinitive": "kigge",
+    "presentPerfect": "har kigget",
+    "pastPerfect": "havde kigget",
+    "imperative": "kig",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/kigge#Danish"
+  },
+  {
+    "rank": 215,
+    "page": 6,
+    "infinitive": "klare",
+    "presentPerfect": "har klaret",
+    "pastPerfect": "havde klaret",
+    "imperative": "klar",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/klare#Danish"
+  },
+  {
+    "rank": 216,
+    "page": 6,
+    "infinitive": "klippe",
+    "presentPerfect": "har klippet",
+    "pastPerfect": "havde klippet",
+    "imperative": "klip",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/klippe#Danish"
+  },
+  {
+    "rank": 217,
+    "page": 6,
+    "infinitive": "klæde",
+    "presentPerfect": "har klædt",
+    "pastPerfect": "havde klædt",
+    "imperative": "klæd",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/kl%C3%A6de#Danish"
+  },
+  {
+    "rank": 218,
+    "page": 6,
+    "infinitive": "knuse",
+    "presentPerfect": "har knust",
+    "pastPerfect": "havde knust",
+    "imperative": "knus",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/knuse#Danish"
+  },
+  {
+    "rank": 219,
+    "page": 6,
+    "infinitive": "knytte",
+    "presentPerfect": "har knyttet",
+    "pastPerfect": "havde knyttet",
+    "imperative": "knyt",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/knytte#Danish"
+  },
+  {
+    "rank": 220,
+    "page": 6,
+    "infinitive": "koge",
+    "presentPerfect": "har kogt",
+    "pastPerfect": "havde kogt",
+    "imperative": "kog",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/koge#Danish"
+  },
+  {
+    "rank": 221,
+    "page": 6,
+    "infinitive": "kombinere",
+    "presentPerfect": "har kombineret",
+    "pastPerfect": "havde kombineret",
+    "imperative": "kombiner",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/kombinere#Danish"
+  },
+  {
+    "rank": 222,
+    "page": 6,
+    "infinitive": "komme",
+    "presentPerfect": "er kommet",
+    "pastPerfect": "var kommet",
+    "imperative": "kom",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/komme#Danish"
+  },
+  {
+    "rank": 223,
+    "page": 6,
+    "infinitive": "kommentere",
+    "presentPerfect": "Har kommenteret",
+    "pastPerfect": "havde kommenteret",
+    "imperative": "kommenter",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/kommentere#Danish"
+  },
+  {
+    "rank": 224,
+    "page": 6,
+    "infinitive": "koncentrere sig",
+    "presentPerfect": "har koncentreret sig",
+    "pastPerfect": "havde koncentreret sig",
+    "imperative": "koncentrer dig",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/koncentrere#Danish"
+  },
+  {
+    "rank": 225,
+    "page": 6,
+    "infinitive": "konstatere",
+    "presentPerfect": "har konstateret",
+    "pastPerfect": "havde konstateret",
+    "imperative": "konstater",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/konstatere#Danish"
+  },
+  {
+    "rank": 226,
+    "page": 6,
+    "infinitive": "kontakte",
+    "presentPerfect": "har kontaktet",
+    "pastPerfect": "havde kontaktet",
+    "imperative": "kontakt",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/kontakte#Danish"
+  },
+  {
+    "rank": 227,
+    "page": 6,
+    "infinitive": "kontrollere",
+    "presentPerfect": "har kontrolleret",
+    "pastPerfect": "havde kontrolleret",
+    "imperative": "kontroller",
+    "conjugation": "b1",
+    "meaningReference": "https://ordnet.dk/ddo/ordbog/kontrollere"
+  },
+  {
+    "rank": 228,
+    "page": 6,
+    "infinitive": "koste",
+    "presentPerfect": "har kostet",
+    "pastPerfect": "havde kostet",
+    "imperative": "",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/koste#Danish"
+  },
+  {
+    "rank": 229,
+    "page": 6,
+    "infinitive": "kritisere",
+    "presentPerfect": "har kritiseret",
+    "pastPerfect": "havde kritiseret",
+    "imperative": "kritiser",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/kritisere#Danish"
+  },
+  {
+    "rank": 230,
+    "page": 6,
+    "infinitive": "kræve",
+    "presentPerfect": "har krævet",
+    "pastPerfect": "havde krævet",
+    "imperative": "kræv",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/kr%C3%A6ve#Danish"
+  },
+  {
+    "rank": 231,
+    "page": 6,
+    "infinitive": "kunne",
+    "presentPerfect": "har kunnet",
+    "pastPerfect": "havde kunnet",
+    "imperative": "",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/kunne#Danish"
+  },
+  {
+    "rank": 232,
+    "page": 6,
+    "infinitive": "kunne lide",
+    "presentPerfect": "har kunnet lide",
+    "pastPerfect": "havde kunnet lide",
+    "imperative": "",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/kunne%20lide#Danish"
+  },
+  {
+    "rank": 233,
+    "page": 6,
+    "infinitive": "kysse",
+    "presentPerfect": "har kysset",
+    "pastPerfect": "havde kysset",
+    "imperative": "kys",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/kysse#Danish"
+  },
+  {
+    "rank": 234,
+    "page": 6,
+    "infinitive": "kæmpe",
+    "presentPerfect": "har kæmpet",
+    "pastPerfect": "havde kæmpet",
+    "imperative": "kæmp",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/k%C3%A6mpe#Danish"
+  },
+  {
+    "rank": 235,
+    "page": 6,
+    "infinitive": "købe",
+    "presentPerfect": "har købt",
+    "pastPerfect": "havde købt",
+    "imperative": "køb",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/k%C3%B8be#Danish"
+  },
+  {
+    "rank": 236,
+    "page": 6,
+    "infinitive": "køre",
+    "presentPerfect": "har / er kørt",
+    "pastPerfect": "havde / var kørt",
+    "imperative": "kør",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/k%C3%B8re#Danish"
+  },
+  {
+    "rank": 237,
+    "page": 6,
+    "infinitive": "lade",
+    "presentPerfect": "har ladet",
+    "pastPerfect": "havde ladet",
+    "imperative": "lad",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/lade#Danish"
+  },
+  {
+    "rank": 238,
+    "page": 6,
+    "infinitive": "lade som om",
+    "presentPerfect": "har ladet som om",
+    "pastPerfect": "havde ladet som om",
+    "imperative": "lad som om",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/lade%20som%20om#Danish"
+  },
+  {
+    "rank": 239,
+    "page": 6,
+    "infinitive": "lande",
+    "presentPerfect": "er landet",
+    "pastPerfect": "var landet",
+    "imperative": "land",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/lande#Danish"
+  },
+  {
+    "rank": 240,
+    "page": 6,
+    "infinitive": "lave",
+    "presentPerfect": "har lavet",
+    "pastPerfect": "havde lavet",
+    "imperative": "lav",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/lave#Danish"
+  },
+  {
+    "rank": 241,
+    "page": 6,
+    "infinitive": "le",
+    "presentPerfect": "har leet",
+    "pastPerfect": "havde leet",
+    "imperative": "le",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/le#Danish"
+  },
+  {
+    "rank": 242,
+    "page": 6,
+    "infinitive": "lede",
+    "presentPerfect": "har ledt",
+    "pastPerfect": "havde ledt",
+    "imperative": "led",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/lede#Danish"
+  },
+  {
+    "rank": 243,
+    "page": 6,
+    "infinitive": "lege",
+    "presentPerfect": "har leget",
+    "pastPerfect": "havde leget",
+    "imperative": "leg",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/lege#Danish"
+  },
+  {
+    "rank": 244,
+    "page": 6,
+    "infinitive": "leje",
+    "presentPerfect": "har lejet",
+    "pastPerfect": "havde lejet",
+    "imperative": "lej",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/leje#Danish"
+  },
+  {
+    "rank": 245,
+    "page": 6,
+    "infinitive": "lette",
+    "presentPerfect": "har / er lettet",
+    "pastPerfect": "havde / er lettet",
+    "imperative": "let",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/lette#Danish"
+  },
+  {
+    "rank": 246,
+    "page": 6,
+    "infinitive": "leve",
+    "presentPerfect": "har levet",
+    "pastPerfect": "havde levet",
+    "imperative": "lev",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/leve#Danish"
+  },
+  {
+    "rank": 247,
+    "page": 6,
+    "infinitive": "levere",
+    "presentPerfect": "har leveret",
+    "pastPerfect": "havde leveret",
+    "imperative": "lever",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/levere#Danish"
+  },
+  {
+    "rank": 248,
+    "page": 6,
+    "infinitive": "lide",
+    "presentPerfect": "har lidt",
+    "pastPerfect": "havde lidt",
+    "imperative": "lid",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/lide#Danish"
+  },
+  {
+    "rank": 249,
+    "page": 6,
+    "infinitive": "ligge (intr.)",
+    "presentPerfect": "har ligget",
+    "pastPerfect": "havde ligget",
+    "imperative": "lig",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/ligge#Danish"
+  },
+  {
+    "rank": 250,
+    "page": 6,
+    "infinitive": "ligne",
+    "presentPerfect": "har lignet",
+    "pastPerfect": "havde lignet",
+    "imperative": "lign",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/ligne#Danish"
+  },
+  {
+    "rank": 251,
+    "page": 6,
+    "infinitive": "lokke",
+    "presentPerfect": "har lokket",
+    "pastPerfect": "havde lokket",
+    "imperative": "lok",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/lokke#Danish"
+  },
+  {
+    "rank": 252,
+    "page": 6,
+    "infinitive": "love",
+    "presentPerfect": "har lovet",
+    "pastPerfect": "havde lovet",
+    "imperative": "lov",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/love#Danish"
+  },
+  {
+    "rank": 253,
+    "page": 7,
+    "infinitive": "lukke",
+    "presentPerfect": "har lukket",
+    "pastPerfect": "havde lukket",
+    "imperative": "luk",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/lukke#Danish"
+  },
+  {
+    "rank": 254,
+    "page": 7,
+    "infinitive": "lyde",
+    "presentPerfect": "har lydt",
+    "pastPerfect": "havde lydt",
+    "imperative": "lyd",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/lyde#Danish"
+  },
+  {
+    "rank": 255,
+    "page": 7,
+    "infinitive": "lykkes",
+    "presentPerfect": "er lykkedes",
+    "pastPerfect": "var lykkedes",
+    "imperative": "",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/lykkes#Danish"
+  },
+  {
+    "rank": 256,
+    "page": 7,
+    "infinitive": "lyse",
+    "presentPerfect": "har lyst",
+    "pastPerfect": "havde lyst",
+    "imperative": "lys",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/lyse#Danish"
+  },
+  {
+    "rank": 257,
+    "page": 7,
+    "infinitive": "lytte",
+    "presentPerfect": "har lyttet",
+    "pastPerfect": "havde lyttet",
+    "imperative": "lyt",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/lytte#Danish"
+  },
+  {
+    "rank": 258,
+    "page": 7,
+    "infinitive": "lægge (tr.)",
+    "presentPerfect": "har lagt",
+    "pastPerfect": "havde lagt",
+    "imperative": "læg",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/l%C3%A6gge#Danish"
+  },
+  {
+    "rank": 259,
+    "page": 7,
+    "infinitive": "lære",
+    "presentPerfect": "har lært",
+    "pastPerfect": "havde lært",
+    "imperative": "lær",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/l%C3%A6re#Danish"
+  },
+  {
+    "rank": 260,
+    "page": 7,
+    "infinitive": "læse",
+    "presentPerfect": "har læst",
+    "pastPerfect": "havde læst",
+    "imperative": "læs",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/l%C3%A6se#Danish"
+  },
+  {
+    "rank": 261,
+    "page": 7,
+    "infinitive": "løbe",
+    "presentPerfect": "har / erløbet",
+    "pastPerfect": "havde / var løbet",
+    "imperative": "løb",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/l%C3%B8be#Danish"
+  },
+  {
+    "rank": 262,
+    "page": 7,
+    "infinitive": "løfte",
+    "presentPerfect": "har løftet",
+    "pastPerfect": "havde løftet",
+    "imperative": "løft",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/l%C3%B8fte#Danish"
+  },
+  {
+    "rank": 263,
+    "page": 7,
+    "infinitive": "løse",
+    "presentPerfect": "har løst",
+    "pastPerfect": "havde løst",
+    "imperative": "løs",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/l%C3%B8se#Danish"
+  },
+  {
+    "rank": 264,
+    "page": 7,
+    "infinitive": "låne",
+    "presentPerfect": "har lånt",
+    "pastPerfect": "havde lånt",
+    "imperative": "lån",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/l%C3%A5ne#Danish"
+  },
+  {
+    "rank": 265,
+    "page": 7,
+    "infinitive": "male",
+    "presentPerfect": "har malet",
+    "pastPerfect": "havde malet",
+    "imperative": "mal",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/male#Danish"
+  },
+  {
+    "rank": 266,
+    "page": 7,
+    "infinitive": "mangle",
+    "presentPerfect": "har manglet",
+    "pastPerfect": "havde manglet",
+    "imperative": "",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/mangle#Danish"
+  },
+  {
+    "rank": 267,
+    "page": 7,
+    "infinitive": "meddele",
+    "presentPerfect": "har meddelt",
+    "pastPerfect": "havde meddelt",
+    "imperative": "meddel",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/meddele#Danish"
+  },
+  {
+    "rank": 268,
+    "page": 7,
+    "infinitive": "medføre",
+    "presentPerfect": "har medført",
+    "pastPerfect": "havde medført",
+    "imperative": "medfør",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/medf%C3%B8re#Danish"
+  },
+  {
+    "rank": 269,
+    "page": 7,
+    "infinitive": "medvirke",
+    "presentPerfect": "har medvirket",
+    "pastPerfect": "havde medvirket",
+    "imperative": "medvirk",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/medvirke#Danish"
+  },
+  {
+    "rank": 270,
+    "page": 7,
+    "infinitive": "melde",
+    "presentPerfect": "har meldt",
+    "pastPerfect": "havde meldt",
+    "imperative": "meld",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/melde#Danish"
+  },
+  {
+    "rank": 271,
+    "page": 7,
+    "infinitive": "mene",
+    "presentPerfect": "har ment",
+    "pastPerfect": "havde ment",
+    "imperative": "men",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/mene#Danish"
+  },
+  {
+    "rank": 272,
+    "page": 7,
+    "infinitive": "minde",
+    "presentPerfect": "har mindet",
+    "pastPerfect": "havde mindet",
+    "imperative": "mind",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/minde#Danish"
+  },
+  {
+    "rank": 273,
+    "page": 7,
+    "infinitive": "miste",
+    "presentPerfect": "har mistet",
+    "pastPerfect": "havde mistet",
+    "imperative": "mist",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/miste#Danish"
+  },
+  {
+    "rank": 274,
+    "page": 7,
+    "infinitive": "modtage",
+    "presentPerfect": "har modtaget",
+    "pastPerfect": "havde modtaget",
+    "imperative": "modtag",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/modtage#Danish"
+  },
+  {
+    "rank": 275,
+    "page": 7,
+    "infinitive": "myrde",
+    "presentPerfect": "har myrdet",
+    "pastPerfect": "havde myrdet",
+    "imperative": "myrd",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/myrde#Danish"
+  },
+  {
+    "rank": 276,
+    "page": 7,
+    "infinitive": "mærke",
+    "presentPerfect": "har mærket",
+    "pastPerfect": "havde mærket",
+    "imperative": "mærk",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/m%C3%A6rke#Danish"
+  },
+  {
+    "rank": 277,
+    "page": 7,
+    "infinitive": "møde",
+    "presentPerfect": "har mødt",
+    "pastPerfect": "havde mødt",
+    "imperative": "mød",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/m%C3%B8de#Danish"
+  },
+  {
+    "rank": 278,
+    "page": 7,
+    "infinitive": "mødes",
+    "presentPerfect": "har mødtes",
+    "pastPerfect": "havde mødtes",
+    "imperative": "",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/m%C3%B8des#Danish"
+  },
+  {
+    "rank": 279,
+    "page": 7,
+    "infinitive": "måle",
+    "presentPerfect": "har målt",
+    "pastPerfect": "havde målt",
+    "imperative": "mål",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/m%C3%A5le#Danish"
+  },
+  {
+    "rank": 280,
+    "page": 7,
+    "infinitive": "måtte",
+    "presentPerfect": "har måttet",
+    "pastPerfect": "havde måttet",
+    "imperative": "",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/m%C3%A5tte#Danish"
+  },
+  {
+    "rank": 281,
+    "page": 7,
+    "infinitive": "nedlægge",
+    "presentPerfect": "har nedlagt",
+    "pastPerfect": "havde nedlagt",
+    "imperative": "nedlæg",
+    "conjugation": "uv",
+    "meaningReference": "https://ordnet.dk/ddo/ordbog/nedl%C3%A6gge"
+  },
+  {
+    "rank": 282,
+    "page": 7,
+    "infinitive": "nedsætte",
+    "presentPerfect": "har nedsat",
+    "pastPerfect": "havde nedsat",
+    "imperative": "nedsæt",
+    "conjugation": "uv",
+    "meaningReference": "https://ordnet.dk/ddo/ordbog/neds%C3%A6tte"
+  },
+  {
+    "rank": 283,
+    "page": 7,
+    "infinitive": "nikke",
+    "presentPerfect": "har nikket",
+    "pastPerfect": "havde nikket",
+    "imperative": "nik",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/nikke#Danish"
+  },
+  {
+    "rank": 284,
+    "page": 7,
+    "infinitive": "notere",
+    "presentPerfect": "har noteret",
+    "pastPerfect": "havde noteret",
+    "imperative": "noter",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/notere#Danish"
+  },
+  {
+    "rank": 285,
+    "page": 7,
+    "infinitive": "nyde",
+    "presentPerfect": "har nydt",
+    "pastPerfect": "havde nydt",
+    "imperative": "nyd",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/nyde#Danish"
+  },
+  {
+    "rank": 286,
+    "page": 7,
+    "infinitive": "nægte",
+    "presentPerfect": "har nægtet",
+    "pastPerfect": "havde nægtet",
+    "imperative": "nægt",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/n%C3%A6gte#Danish"
+  },
+  {
+    "rank": 287,
+    "page": 7,
+    "infinitive": "nærme sig",
+    "presentPerfect": "har nærmet sig",
+    "pastPerfect": "havde nærmet sig",
+    "imperative": "nærm dig",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/n%C3%A6rme#Danish"
+  },
+  {
+    "rank": 288,
+    "page": 7,
+    "infinitive": "nøjes med",
+    "presentPerfect": "har nøjedes",
+    "pastPerfect": "havde nøjedes med",
+    "imperative": "nøjes med",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/n%C3%B8jes#Danish"
+  },
+  {
+    "rank": 289,
+    "page": 7,
+    "infinitive": "nå",
+    "presentPerfect": "har nået",
+    "pastPerfect": "havde nået",
+    "imperative": "nå",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/n%C3%A5#Danish"
+  },
+  {
+    "rank": 290,
+    "page": 7,
+    "infinitive": "offentliggøre",
+    "presentPerfect": "har offentlig-gjort",
+    "pastPerfect": "havde offentlig-gjort",
+    "imperative": "offentlig-gør",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/offentligg%C3%B8re#Danish"
+  },
+  {
+    "rank": 291,
+    "page": 7,
+    "infinitive": "omfatte",
+    "presentPerfect": "har omfattet",
+    "pastPerfect": "havde omfattet",
+    "imperative": "omfat",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/omfatte#Danish"
+  },
+  {
+    "rank": 292,
+    "page": 7,
+    "infinitive": "omgive",
+    "presentPerfect": "har omgivet",
+    "pastPerfect": "havde omgivet",
+    "imperative": "omgiv",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/omgive#Danish"
+  },
+  {
+    "rank": 293,
+    "page": 7,
+    "infinitive": "opbygge",
+    "presentPerfect": "har opbygget",
+    "pastPerfect": "havde opbygget",
+    "imperative": "opbyg",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/opbygge#Danish"
+  },
+  {
+    "rank": 294,
+    "page": 8,
+    "infinitive": "opdage",
+    "presentPerfect": "har opdaget",
+    "pastPerfect": "havde opdaget",
+    "imperative": "opdag",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/opdage#Danish"
+  },
+  {
+    "rank": 295,
+    "page": 8,
+    "infinitive": "operere",
+    "presentPerfect": "har opereret",
+    "pastPerfect": "havde opereret",
+    "imperative": "operer",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/operere#Danish"
+  },
+  {
+    "rank": 296,
+    "page": 8,
+    "infinitive": "opfatte",
+    "presentPerfect": "har opfattet",
+    "pastPerfect": "havde opfattet",
+    "imperative": "opfat",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/opfatte#Danish"
+  },
+  {
+    "rank": 297,
+    "page": 8,
+    "infinitive": "opfinde",
+    "presentPerfect": "har opfundet",
+    "pastPerfect": "havde opfundet",
+    "imperative": "opfind",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/opfinde#Danish"
+  },
+  {
+    "rank": 298,
+    "page": 8,
+    "infinitive": "opfordre",
+    "presentPerfect": "har opfordret",
+    "pastPerfect": "havde opfordret",
+    "imperative": "opfordr",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/opfordre#Danish"
+  },
+  {
+    "rank": 299,
+    "page": 8,
+    "infinitive": "opfylde",
+    "presentPerfect": "har opfyldt",
+    "pastPerfect": "havde opfyldt",
+    "imperative": "opfyld",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/opfylde#Danish"
+  },
+  {
+    "rank": 300,
+    "page": 8,
+    "infinitive": "opføre",
+    "presentPerfect": "har opført",
+    "pastPerfect": "havde opført",
+    "imperative": "opfør",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/opf%C3%B8re#Danish"
+  },
+  {
+    "rank": 301,
+    "page": 8,
+    "infinitive": "opgive",
+    "presentPerfect": "har opgivet",
+    "pastPerfect": "havde opgivet",
+    "imperative": "opgiv",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/opgive#Danish"
+  },
+  {
+    "rank": 302,
+    "page": 8,
+    "infinitive": "ophæve",
+    "presentPerfect": "har ophævet",
+    "pastPerfect": "havde ophævet",
+    "imperative": "ophæv",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/oph%C3%A6ve#Danish"
+  },
+  {
+    "rank": 303,
+    "page": 8,
+    "infinitive": "opleve",
+    "presentPerfect": "har oplevet",
+    "pastPerfect": "havde oplevet",
+    "imperative": "oplev",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/opleve#Danish"
+  },
+  {
+    "rank": 304,
+    "page": 8,
+    "infinitive": "oplyse",
+    "presentPerfect": "har oplyst",
+    "pastPerfect": "havde oplyst",
+    "imperative": "oplys",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/oplyse#Danish"
+  },
+  {
+    "rank": 305,
+    "page": 8,
+    "infinitive": "opnå",
+    "presentPerfect": "har opnået",
+    "pastPerfect": "havde opnået",
+    "imperative": "opnå",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/opn%C3%A5#Danish"
+  },
+  {
+    "rank": 306,
+    "page": 8,
+    "infinitive": "oprette",
+    "presentPerfect": "har oprettet",
+    "pastPerfect": "havde oprettet",
+    "imperative": "opret",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/oprette#Danish"
+  },
+  {
+    "rank": 307,
+    "page": 8,
+    "infinitive": "opstille",
+    "presentPerfect": "har opstillet",
+    "pastPerfect": "havde opstillet",
+    "imperative": "opstil",
+    "conjugation": "b1",
+    "meaningReference": "https://ordnet.dk/ddo/ordbog/opstille"
+  },
+  {
+    "rank": 308,
+    "page": 8,
+    "infinitive": "opstå",
+    "presentPerfect": "er opstået",
+    "pastPerfect": "var opstået",
+    "imperative": "opstå",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/opst%C3%A5#Danish"
+  },
+  {
+    "rank": 309,
+    "page": 8,
+    "infinitive": "optage",
+    "presentPerfect": "har optaget",
+    "pastPerfect": "havde optaget",
+    "imperative": "optag",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/optage#Danish"
+  },
+  {
+    "rank": 310,
+    "page": 8,
+    "infinitive": "optræde",
+    "presentPerfect": "har optrådt",
+    "pastPerfect": "havde optrådt",
+    "imperative": "optræd",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/optr%C3%A6de#Danish"
+  },
+  {
+    "rank": 311,
+    "page": 8,
+    "infinitive": "orientere",
+    "presentPerfect": "har orienteret",
+    "pastPerfect": "havde orienteret",
+    "imperative": "orienter",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/orientere#Danish"
+  },
+  {
+    "rank": 312,
+    "page": 8,
+    "infinitive": "overbevise",
+    "presentPerfect": "har overbevist",
+    "pastPerfect": "havde overbevist",
+    "imperative": "overbevis",
+    "conjugation": "b2",
+    "meaningReference": "https://ordnet.dk/ddo/ordbog/overbevise"
+  },
+  {
+    "rank": 313,
+    "page": 8,
+    "infinitive": "overføre",
+    "presentPerfect": "har overført",
+    "pastPerfect": "havde overført",
+    "imperative": "overfør",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/overf%C3%B8re#Danish"
+  },
+  {
+    "rank": 314,
+    "page": 8,
+    "infinitive": "overholde",
+    "presentPerfect": "har overholdt",
+    "pastPerfect": "havde overholdt",
+    "imperative": "overhold",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/overholde#Danish"
+  },
+  {
+    "rank": 315,
+    "page": 8,
+    "infinitive": "overlade",
+    "presentPerfect": "har overladt",
+    "pastPerfect": "havde overladt",
+    "imperative": "overlad",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/overlade#Danish"
+  },
+  {
+    "rank": 316,
+    "page": 8,
+    "infinitive": "overleve",
+    "presentPerfect": "har overlevet",
+    "pastPerfect": "havde overlevet",
+    "imperative": "overlev",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/overleve#Danish"
+  },
+  {
+    "rank": 317,
+    "page": 8,
+    "infinitive": "overraske",
+    "presentPerfect": "har overrasket",
+    "pastPerfect": "havde overrasket",
+    "imperative": "overrask",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/overraske#Danish"
+  },
+  {
+    "rank": 318,
+    "page": 8,
+    "infinitive": "overtage",
+    "presentPerfect": "har overtaget",
+    "pastPerfect": "havde overtaget",
+    "imperative": "overtag",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/overtage#Danish"
+  },
+  {
+    "rank": 319,
+    "page": 8,
+    "infinitive": "overveje",
+    "presentPerfect": "har overvejet",
+    "pastPerfect": "havde overvejet",
+    "imperative": "overvej",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/overveje#Danish"
+  },
+  {
+    "rank": 320,
+    "page": 8,
+    "infinitive": "pakke",
+    "presentPerfect": "har pakket",
+    "pastPerfect": "havde pakket",
+    "imperative": "pak",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/pakke#Danish"
+  },
+  {
+    "rank": 321,
+    "page": 8,
+    "infinitive": "passe",
+    "presentPerfect": "har passet",
+    "pastPerfect": "havde passet",
+    "imperative": "pas",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/passe#Danish"
+  },
+  {
+    "rank": 322,
+    "page": 8,
+    "infinitive": "pege",
+    "presentPerfect": "har peget",
+    "pastPerfect": "havde peget",
+    "imperative": "peg",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/pege#Danish"
+  },
+  {
+    "rank": 323,
+    "page": 8,
+    "infinitive": "placere",
+    "presentPerfect": "har placeret",
+    "pastPerfect": "havde placeret",
+    "imperative": "placer",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/placere#Danish"
+  },
+  {
+    "rank": 324,
+    "page": 8,
+    "infinitive": "planlægge",
+    "presentPerfect": "har planlagt",
+    "pastPerfect": "havde planlagt",
+    "imperative": "planlæg",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/planl%C3%A6gge#Danish"
+  },
+  {
+    "rank": 325,
+    "page": 8,
+    "infinitive": "pleje",
+    "presentPerfect": "har plejet",
+    "pastPerfect": "havde plejet",
+    "imperative": "plej",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/pleje#Danish"
+  },
+  {
+    "rank": 326,
+    "page": 8,
+    "infinitive": "presse",
+    "presentPerfect": "har presset",
+    "pastPerfect": "havde presset",
+    "imperative": "pres",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/presse#Danish"
+  },
+  {
+    "rank": 327,
+    "page": 8,
+    "infinitive": "producere",
+    "presentPerfect": "har produceret",
+    "pastPerfect": "havde produceret",
+    "imperative": "producer",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/producere#Danish"
+  },
+  {
+    "rank": 328,
+    "page": 8,
+    "infinitive": "præge",
+    "presentPerfect": "har præget",
+    "pastPerfect": "havde præget",
+    "imperative": "præg",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/pr%C3%A6ge#Danish"
+  },
+  {
+    "rank": 329,
+    "page": 8,
+    "infinitive": "præsentere",
+    "presentPerfect": "har præsenteret",
+    "pastPerfect": "havde præsenteret",
+    "imperative": "præsenter",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/pr%C3%A6sentere#Danish"
+  },
+  {
+    "rank": 330,
+    "page": 8,
+    "infinitive": "prøve",
+    "presentPerfect": "har prøvet",
+    "pastPerfect": "havde prøvet",
+    "imperative": "prøv",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/pr%C3%B8ve#Danish"
+  },
+  {
+    "rank": 331,
+    "page": 8,
+    "infinitive": "pudse",
+    "presentPerfect": "har pudset",
+    "pastPerfect": "havde pudset",
+    "imperative": "puds",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/pudse#Danish"
+  },
+  {
+    "rank": 332,
+    "page": 8,
+    "infinitive": "påvirke",
+    "presentPerfect": "har påvirket",
+    "pastPerfect": "havde påvirket",
+    "imperative": "påvirk",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/p%C3%A5virke#Danish"
+  },
+  {
+    "rank": 333,
+    "page": 8,
+    "infinitive": "ramme",
+    "presentPerfect": "har ramt",
+    "pastPerfect": "havde ramt",
+    "imperative": "ram",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/ramme#Danish"
+  },
+  {
+    "rank": 334,
+    "page": 8,
+    "infinitive": "reagere",
+    "presentPerfect": "har reageret",
+    "pastPerfect": "havde reageret",
+    "imperative": "reager",
+    "conjugation": "b1",
+    "meaningReference": "https://ordnet.dk/ddo/ordbog/reagere"
+  },
+  {
+    "rank": 335,
+    "page": 8,
+    "infinitive": "redde",
+    "presentPerfect": "har reddet",
+    "pastPerfect": "havde reddet",
+    "imperative": "red",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/redde#Danish"
+  },
+  {
+    "rank": 336,
+    "page": 8,
+    "infinitive": "reducere",
+    "presentPerfect": "har reduceret",
+    "pastPerfect": "havde reduceret",
+    "imperative": "reducer",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/reducere#Danish"
+  },
+  {
+    "rank": 337,
+    "page": 9,
+    "infinitive": "registrere",
+    "presentPerfect": "har registreret",
+    "pastPerfect": "havde registreret",
+    "imperative": "registrer",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/registrere#Danish"
+  },
+  {
+    "rank": 338,
+    "page": 9,
+    "infinitive": "regne",
+    "presentPerfect": "har regnet",
+    "pastPerfect": "havde regnet",
+    "imperative": "regn",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/regne#Danish"
+  },
+  {
+    "rank": 339,
+    "page": 9,
+    "infinitive": "rejse",
+    "presentPerfect": "har / er rejst",
+    "pastPerfect": "havde / var rejst",
+    "imperative": "rejs",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/rejse#Danish"
+  },
+  {
+    "rank": 340,
+    "page": 9,
+    "infinitive": "rense",
+    "presentPerfect": "har renset",
+    "pastPerfect": "havde renset",
+    "imperative": "rens",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/rense#Danish"
+  },
+  {
+    "rank": 341,
+    "page": 9,
+    "infinitive": "repræsentere",
+    "presentPerfect": "har repræsen-teret",
+    "pastPerfect": "havde repræsen-teret",
+    "imperative": "repræsen-ter",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/repr%C3%A6sentere#Danish"
+  },
+  {
+    "rank": 342,
+    "page": 9,
+    "infinitive": "respektere",
+    "presentPerfect": "har respekteret",
+    "pastPerfect": "havde respekteret",
+    "imperative": "respekter",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/respektere#Danish"
+  },
+  {
+    "rank": 343,
+    "page": 9,
+    "infinitive": "rette",
+    "presentPerfect": "har rettet",
+    "pastPerfect": "havde rettet",
+    "imperative": "ret",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/rette#Danish"
+  },
+  {
+    "rank": 344,
+    "page": 9,
+    "infinitive": "ride",
+    "presentPerfect": "har redet",
+    "pastPerfect": "havde redet",
+    "imperative": "rid",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/ride#Danish"
+  },
+  {
+    "rank": 345,
+    "page": 9,
+    "infinitive": "ringe",
+    "presentPerfect": "har ringet",
+    "pastPerfect": "havde ringet",
+    "imperative": "ring",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/ringe#Danish"
+  },
+  {
+    "rank": 346,
+    "page": 9,
+    "infinitive": "risikere",
+    "presentPerfect": "har risikeret",
+    "pastPerfect": "havde risikeret",
+    "imperative": "risiker",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/risikere#Danish"
+  },
+  {
+    "rank": 347,
+    "page": 9,
+    "infinitive": "rive",
+    "presentPerfect": "har revet",
+    "pastPerfect": "havde revet",
+    "imperative": "riv",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/rive#Danish"
+  },
+  {
+    "rank": 348,
+    "page": 9,
+    "infinitive": "rose",
+    "presentPerfect": "har rost",
+    "pastPerfect": "havde rost",
+    "imperative": "ros",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/rose#Danish"
+  },
+  {
+    "rank": 349,
+    "page": 9,
+    "infinitive": "rulle",
+    "presentPerfect": "har / er rullet",
+    "pastPerfect": "havde / var rullet",
+    "imperative": "rul",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/rulle#Danish"
+  },
+  {
+    "rank": 350,
+    "page": 9,
+    "infinitive": "rumme",
+    "presentPerfect": "har rummet",
+    "pastPerfect": "havde rummet",
+    "imperative": "rum",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/rumme#Danish"
+  },
+  {
+    "rank": 351,
+    "page": 9,
+    "infinitive": "rydde",
+    "presentPerfect": "har ryddet",
+    "pastPerfect": "havde ryddet",
+    "imperative": "ryd",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/rydde#Danish"
+  },
+  {
+    "rank": 352,
+    "page": 9,
+    "infinitive": "ryge",
+    "presentPerfect": "har røget",
+    "pastPerfect": "havde røget",
+    "imperative": "ryg",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/ryge#Danish"
+  },
+  {
+    "rank": 353,
+    "page": 9,
+    "infinitive": "rykke",
+    "presentPerfect": "har rykket",
+    "pastPerfect": "havde rykket",
+    "imperative": "ryk",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/rykke#Danish"
+  },
+  {
+    "rank": 354,
+    "page": 9,
+    "infinitive": "ryste",
+    "presentPerfect": "har rystet",
+    "pastPerfect": "havde rystet",
+    "imperative": "ryst",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/ryste#Danish"
+  },
+  {
+    "rank": 355,
+    "page": 9,
+    "infinitive": "række",
+    "presentPerfect": "har rakt",
+    "pastPerfect": "havde rakt",
+    "imperative": "ræk",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/r%C3%A6kke#Danish"
+  },
+  {
+    "rank": 356,
+    "page": 9,
+    "infinitive": "røre",
+    "presentPerfect": "har rørt",
+    "pastPerfect": "havde rørt",
+    "imperative": "rør",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/r%C3%B8re#Danish"
+  },
+  {
+    "rank": 357,
+    "page": 9,
+    "infinitive": "råbe",
+    "presentPerfect": "har råbt",
+    "pastPerfect": "havde råbt",
+    "imperative": "råb",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/r%C3%A5be#Danish"
+  },
+  {
+    "rank": 358,
+    "page": 9,
+    "infinitive": "råde",
+    "presentPerfect": "har rådet",
+    "pastPerfect": "havde rådet",
+    "imperative": "råd",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/r%C3%A5de#Danish"
+  },
+  {
+    "rank": 359,
+    "page": 9,
+    "infinitive": "samle",
+    "presentPerfect": "har samlet",
+    "pastPerfect": "havde samlet",
+    "imperative": "saml",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/samle#Danish"
+  },
+  {
+    "rank": 360,
+    "page": 9,
+    "infinitive": "sammenligne",
+    "presentPerfect": "har sammen-lignet",
+    "pastPerfect": "havde sammen-lignet",
+    "imperative": "sammen-lign",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/sammenligne#Danish"
+  },
+  {
+    "rank": 361,
+    "page": 9,
+    "infinitive": "satse",
+    "presentPerfect": "har satset",
+    "pastPerfect": "havde satset",
+    "imperative": "sats",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/satse#Danish"
+  },
+  {
+    "rank": 362,
+    "page": 9,
+    "infinitive": "savne",
+    "presentPerfect": "har savnet",
+    "pastPerfect": "havde savnet",
+    "imperative": "savn",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/savne#Danish"
+  },
+  {
+    "rank": 363,
+    "page": 9,
+    "infinitive": "se",
+    "presentPerfect": "har set",
+    "pastPerfect": "havde set",
+    "imperative": "se",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/se#Danish"
+  },
+  {
+    "rank": 364,
+    "page": 9,
+    "infinitive": "sejle",
+    "presentPerfect": "har sejlet",
+    "pastPerfect": "havde sejlet",
+    "imperative": "sejl",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/sejle#Danish"
+  },
+  {
+    "rank": 365,
+    "page": 9,
+    "infinitive": "sende",
+    "presentPerfect": "har sendt",
+    "pastPerfect": "havde sendt",
+    "imperative": "send",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/sende#Danish"
+  },
+  {
+    "rank": 366,
+    "page": 9,
+    "infinitive": "servere",
+    "presentPerfect": "har serveret",
+    "pastPerfect": "havde serveret",
+    "imperative": "server",
+    "conjugation": "b1",
+    "meaningReference": "https://ordnet.dk/ddo/ordbog/servere"
+  },
+  {
+    "rank": 367,
+    "page": 9,
+    "infinitive": "ses",
+    "presentPerfect": "har sets",
+    "pastPerfect": "havde sets",
+    "imperative": "",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/ses#Danish"
+  },
+  {
+    "rank": 368,
+    "page": 9,
+    "infinitive": "sidde",
+    "presentPerfect": "har siddet",
+    "pastPerfect": "havde siddet",
+    "imperative": "sid",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/sidde#Danish"
+  },
+  {
+    "rank": 369,
+    "page": 9,
+    "infinitive": "sige",
+    "presentPerfect": "har sagt",
+    "pastPerfect": "havde sagt",
+    "imperative": "sig",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/sige#Danish"
+  },
+  {
+    "rank": 370,
+    "page": 9,
+    "infinitive": "sikre",
+    "presentPerfect": "har sikret",
+    "pastPerfect": "havde sikret",
+    "imperative": "sikr",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/sikre#Danish"
+  },
+  {
+    "rank": 371,
+    "page": 9,
+    "infinitive": "skabe",
+    "presentPerfect": "har skabt",
+    "pastPerfect": "havde skabt",
+    "imperative": "skab",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/skabe#Danish"
+  },
+  {
+    "rank": 372,
+    "page": 9,
+    "infinitive": "skade",
+    "presentPerfect": "har skadet",
+    "pastPerfect": "havde skadet",
+    "imperative": "skad",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/skade#Danish"
+  },
+  {
+    "rank": 373,
+    "page": 9,
+    "infinitive": "skaffe",
+    "presentPerfect": "har skaffet",
+    "pastPerfect": "havde skaffet",
+    "imperative": "skaf",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/skaffe#Danish"
+  },
+  {
+    "rank": 374,
+    "page": 9,
+    "infinitive": "ske",
+    "presentPerfect": "er sket",
+    "pastPerfect": "var sket",
+    "imperative": "ske",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/ske#Danish"
+  },
+  {
+    "rank": 375,
+    "page": 9,
+    "infinitive": "skifte",
+    "presentPerfect": "har skiftet",
+    "pastPerfect": "havde skiftet",
+    "imperative": "skift",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/skifte#Danish"
+  },
+  {
+    "rank": 376,
+    "page": 9,
+    "infinitive": "skinne",
+    "presentPerfect": "har skinnet",
+    "pastPerfect": "havde skinnet",
+    "imperative": "skin",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/skinne#Danish"
+  },
+  {
+    "rank": 377,
+    "page": 9,
+    "infinitive": "skjule",
+    "presentPerfect": "har skjult",
+    "pastPerfect": "havde skjult",
+    "imperative": "skjul",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/skjule#Danish"
+  },
+  {
+    "rank": 378,
+    "page": 9,
+    "infinitive": "skrige",
+    "presentPerfect": "har skreget",
+    "pastPerfect": "havde skreget",
+    "imperative": "skrig",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/skrige#Danish"
+  },
+  {
+    "rank": 379,
+    "page": 10,
+    "infinitive": "skrive",
+    "presentPerfect": "har skrevet",
+    "pastPerfect": "havde skrevet",
+    "imperative": "skriv",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/skrive#Danish"
+  },
+  {
+    "rank": 380,
+    "page": 10,
+    "infinitive": "skræmme",
+    "presentPerfect": "har skræmt",
+    "pastPerfect": "havde skræmt",
+    "imperative": "skræm",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/skr%C3%A6mme#Danish"
+  },
+  {
+    "rank": 381,
+    "page": 10,
+    "infinitive": "skubbe",
+    "presentPerfect": "har skubbet",
+    "pastPerfect": "havde skubbet",
+    "imperative": "skub",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/skubbe#Danish"
+  },
+  {
+    "rank": 382,
+    "page": 10,
+    "infinitive": "skuffe",
+    "presentPerfect": "har skuffet",
+    "pastPerfect": "havde skuffet",
+    "imperative": "skuf",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/skuffe#Danish"
+  },
+  {
+    "rank": 383,
+    "page": 10,
+    "infinitive": "skulle",
+    "presentPerfect": "har skullet",
+    "pastPerfect": "havde skullet",
+    "imperative": "",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/skulle#Danish"
+  },
+  {
+    "rank": 384,
+    "page": 10,
+    "infinitive": "skyde",
+    "presentPerfect": "har skudt",
+    "pastPerfect": "havde skudt",
+    "imperative": "skyd",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/skyde#Danish"
+  },
+  {
+    "rank": 385,
+    "page": 10,
+    "infinitive": "skyldes",
+    "presentPerfect": "har skyldtes",
+    "pastPerfect": "havde skyldtes",
+    "imperative": "",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/skyldes#Danish"
+  },
+  {
+    "rank": 386,
+    "page": 10,
+    "infinitive": "skære",
+    "presentPerfect": "har skåret",
+    "pastPerfect": "havde skåret",
+    "imperative": "skær",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/sk%C3%A6re#Danish"
+  },
+  {
+    "rank": 387,
+    "page": 10,
+    "infinitive": "slippe",
+    "presentPerfect": "har / ersluppet",
+    "pastPerfect": "havde / var sluppet",
+    "imperative": "slip",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/slippe#Danish"
+  },
+  {
+    "rank": 388,
+    "page": 10,
+    "infinitive": "slukke",
+    "presentPerfect": "er slukket",
+    "pastPerfect": "var slukket",
+    "imperative": "sluk",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/slukke#Danish"
+  },
+  {
+    "rank": 389,
+    "page": 10,
+    "infinitive": "slutte",
+    "presentPerfect": "er sluttet",
+    "pastPerfect": "var sluttet",
+    "imperative": "slut",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/slutte#Danish"
+  },
+  {
+    "rank": 390,
+    "page": 10,
+    "infinitive": "slå",
+    "presentPerfect": "har slået",
+    "pastPerfect": "havde slået",
+    "imperative": "slå",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/sl%C3%A5#Danish"
+  },
+  {
+    "rank": 391,
+    "page": 10,
+    "infinitive": "slås",
+    "presentPerfect": "har sloges",
+    "pastPerfect": "havde sloges",
+    "imperative": "slås",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/sl%C3%A5s#Danish"
+  },
+  {
+    "rank": 392,
+    "page": 10,
+    "infinitive": "smage",
+    "presentPerfect": "har smagt",
+    "pastPerfect": "havde smagt",
+    "imperative": "smag",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/smage#Danish"
+  },
+  {
+    "rank": 393,
+    "page": 10,
+    "infinitive": "smide",
+    "presentPerfect": "har smidt",
+    "pastPerfect": "havde smidt",
+    "imperative": "smid",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/smide#Danish"
+  },
+  {
+    "rank": 394,
+    "page": 10,
+    "infinitive": "smile",
+    "presentPerfect": "har smilet",
+    "pastPerfect": "havde smilet",
+    "imperative": "smil",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/smile#Danish"
+  },
+  {
+    "rank": 395,
+    "page": 10,
+    "infinitive": "smitte",
+    "presentPerfect": "har smittet",
+    "pastPerfect": "havde smittet",
+    "imperative": "smit",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/smitte#Danish"
+  },
+  {
+    "rank": 396,
+    "page": 10,
+    "infinitive": "snakke",
+    "presentPerfect": "har snakket",
+    "pastPerfect": "havde snakket",
+    "imperative": "snak",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/snakke#Danish"
+  },
+  {
+    "rank": 397,
+    "page": 10,
+    "infinitive": "sove",
+    "presentPerfect": "har sovet",
+    "pastPerfect": "havde sovet",
+    "imperative": "sov",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/sove#Danish"
+  },
+  {
+    "rank": 398,
+    "page": 10,
+    "infinitive": "spare",
+    "presentPerfect": "har sparet",
+    "pastPerfect": "havde sparet",
+    "imperative": "spar",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/spare#Danish"
+  },
+  {
+    "rank": 399,
+    "page": 10,
+    "infinitive": "spille",
+    "presentPerfect": "har spillet",
+    "pastPerfect": "havde spillet",
+    "imperative": "spil",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/spille#Danish"
+  },
+  {
+    "rank": 400,
+    "page": 10,
+    "infinitive": "spise",
+    "presentPerfect": "har spist",
+    "pastPerfect": "havde spist",
+    "imperative": "spis",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/spise#Danish"
+  },
+  {
+    "rank": 401,
+    "page": 10,
+    "infinitive": "sprede",
+    "presentPerfect": "har spredt",
+    "pastPerfect": "havde spredt",
+    "imperative": "spred",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/sprede#Danish"
+  },
+  {
+    "rank": 402,
+    "page": 10,
+    "infinitive": "springe",
+    "presentPerfect": "har / er sprunget",
+    "pastPerfect": "havde / var sprunget",
+    "imperative": "spring",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/springe#Danish"
+  },
+  {
+    "rank": 403,
+    "page": 10,
+    "infinitive": "spørge",
+    "presentPerfect": "har spurgt",
+    "pastPerfect": "havde spurgt",
+    "imperative": "spørg",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/sp%C3%B8rge#Danish"
+  },
+  {
+    "rank": 404,
+    "page": 10,
+    "infinitive": "stamme",
+    "presentPerfect": "har stammet",
+    "pastPerfect": "havde stammet",
+    "imperative": "stam",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/stamme#Danish"
+  },
+  {
+    "rank": 405,
+    "page": 10,
+    "infinitive": "standse",
+    "presentPerfect": "har / er standset",
+    "pastPerfect": "havde / var standset",
+    "imperative": "stands",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/standse#Danish"
+  },
+  {
+    "rank": 406,
+    "page": 10,
+    "infinitive": "starte",
+    "presentPerfect": "har / er startet",
+    "pastPerfect": "havde / var startet",
+    "imperative": "start",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/starte#Danish"
+  },
+  {
+    "rank": 407,
+    "page": 10,
+    "infinitive": "stemme",
+    "presentPerfect": "har stemt",
+    "pastPerfect": "havde stemt",
+    "imperative": "stem",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/stemme#Danish"
+  },
+  {
+    "rank": 408,
+    "page": 10,
+    "infinitive": "stege",
+    "presentPerfect": "har stegt",
+    "pastPerfect": "havde stegt",
+    "imperative": "steg",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/stege#Danish"
+  },
+  {
+    "rank": 409,
+    "page": 10,
+    "infinitive": "stige",
+    "presentPerfect": "er steget",
+    "pastPerfect": "var steget",
+    "imperative": "stig",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/stige#Danish"
+  },
+  {
+    "rank": 410,
+    "page": 10,
+    "infinitive": "stikke",
+    "presentPerfect": "har stukket",
+    "pastPerfect": "havde stukket",
+    "imperative": "stik",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/stikke#Danish"
+  },
+  {
+    "rank": 411,
+    "page": 10,
+    "infinitive": "stikke af",
+    "presentPerfect": "er stukket af",
+    "pastPerfect": "var stukket af",
+    "imperative": "stik af",
+    "conjugation": "uv",
+    "meaningReference": "https://ordnet.dk/ddo/ordbog/stikke%20af"
+  },
+  {
+    "rank": 412,
+    "page": 10,
+    "infinitive": "stille",
+    "presentPerfect": "har stillet",
+    "pastPerfect": "havde stillet",
+    "imperative": "stil",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/stille#Danish"
+  },
+  {
+    "rank": 413,
+    "page": 10,
+    "infinitive": "stjæle",
+    "presentPerfect": "har stjålet",
+    "pastPerfect": "havde stjålet",
+    "imperative": "stjæl",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/stj%C3%A6le#Danish"
+  },
+  {
+    "rank": 414,
+    "page": 10,
+    "infinitive": "stole på",
+    "presentPerfect": "har stolet på",
+    "pastPerfect": "havde stolet på",
+    "imperative": "stol på",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/stole%20p%C3%A5#Danish"
+  },
+  {
+    "rank": 415,
+    "page": 10,
+    "infinitive": "stoppe",
+    "presentPerfect": "har / er stoppet",
+    "pastPerfect": "havde / var stoppet",
+    "imperative": "stop",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/stoppe#Danish"
+  },
+  {
+    "rank": 416,
+    "page": 10,
+    "infinitive": "straffe",
+    "presentPerfect": "har straffet",
+    "pastPerfect": "havde straffet",
+    "imperative": "straf",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/straffe#Danish"
+  },
+  {
+    "rank": 417,
+    "page": 10,
+    "infinitive": "stramme",
+    "presentPerfect": "har strammet",
+    "pastPerfect": "havde strammet",
+    "imperative": "stram",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/stramme#Danish"
+  },
+  {
+    "rank": 418,
+    "page": 10,
+    "infinitive": "strække",
+    "presentPerfect": "har strakt",
+    "pastPerfect": "havde strakt",
+    "imperative": "stræk",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/str%C3%A6kke#Danish"
+  },
+  {
+    "rank": 419,
+    "page": 11,
+    "infinitive": "studere",
+    "presentPerfect": "har studeret",
+    "pastPerfect": "havde studeret",
+    "imperative": "studer",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/studere#Danish"
+  },
+  {
+    "rank": 420,
+    "page": 11,
+    "infinitive": "styre",
+    "presentPerfect": "har styret",
+    "pastPerfect": "havde styret",
+    "imperative": "styr",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/styre#Danish"
+  },
+  {
+    "rank": 421,
+    "page": 11,
+    "infinitive": "styrke",
+    "presentPerfect": "har styrket",
+    "pastPerfect": "havde styrket",
+    "imperative": "styrk",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/styrke#Danish"
+  },
+  {
+    "rank": 422,
+    "page": 11,
+    "infinitive": "støde",
+    "presentPerfect": "har stødt",
+    "pastPerfect": "havde stødt",
+    "imperative": "stød",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/st%C3%B8de#Danish"
+  },
+  {
+    "rank": 423,
+    "page": 11,
+    "infinitive": "støde på",
+    "presentPerfect": "er stødt på",
+    "pastPerfect": "var stødt på",
+    "imperative": "stød på",
+    "conjugation": "b2",
+    "meaningReference": "https://ordnet.dk/ddo/ordbog/st%C3%B8de%20p%C3%A5"
+  },
+  {
+    "rank": 424,
+    "page": 11,
+    "infinitive": "støtte",
+    "presentPerfect": "har støttet",
+    "pastPerfect": "havde støttet",
+    "imperative": "støt",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/st%C3%B8tte#Danish"
+  },
+  {
+    "rank": 425,
+    "page": 11,
+    "infinitive": "stå",
+    "presentPerfect": "har stået",
+    "pastPerfect": "havde stået",
+    "imperative": "stå",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/st%C3%A5#Danish"
+  },
+  {
+    "rank": 426,
+    "page": 11,
+    "infinitive": "stå op",
+    "presentPerfect": "er stået op",
+    "pastPerfect": "var stået op",
+    "imperative": "stå op",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/st%C3%A5%20op#Danish"
+  },
+  {
+    "rank": 427,
+    "page": 11,
+    "infinitive": "svare",
+    "presentPerfect": "har svaret",
+    "pastPerfect": "havde svaret",
+    "imperative": "svar",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/svare#Danish"
+  },
+  {
+    "rank": 428,
+    "page": 11,
+    "infinitive": "svigte",
+    "presentPerfect": "har sviget",
+    "pastPerfect": "havde svigtet",
+    "imperative": "svigt",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/svigte#Danish"
+  },
+  {
+    "rank": 429,
+    "page": 11,
+    "infinitive": "svinge",
+    "presentPerfect": "har svinget",
+    "pastPerfect": "havde svinget",
+    "imperative": "sving",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/svinge#Danish"
+  },
+  {
+    "rank": 430,
+    "page": 11,
+    "infinitive": "sy",
+    "presentPerfect": "har syet",
+    "pastPerfect": "havde syet",
+    "imperative": "sy",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/sy#Danish"
+  },
+  {
+    "rank": 431,
+    "page": 11,
+    "infinitive": "synes",
+    "presentPerfect": "har syntes",
+    "pastPerfect": "havde syntes",
+    "imperative": "synes",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/synes#Danish"
+  },
+  {
+    "rank": 432,
+    "page": 11,
+    "infinitive": "synge",
+    "presentPerfect": "har sunget",
+    "pastPerfect": "havde sunget",
+    "imperative": "syng",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/synge#Danish"
+  },
+  {
+    "rank": 433,
+    "page": 11,
+    "infinitive": "synke",
+    "presentPerfect": "er sunket",
+    "pastPerfect": "var sunket",
+    "imperative": "synk",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/synke#Danish"
+  },
+  {
+    "rank": 434,
+    "page": 11,
+    "infinitive": "sælge",
+    "presentPerfect": "har solgt",
+    "pastPerfect": "havde solgt",
+    "imperative": "sælg",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/s%C3%A6lge#Danish"
+  },
+  {
+    "rank": 435,
+    "page": 11,
+    "infinitive": "sænke",
+    "presentPerfect": "har sænket",
+    "pastPerfect": "havde sænket",
+    "imperative": "sænk",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/s%C3%A6nke#Danish"
+  },
+  {
+    "rank": 436,
+    "page": 11,
+    "infinitive": "sætte",
+    "presentPerfect": "har sat",
+    "pastPerfect": "havde sat",
+    "imperative": "sæt",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/s%C3%A6tte#Danish"
+  },
+  {
+    "rank": 437,
+    "page": 11,
+    "infinitive": "søge",
+    "presentPerfect": "har søgt",
+    "pastPerfect": "havde søgt",
+    "imperative": "søg",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/s%C3%B8ge#Danish"
+  },
+  {
+    "rank": 438,
+    "page": 11,
+    "infinitive": "sørge for",
+    "presentPerfect": "har sørget for",
+    "pastPerfect": "havde sørget for",
+    "imperative": "sørg for",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/s%C3%B8rge#Danish"
+  },
+  {
+    "rank": 439,
+    "page": 11,
+    "infinitive": "tabe",
+    "presentPerfect": "har tabt",
+    "pastPerfect": "havde tabt",
+    "imperative": "tab",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/tabe#Danish"
+  },
+  {
+    "rank": 440,
+    "page": 11,
+    "infinitive": "tage",
+    "presentPerfect": "har taget",
+    "pastPerfect": "havde taget",
+    "imperative": "tag",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/tage#Danish"
+  },
+  {
+    "rank": 441,
+    "page": 11,
+    "infinitive": "tage hjem",
+    "presentPerfect": "er taget hjem",
+    "pastPerfect": "var taget hjem",
+    "imperative": "tag hjem",
+    "conjugation": "uv",
+    "meaningReference": "https://ordnet.dk/ddo/ordbog/tage%20hjem"
+  },
+  {
+    "rank": 442,
+    "page": 11,
+    "infinitive": "takke",
+    "presentPerfect": "har takket",
+    "pastPerfect": "havde takket",
+    "imperative": "tak",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/takke#Danish"
+  },
+  {
+    "rank": 443,
+    "page": 11,
+    "infinitive": "tale",
+    "presentPerfect": "har talt",
+    "pastPerfect": "havde talt",
+    "imperative": "tal",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/tale#Danish"
+  },
+  {
+    "rank": 444,
+    "page": 11,
+    "infinitive": "tegne",
+    "presentPerfect": "har tegnet",
+    "pastPerfect": "havde tegnet",
+    "imperative": "tegn",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/tegne#Danish"
+  },
+  {
+    "rank": 445,
+    "page": 11,
+    "infinitive": "tilbringe",
+    "presentPerfect": "har tilbragt",
+    "pastPerfect": "havde tilbragt",
+    "imperative": "tilbring",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/tilbringe#Danish"
+  },
+  {
+    "rank": 446,
+    "page": 11,
+    "infinitive": "tilbyde",
+    "presentPerfect": "har tilbudt",
+    "pastPerfect": "havde tilbudt",
+    "imperative": "tilbyd",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/tilbyde#Danish"
+  },
+  {
+    "rank": 447,
+    "page": 11,
+    "infinitive": "tilføje",
+    "presentPerfect": "har tilføjet",
+    "pastPerfect": "havde tilføjet",
+    "imperative": "tilføj",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/tilf%C3%B8je#Danish"
+  },
+  {
+    "rank": 448,
+    "page": 11,
+    "infinitive": "tilhøre",
+    "presentPerfect": "har tilhørt",
+    "pastPerfect": "havde tilhørt",
+    "imperative": "",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/tilh%C3%B8re#Danish"
+  },
+  {
+    "rank": 449,
+    "page": 11,
+    "infinitive": "tillade",
+    "presentPerfect": "har tilladt",
+    "pastPerfect": "havde tilladt",
+    "imperative": "tillad",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/tillade#Danish"
+  },
+  {
+    "rank": 450,
+    "page": 11,
+    "infinitive": "tjene",
+    "presentPerfect": "har tjent",
+    "pastPerfect": "havde tjent",
+    "imperative": "tjen",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/tjene#Danish"
+  },
+  {
+    "rank": 451,
+    "page": 11,
+    "infinitive": "tro",
+    "presentPerfect": "har troet",
+    "pastPerfect": "havde troet",
+    "imperative": "tro",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/tro#Danish"
+  },
+  {
+    "rank": 452,
+    "page": 11,
+    "infinitive": "true",
+    "presentPerfect": "har truet",
+    "pastPerfect": "havde truet",
+    "imperative": "tru",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/true#Danish"
+  },
+  {
+    "rank": 453,
+    "page": 11,
+    "infinitive": "trykke",
+    "presentPerfect": "har trykket",
+    "pastPerfect": "havde trykket",
+    "imperative": "tryk",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/trykke#Danish"
+  },
+  {
+    "rank": 454,
+    "page": 11,
+    "infinitive": "træde",
+    "presentPerfect": "har trådt",
+    "pastPerfect": "havde trådt",
+    "imperative": "træd",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/tr%C3%A6de#Danish"
+  },
+  {
+    "rank": 455,
+    "page": 11,
+    "infinitive": "træffe",
+    "presentPerfect": "har truffet",
+    "pastPerfect": "havde truffet",
+    "imperative": "træf",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/tr%C3%A6ffe#Danish"
+  },
+  {
+    "rank": 456,
+    "page": 11,
+    "infinitive": "trække",
+    "presentPerfect": "har trukket",
+    "pastPerfect": "havde trukket",
+    "imperative": "træk",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/tr%C3%A6kke#Danish"
+  },
+  {
+    "rank": 457,
+    "page": 11,
+    "infinitive": "trænge",
+    "presentPerfect": "har trængt",
+    "pastPerfect": "havde trængt",
+    "imperative": "træng",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/tr%C3%A6nge#Danish"
+  },
+  {
+    "rank": 458,
+    "page": 11,
+    "infinitive": "trænge ind",
+    "presentPerfect": "er trængt ind",
+    "pastPerfect": "var trængt ind",
+    "imperative": "træng ind",
+    "conjugation": "b2",
+    "meaningReference": "https://ordnet.dk/ddo/ordbog/tr%C3%A6nge%20ind"
+  },
+  {
+    "rank": 459,
+    "page": 11,
+    "infinitive": "turde",
+    "presentPerfect": "har turdet",
+    "pastPerfect": "havde turdet",
+    "imperative": "",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/turde#Danish"
+  },
+  {
+    "rank": 460,
+    "page": 11,
+    "infinitive": "tvinge",
+    "presentPerfect": "har tvunget",
+    "pastPerfect": "havde tvunget",
+    "imperative": "tving",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/tvinge#Danish"
+  },
+  {
+    "rank": 461,
+    "page": 11,
+    "infinitive": "tyde",
+    "presentPerfect": "har tydet",
+    "pastPerfect": "havde tydet",
+    "imperative": "tyd",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/tyde#Danish"
+  },
+  {
+    "rank": 462,
+    "page": 12,
+    "infinitive": "tælle",
+    "presentPerfect": "har talt",
+    "pastPerfect": "havde talt",
+    "imperative": "tæl",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/t%C3%A6lle#Danish"
+  },
+  {
+    "rank": 463,
+    "page": 12,
+    "infinitive": "tænde",
+    "presentPerfect": "har tændt",
+    "pastPerfect": "havde tændt",
+    "imperative": "tænd",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/t%C3%A6nde#Danish"
+  },
+  {
+    "rank": 464,
+    "page": 12,
+    "infinitive": "tænke",
+    "presentPerfect": "har tænkt",
+    "pastPerfect": "havde tænkt",
+    "imperative": "tænk",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/t%C3%A6nke#Danish"
+  },
+  {
+    "rank": 465,
+    "page": 12,
+    "infinitive": "tømme",
+    "presentPerfect": "har tømt",
+    "pastPerfect": "havde tømt",
+    "imperative": "tøm",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/t%C3%B8mme#Danish"
+  },
+  {
+    "rank": 466,
+    "page": 12,
+    "infinitive": "tørre",
+    "presentPerfect": "har tørret",
+    "pastPerfect": "havde tørret",
+    "imperative": "tør",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/t%C3%B8rre#Danish"
+  },
+  {
+    "rank": 467,
+    "page": 12,
+    "infinitive": "tåle",
+    "presentPerfect": "har tålt",
+    "pastPerfect": "havde tålt",
+    "imperative": "tål",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/t%C3%A5le#Danish"
+  },
+  {
+    "rank": 468,
+    "page": 12,
+    "infinitive": "udarbejde",
+    "presentPerfect": "har udarbejdet",
+    "pastPerfect": "havde udarbejdet",
+    "imperative": "udarbejd",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/udarbejde#Danish"
+  },
+  {
+    "rank": 469,
+    "page": 12,
+    "infinitive": "udbrede",
+    "presentPerfect": "har udbredt",
+    "pastPerfect": "havde udbredt",
+    "imperative": "udbred",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/udbrede#Danish"
+  },
+  {
+    "rank": 470,
+    "page": 12,
+    "infinitive": "uddanne",
+    "presentPerfect": "har uddannet",
+    "pastPerfect": "havde uddannet",
+    "imperative": "uddan",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/uddanne#Danish"
+  },
+  {
+    "rank": 471,
+    "page": 12,
+    "infinitive": "udelukke",
+    "presentPerfect": "har udelukket",
+    "pastPerfect": "havde udelukket",
+    "imperative": "udeluk",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/udelukke#Danish"
+  },
+  {
+    "rank": 472,
+    "page": 12,
+    "infinitive": "udføre",
+    "presentPerfect": "har udført",
+    "pastPerfect": "havde udført",
+    "imperative": "udfør",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/udf%C3%B8re#Danish"
+  },
+  {
+    "rank": 473,
+    "page": 12,
+    "infinitive": "udgive",
+    "presentPerfect": "har udgivet",
+    "pastPerfect": "havde udgivet",
+    "imperative": "udgiv",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/udgive#Danish"
+  },
+  {
+    "rank": 474,
+    "page": 12,
+    "infinitive": "udgøre",
+    "presentPerfect": "har udgjort",
+    "pastPerfect": "havde udgjort",
+    "imperative": "udgør",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/udg%C3%B8re#Danish"
+  },
+  {
+    "rank": 475,
+    "page": 12,
+    "infinitive": "udkomme",
+    "presentPerfect": "er udkommet",
+    "pastPerfect": "var udkommet",
+    "imperative": "",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/udkomme#Danish"
+  },
+  {
+    "rank": 476,
+    "page": 12,
+    "infinitive": "udlevere",
+    "presentPerfect": "har udleveret",
+    "pastPerfect": "havde udleveret",
+    "imperative": "udlever",
+    "conjugation": "b1",
+    "meaningReference": "https://ordnet.dk/ddo/ordbog/udlevere"
+  },
+  {
+    "rank": 477,
+    "page": 12,
+    "infinitive": "udløse",
+    "presentPerfect": "har udløst",
+    "pastPerfect": "havde udløst",
+    "imperative": "udløs",
+    "conjugation": "b2",
+    "meaningReference": "https://ordnet.dk/ddo/ordbog/udl%C3%B8se"
+  },
+  {
+    "rank": 478,
+    "page": 12,
+    "infinitive": "udnytte",
+    "presentPerfect": "har udnyttet",
+    "pastPerfect": "havde udnyttet",
+    "imperative": "udnyt",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/udnytte#Danish"
+  },
+  {
+    "rank": 479,
+    "page": 12,
+    "infinitive": "udstyre",
+    "presentPerfect": "har udstyret",
+    "pastPerfect": "havde udstyret",
+    "imperative": "udstyr",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/udstyre#Danish"
+  },
+  {
+    "rank": 480,
+    "page": 12,
+    "infinitive": "udsætte",
+    "presentPerfect": "har udsat",
+    "pastPerfect": "havde udsat",
+    "imperative": "udsæt",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/uds%C3%A6tte#Danish"
+  },
+  {
+    "rank": 481,
+    "page": 12,
+    "infinitive": "udtale",
+    "presentPerfect": "har udtalt",
+    "pastPerfect": "havde udtalt",
+    "imperative": "udtal",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/udtale#Danish"
+  },
+  {
+    "rank": 482,
+    "page": 12,
+    "infinitive": "udtrykke",
+    "presentPerfect": "har udtrykt",
+    "pastPerfect": "havde udtrykt",
+    "imperative": "udtryk",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/udtrykke#Danish"
+  },
+  {
+    "rank": 483,
+    "page": 12,
+    "infinitive": "udvide",
+    "presentPerfect": "har udvidet",
+    "pastPerfect": "havde udvidet",
+    "imperative": "udvid",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/udvide#Danish"
+  },
+  {
+    "rank": 484,
+    "page": 12,
+    "infinitive": "udvikle",
+    "presentPerfect": "har udviklet",
+    "pastPerfect": "havde udviklet",
+    "imperative": "udvikl",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/udvikle#Danish"
+  },
+  {
+    "rank": 485,
+    "page": 12,
+    "infinitive": "underholde",
+    "presentPerfect": "har underholdt",
+    "pastPerfect": "havde underholdt",
+    "imperative": "underhold",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/underholde#Danish"
+  },
+  {
+    "rank": 486,
+    "page": 12,
+    "infinitive": "understrege",
+    "presentPerfect": "har under-streget",
+    "pastPerfect": "havde under-streget",
+    "imperative": "under-streg",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/understrege#Danish"
+  },
+  {
+    "rank": 487,
+    "page": 12,
+    "infinitive": "undersøge",
+    "presentPerfect": "har undersøgt",
+    "pastPerfect": "havde undersøgt",
+    "imperative": "undersøg",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/unders%C3%B8ge#Danish"
+  },
+  {
+    "rank": 488,
+    "page": 12,
+    "infinitive": "undgå",
+    "presentPerfect": "har undgået",
+    "pastPerfect": "havde undgået",
+    "imperative": "undgå",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/undg%C3%A5#Danish"
+  },
+  {
+    "rank": 489,
+    "page": 12,
+    "infinitive": "undre sig",
+    "presentPerfect": "har undret sig",
+    "pastPerfect": "havde undret sig",
+    "imperative": "undr dig",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/undre#Danish"
+  },
+  {
+    "rank": 490,
+    "page": 12,
+    "infinitive": "vaccinere",
+    "presentPerfect": "har vaccineret",
+    "pastPerfect": "havde vaccineret",
+    "imperative": "vacciner",
+    "conjugation": "b1",
+    "meaningReference": "https://ordnet.dk/ddo/ordbog/vaccinere"
+  },
+  {
+    "rank": 491,
+    "page": 12,
+    "infinitive": "vare",
+    "presentPerfect": "har varet",
+    "pastPerfect": "havde varet",
+    "imperative": "var",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/vare#Danish"
+  },
+  {
+    "rank": 492,
+    "page": 12,
+    "infinitive": "variere",
+    "presentPerfect": "har varieret",
+    "pastPerfect": "havde varieret",
+    "imperative": "varier",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/variere#Danish"
+  },
+  {
+    "rank": 493,
+    "page": 12,
+    "infinitive": "vaske",
+    "presentPerfect": "har vasket",
+    "pastPerfect": "havde vasket",
+    "imperative": "vask",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/vaske#Danish"
+  },
+  {
+    "rank": 494,
+    "page": 12,
+    "infinitive": "vedtage",
+    "presentPerfect": "har vedtaget",
+    "pastPerfect": "havde vedtaget",
+    "imperative": "vedtag",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/vedtage#Danish"
+  },
+  {
+    "rank": 495,
+    "page": 12,
+    "infinitive": "veje",
+    "presentPerfect": "har vejet",
+    "pastPerfect": "havde vejet",
+    "imperative": "vej",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/veje#Danish"
+  },
+  {
+    "rank": 496,
+    "page": 12,
+    "infinitive": "vende",
+    "presentPerfect": "har vendt",
+    "pastPerfect": "havde vendt",
+    "imperative": "vend",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/vende#Danish"
+  },
+  {
+    "rank": 497,
+    "page": 12,
+    "infinitive": "vente",
+    "presentPerfect": "har ventet",
+    "pastPerfect": "havde ventet",
+    "imperative": "vent",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/vente#Danish"
+  },
+  {
+    "rank": 498,
+    "page": 12,
+    "infinitive": "vide",
+    "presentPerfect": "har vidst",
+    "pastPerfect": "havde vidst",
+    "imperative": "vid",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/vide#Danish"
+  },
+  {
+    "rank": 499,
+    "page": 12,
+    "infinitive": "ville",
+    "presentPerfect": "har villet",
+    "pastPerfect": "havde villet",
+    "imperative": "vil",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/ville#Danish"
+  },
+  {
+    "rank": 500,
+    "page": 12,
+    "infinitive": "vinde",
+    "presentPerfect": "har vundet",
+    "pastPerfect": "havde vundet",
+    "imperative": "vind",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/vinde#Danish"
+  },
+  {
+    "rank": 501,
+    "page": 12,
+    "infinitive": "virke",
+    "presentPerfect": "har virket",
+    "pastPerfect": "havde virket",
+    "imperative": "virk",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/virke#Danish"
+  },
+  {
+    "rank": 502,
+    "page": 12,
+    "infinitive": "vise",
+    "presentPerfect": "har vist",
+    "pastPerfect": "havde vist",
+    "imperative": "vis",
+    "conjugation": "b2",
+    "meaningReference": "https://en.wiktionary.org/wiki/vise#Danish"
+  },
+  {
+    "rank": 503,
+    "page": 12,
+    "infinitive": "vokse",
+    "presentPerfect": "er vokset",
+    "pastPerfect": "var vokset",
+    "imperative": "voks",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/vokse#Danish"
+  },
+  {
+    "rank": 504,
+    "page": 12,
+    "infinitive": "vurdere",
+    "presentPerfect": "har vurderet",
+    "pastPerfect": "havde vurderet",
+    "imperative": "vurder",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/vurdere#Danish"
+  },
+  {
+    "rank": 505,
+    "page": 13,
+    "infinitive": "vække",
+    "presentPerfect": "har vækket",
+    "pastPerfect": "havde vækket",
+    "imperative": "væk",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/v%C3%A6kke#Danish"
+  },
+  {
+    "rank": 506,
+    "page": 13,
+    "infinitive": "vælge",
+    "presentPerfect": "har valgt",
+    "pastPerfect": "havde valgt",
+    "imperative": "vælg",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/v%C3%A6lge#Danish"
+  },
+  {
+    "rank": 507,
+    "page": 13,
+    "infinitive": "vælte",
+    "presentPerfect": "har væltet",
+    "pastPerfect": "havde væltet",
+    "imperative": "vælt",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/v%C3%A6lte#Danish"
+  },
+  {
+    "rank": 508,
+    "page": 13,
+    "infinitive": "være",
+    "presentPerfect": "har været",
+    "pastPerfect": "havde været",
+    "imperative": "vær",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/v%C3%A6re#Danish"
+  },
+  {
+    "rank": 509,
+    "page": 13,
+    "infinitive": "vågne",
+    "presentPerfect": "er vågnet",
+    "pastPerfect": "var vågnet",
+    "imperative": "vågn",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/v%C3%A5gne#Danish"
+  },
+  {
+    "rank": 510,
+    "page": 13,
+    "infinitive": "yde",
+    "presentPerfect": "har ydet",
+    "pastPerfect": "havde ydet",
+    "imperative": "yd",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/yde#Danish"
+  },
+  {
+    "rank": 511,
+    "page": 13,
+    "infinitive": "ændre",
+    "presentPerfect": "har ændret",
+    "pastPerfect": "havde ændret",
+    "imperative": "ændr",
+    "conjugation": "b1",
+    "meaningReference": "https://en.wiktionary.org/wiki/%C3%A6ndre#Danish"
+  },
+  {
+    "rank": 512,
+    "page": 13,
+    "infinitive": "ødelægge",
+    "presentPerfect": "har ødelagt",
+    "pastPerfect": "havde ødelagt",
+    "imperative": "ødelæg",
+    "conjugation": "uv",
+    "meaningReference": "https://en.wiktionary.org/wiki/%C3%B8del%C3%A6gge#Danish"
+  },
+  {
+    "rank": 513,
+    "page": 13,
+    "infinitive": "øge",
+    "presentPerfect": "har øget",
+    "pastPerfect": "havde øget",
+    "imperative": "øg",
+    "conjugation": "",
+    "meaningReference": "https://en.wiktionary.org/wiki/%C3%B8ge#Danish"
+  },
+  {
+    "rank": 514,
+    "page": 13,
+    "infinitive": "ønske",
+    "presentPerfect": "har ønsket",
+    "pastPerfect": "havde ønsket",
+    "imperative": "ønsk",
+    "conjugation": "",
+    "meaningReference": "https://en.wiktionary.org/wiki/%C3%B8nske#Danish"
+  },
+  {
+    "rank": 515,
+    "page": 13,
+    "infinitive": "åbne",
+    "presentPerfect": "har åbnet",
+    "pastPerfect": "havde åbnet",
+    "imperative": "åbn",
+    "conjugation": "",
+    "meaningReference": "https://en.wiktionary.org/wiki/%C3%A5bne#Danish"
+  }
+]

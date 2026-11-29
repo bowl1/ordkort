@@ -15,6 +15,7 @@ public sealed class Card : Entity
     public string MeaningEn { get; set; } = string.Empty;
     public string MeaningZh { get; set; } = string.Empty;
     public string? Example { get; set; }
+    // 沿用既有字段名以兼容 API；本词表存的是 PDF 顺序编号，不是真实词频。
     public int FrequencyRank { get; set; }
     public double EaseFactor { get; private set; }
     public int IntervalDays { get; private set; }
