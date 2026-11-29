@@ -60,7 +60,9 @@ public sealed class CardService(AppDbContext db, TimeProvider timeProvider)
         var card = Card.CreateNew(deckId,
             request.Infinitive!.Trim(), request.Present!.Trim(), request.Past!.Trim(),
             request.PastParticiple!.Trim(), request.MeaningEn!.Trim(), request.MeaningZh!.Trim(),
-            request.FrequencyRank, timeProvider.GetUtcNow(), request.Example?.Trim());
+            request.FrequencyRank, timeProvider.GetUtcNow(), request.Example?.Trim(),
+            request.ExampleZh?.Trim(), request.Usage?.Trim(), request.Pronunciation?.Trim(),
+            request.PronunciationText?.Trim(), request.AudioUrl?.Trim());
         db.Cards.Add(card);
         return await SaveAsync(card, cancellationToken);
     }
@@ -80,6 +82,11 @@ public sealed class CardService(AppDbContext db, TimeProvider timeProvider)
         card.MeaningZh = request.MeaningZh!.Trim();
         card.FrequencyRank = request.FrequencyRank;
         card.Example = request.Example?.Trim();
+        card.ExampleZh = request.ExampleZh?.Trim();
+        card.Usage = request.Usage?.Trim();
+        card.Pronunciation = request.Pronunciation?.Trim();
+        card.PronunciationText = request.PronunciationText?.Trim();
+        card.AudioUrl = request.AudioUrl?.Trim();
         return await SaveAsync(card, cancellationToken);
     }
 
@@ -115,7 +122,8 @@ public sealed class CardService(AppDbContext db, TimeProvider timeProvider)
     private static CardResponse ToResponse(Card card) => new(
         card.Id, card.DeckId, card.Infinitive, card.Present, card.Past, card.PastParticiple,
         card.MeaningEn, card.MeaningZh, card.Example, card.FrequencyRank,
-        card.EaseFactor, card.IntervalDays, card.Repetitions, card.DueAt, card.CreatedAt);
+        card.EaseFactor, card.IntervalDays, card.Repetitions, card.DueAt, card.CreatedAt,
+        card.ExampleZh, card.Usage, card.Pronunciation, card.PronunciationText, card.AudioUrl);
 }
 
 // 服务返回业务结果，由接口层决定 HTTP 状态码，避免服务依赖 HTTP 类型。

@@ -33,7 +33,7 @@ public sealed class DatabaseStartupTests(PostgresFixture postgres) : IClassFixtu
         }
 
         await using var verification = postgres.CreateContext();
-        Assert.Single(await verification.Database.GetAppliedMigrationsAsync());
+        Assert.Equal(new[] { "20261128015731_InitialCreate", "20261129182134_AddLearningContent" }, await verification.Database.GetAppliedMigrationsAsync());
         Assert.Equal(515, await verification.Cards.CountAsync());
     }
 }

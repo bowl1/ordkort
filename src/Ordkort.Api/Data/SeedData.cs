@@ -70,7 +70,9 @@ public sealed class SeedData(AppDbContext db, TimeProvider timeProvider, ILogger
                 // 卡组此时还没有数据库 id。加入导航集合后，EF 会在保存时关联生成的主键。
                 deck.Cards.Add(Card.CreateNew(0,
                     verb.Infinitive!.Trim(), verb.Present!.Trim(), verb.Past!.Trim(),
-                    verb.PastParticiple!.Trim(), verb.En!.Trim(), verb.Zh!.Trim(), verb.Rank, now));
+                    verb.PastParticiple!.Trim(), verb.En!.Trim(), verb.Zh!.Trim(), verb.Rank, now,
+                    verb.Example?.Trim(), verb.ExampleZh?.Trim(), verb.Usage?.Trim(),
+                    verb.Pronunciation?.Trim(), verb.PronunciationText?.Trim(), verb.AudioUrl?.Trim()));
             }
             db.Decks.Add(deck);
         }
@@ -87,5 +89,6 @@ public sealed class SeedData(AppDbContext db, TimeProvider timeProvider, ILogger
         !string.IsNullOrWhiteSpace(verb.En) && !string.IsNullOrWhiteSpace(verb.Zh);
 
     private sealed record SeedVerb(int Rank, string? Infinitive, string? Present, string? Past,
-        string? PastParticiple, string? En, string? Zh);
+        string? PastParticiple, string? En, string? Zh, string? Example = null, string? ExampleZh = null,
+        string? Usage = null, string? Pronunciation = null, string? PronunciationText = null, string? AudioUrl = null);
 }

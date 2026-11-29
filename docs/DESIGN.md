@@ -152,7 +152,12 @@ public class Card : Entity
 | PastParticiple | string | 过去分词，如 gået |
 | MeaningEn | string | 英文意思 |
 | MeaningZh | string | 中文意思 |
-| Example | string? | 例句，可选 |
+| Example | string? | 丹麦语例句，可选 |
+| ExampleZh | string? | 对应例句的中文翻译，可选 |
+| Usage | string? | 常用搭配及中文用法提示，可选 |
+| Pronunciation | string? | 词典音标，可选；保留原词典记音体系 |
+| PronunciationText | string? | 丹麦语朗读文本，可选，不使用音标或及物性标记 |
+| AudioUrl | string? | 词典录音的绝对 HTTPS 链接，可选 |
 | FrequencyRank | int | 词表顺序编号；为兼容既有 API 保留字段名，不代表真实词频 |
 | EaseFactor | double | 难度系数，初始 2.5，最低 1.3 |
 | IntervalDays | int | 当前复习间隔，初始 0 |
@@ -204,10 +209,10 @@ public class Card : Entity
 **词卡接口（T3.1）**
 
 - `GET /api/decks/{deckId}/cards?search=`：返回该组的词卡 DTO 列表，按 id 升序。search 去掉首尾空白后，对不定式及中英文释义做不区分大小写的子串匹配；`%`、`_` 和反斜杠按普通字符处理。空 search 返回全部；无匹配时返回 `[]`；卡组不存在返回 404。
-- POST / PUT 请求字段为 `infinitive`、`present`、`past`、`pastParticiple`、`meaningEn`、`meaningZh`、`frequencyRank` 和可选 `example`。六个文本字段必须含非空白字符，frequencyRank 为正整数。文本保存前去掉首尾空白；example 可省略或为 null。
+- POST / PUT 请求字段为 `infinitive`、`present`、`past`、`pastParticiple`、`meaningEn`、`meaningZh`、`frequencyRank` 和可选 `example`、`exampleZh`、`usage`、`pronunciation`、`pronunciationText`、`audioUrl`。六个文本字段必须含非空白字符，frequencyRank 为正整数。文本保存前去掉首尾空白；学习字段可省略或为 null；audioUrl 非空时必须是绝对 HTTPS URL，否则返回 400。
 - POST 成功返回 201 和新词卡 DTO（不提供 Location，也不新增单卡 GET 路由）。新卡使用 `Card.CreateNew` 设置默认复习状态及 UTC 导入时间。
-- PUT 成功返回 200 和更新后的 DTO，覆盖词汇字段，省略 example 会清空例句；卡组归属、CreatedAt 和四个复习状态字段不变。请求中的额外排程字段不会生效。
-- DTO 字段：`id`、`deckId`、六个词汇文本字段、`example`、`frequencyRank`、`easeFactor`、`intervalDays`、`repetitions`、`dueAt`、`createdAt`；不返回导航属性。
+- PUT 成功返回 200 和更新后的 DTO，覆盖词汇字段，省略任一可选学习字段会清空该字段（PUT 为完整替换）；卡组归属、CreatedAt 和四个复习状态字段不变。请求中的额外排程字段不会生效。
+- DTO 字段：`id`、`deckId`、六个词汇文本字段、`example`、`exampleZh`、`usage`、`pronunciation`、`pronunciationText`、`audioUrl`、`pronunciationLanguage`（固定 `da-DK`）、`frequencyRank`、`easeFactor`、`intervalDays`、`repetitions`、`dueAt`、`createdAt`；不返回导航属性。
 - DELETE 成功返回 204，无响应体，并级联删除复习记录。词卡不存在返回 404。
 - 无效输入返回 400；先校验输入，再查找资源。创建或修改触发同卡组不定式唯一约束时返回 409，其他数据库异常不转换为重复错误。唯一性沿用数据库精确比较（区分大小写），不同卡组允许同词，所有错误使用 ProblemDetails。
 
@@ -314,16 +319,20 @@ public sealed class Sm2Scheduler : IScheduler
 
 词汇表来自用户提供的 `verblist copy.pdf`。标题虽为“500 MOST COMMON VERBS IN DANISH”，实际逐行核对为 **515 个不同词条**，包含短语、反身动词及带及物/不及物标记的条目。完整保留，不截断为 500。来源、提取规则和待校对项见 `docs/VERB_DATA.md`。
 
-`Data/verbs.json` 为 UTF-8 数组，每项包含 `{ rank, infinitive, present, past, pastParticiple, en, zh }`。rank 使用 PDF 顺序 1–515，不冒充词频排名；写入现有 `FrequencyRank` 字段，保留现有 API 和数据库列名。过去分词由现在完成时去除 har/er 助动词获得，原完成时等额外列保存在 `docs/data/verblist-source.json`。英文释义参考词典整理，中文为结合该词义编写的学习释义；PDF 的疑似拼写错误保留原值并记录。
+`Data/verbs.json` 为 UTF-8 数组，每项包含 `{ rank, infinitive, present, past, pastParticiple, en, zh }` 及可选学习字段 `example`、`exampleZh`、`usage`、`pronunciation`、`pronunciationText`、`audioUrl`。rank 使用 PDF 顺序 1–515，不冒充词频排名；写入现有 `FrequencyRank` 字段，保留现有 API 和数据库列名。过去分词由现在完成时去除 har/er 助动词获得，原完成时等额外列保存在 `docs/data/verblist-source.json`。英文释义参考词典整理，中文为结合该词义编写的学习释义；PDF 的疑似拼写错误保留原值并记录。
 
 **导入流程：**
 
 1. 默认启动时先执行迁移，再调用 SeedData 导入；`SeedData:Enabled=false`（环境变量 `SeedData__Enabled=false`）关闭整段启动初始化，供测试自行安排数据库。
-2. 若已有任意卡组，直接跳过导入，不补词、不覆盖内容、不重置复习进度。只有空应用才初始化。
+2. 若已有任意卡组，跳过创建卡组和词卡。只有空应用才初始化；原词形、释义和复习进度保持不变。
 3. 按 rank 升序、每 100 个编号区间建一组：`Common verbs 1–100`、`Common verbs 101–200`……`Common verbs 501–600`，实际数量分别为 100、100、100、100、100、15。
 4. 每条单独校验并反序列化；缺失必填字段、非正 rank、重复 rank、不定式重复或字段类型错误的条目记录警告并跳过，其余有效条目继续。重复不定式按整份输入判重，区分大小写；先出现的有效条目保留。
 5. 所有新卡和卡组共用一次 TimeProvider 的 UTC 时间，新卡 DueAt 等于导入时刻。卡组和词卡通过一次 SaveChangesAsync 原子保存，不留下半批数据或空卡组。
 6. 空数组或全无效数据不创建卡组；整个文件不是合法 JSON 数组或文件缺失时启动失败，不静默用样本替代正式词表。
+
+7. 导入之后调用 LearningContentEnricher，只为 rank 与 infinitive 同时匹配的卡片补全空白学习字段，保留手工内容。已有自定义例句或中文时，不与另一句源例句的对应文本混配。此过程幂等，不修改排程、创建时间或复习记录。迁移仅新增五个可空文本列，原 Example 列继续使用。
+
+**发音：** 所有 515 条提供朗读文本；504 条有词典音标（其中 21 条按组成词列示，词典省略前缀的记法保留并提示），其余 11 条提供已查证词典录音链接。共 24 条有录音链接。音标来源可能采用不同记音体系，不能当作统一标准化的连读音标。前端播放器留到前端任务；可使用 audioUrl 或浏览器 SpeechSynthesis 的可用 da-DK 语音，设备可能没有丹麦语语音。来源逐条记录在 docs/data/pronunciation-sources.json。
 
 **资源与测试：** verbs.json 随构建和发布复制到 Data/，应用读取 ContentRootPath 下的文件，不读取开发者桌面文件。普通 API 测试通过 ApiFactory 关闭启动初始化；独立启动测试显式开启，验证空库迁移、完整数据导入及重复启动幂等性。
 

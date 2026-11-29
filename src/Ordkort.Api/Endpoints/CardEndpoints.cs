@@ -97,7 +97,9 @@ public static class CardEndpoints
         !string.IsNullOrWhiteSpace(request.Past) &&
         !string.IsNullOrWhiteSpace(request.PastParticiple) &&
         !string.IsNullOrWhiteSpace(request.MeaningEn) &&
-        !string.IsNullOrWhiteSpace(request.MeaningZh) && request.FrequencyRank > 0;
+        !string.IsNullOrWhiteSpace(request.MeaningZh) && request.FrequencyRank > 0 &&
+        (string.IsNullOrWhiteSpace(request.AudioUrl) ||
+            Uri.TryCreate(request.AudioUrl.Trim(), UriKind.Absolute, out var audioUri) && audioUri.Scheme == Uri.UriSchemeHttps);
 
     // 服务返回业务状态，不依赖 HTTP；这里统一转换，避免创建和修改重复处理。
     // successStatus 区分创建的 201 与更新的 200，resource 用于说明哪个资源不存在。
@@ -120,5 +122,5 @@ public static class CardEndpoints
     // 校验失败就立即返回 400，不调用服务写入数据。
     private static IResult InvalidInput() => Results.Problem(
         statusCode: StatusCodes.Status400BadRequest, title: "Invalid card",
-        detail: "Verb forms and both meanings must be non-empty; frequencyRank must be positive.");
+        detail: "Verb forms and both meanings must be non-empty; frequencyRank must be positive; audioUrl must use HTTPS when provided.");
 }

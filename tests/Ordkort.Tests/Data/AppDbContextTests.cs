@@ -18,7 +18,7 @@ public sealed class AppDbContextTests(PostgresFixture fixture)
     {
         await using var db = fixture.CreateContext();
 
-        Assert.Single(await db.Database.GetAppliedMigrationsAsync());
+        Assert.Equal(new[] { "20261128015731_InitialCreate", "20261129182134_AddLearningContent" }, await db.Database.GetAppliedMigrationsAsync());
         Assert.Empty(await db.Database.GetPendingMigrationsAsync());
         Assert.Empty(await db.Decks.ToListAsync());
         Assert.Empty(await db.Cards.ToListAsync());

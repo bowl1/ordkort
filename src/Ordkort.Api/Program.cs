@@ -14,6 +14,7 @@ builder.Services.AddScoped<DeckService>();
 builder.Services.AddScoped<CardService>();
 builder.Services.AddScoped<ReviewService>();
 builder.Services.AddScoped<SeedData>();
+builder.Services.AddScoped<LearningContentEnricher>();
 // 排程器没有可变状态，整个应用可共享一个实例；服务通过 IScheduler 使用它。
 builder.Services.AddSingleton<IScheduler, Sm2Scheduler>();
 builder.Services.AddSingleton(TimeProvider.System);
@@ -32,6 +33,9 @@ if (app.Configuration.GetValue("SeedData:Enabled", true))
     await db.Database.MigrateAsync(cancellationToken);
     await using var data = File.OpenRead(Path.Combine(app.Environment.ContentRootPath, "Data", "verbs.json"));
     await scope.ServiceProvider.GetRequiredService<SeedData>().ImportAsync(data, cancellationToken);
+    // 已有卡组不重新导入词卡，但允许为匹配词条补上空白学习提示。
+    data.Position = 0;
+    await scope.ServiceProvider.GetRequiredService<LearningContentEnricher>().EnrichAsync(data, cancellationToken);
 }
 
 app.UseStatusCodePages();

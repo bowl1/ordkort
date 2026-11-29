@@ -30,6 +30,9 @@ namespace Ordkort.Api.Data.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("AudioUrl")
+                        .HasColumnType("text");
+
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
@@ -43,6 +46,9 @@ namespace Ordkort.Api.Data.Migrations
                         .HasColumnType("double precision");
 
                     b.Property<string>("Example")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ExampleZh")
                         .HasColumnType("text");
 
                     b.Property<int>("FrequencyRank")
@@ -75,8 +81,17 @@ namespace Ordkort.Api.Data.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<string>("Pronunciation")
+                        .HasColumnType("text");
+
+                    b.Property<string>("PronunciationText")
+                        .HasColumnType("text");
+
                     b.Property<int>("Repetitions")
                         .HasColumnType("integer");
+
+                    b.Property<string>("Usage")
+                        .HasColumnType("text");
 
                     b.HasKey("Id");
 

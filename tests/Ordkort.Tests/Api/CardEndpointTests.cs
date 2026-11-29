@@ -264,6 +264,61 @@ public sealed class CardEndpointTests(PostgresFixture postgres)
         await AssertProblemAsync(repeated, HttpStatusCode.NotFound);
     }
 
+    [Fact]
+    public async Task Card_LearningContent_RoundTripsThroughCreateListDueAndUpdate()
+    {
+        var deckId = await CreateDeckAsync();
+        var body = ValidRequest();
+        body["example"] = "Jeg går hjem nu.";
+        body["exampleZh"] = "我现在回家。";
+        body["usage"] = "gå hjem：回家。";
+        body["pronunciation"] = "[ˈɡ̊ɔˀ]";
+        body["pronunciationText"] = "gå";
+        body["audioUrl"] = "https://static.ordnet.dk/example.mp3";
+        using var created = await client.PostAsJsonAsync($"/api/decks/{deckId}/cards", body);
+        Assert.Equal(HttpStatusCode.Created, created.StatusCode);
+        var card = await created.Content.ReadFromJsonAsync<JsonElement>();
+        var id = card.GetProperty("id").GetInt32();
+        AssertLearningFields(card);
+        AssertLearningFields((await GetCardsAsync(deckId))[0]);
+        using var due = await client.GetAsync($"/api/decks/{deckId}/due");
+        Assert.Equal(HttpStatusCode.OK, due.StatusCode);
+        AssertLearningFields((await due.Content.ReadFromJsonAsync<JsonElement>())[0]);
+
+        body["exampleZh"] = "我这就回家。";
+        using var updated = await client.PutAsJsonAsync($"/api/cards/{id}", body);
+        Assert.Equal(HttpStatusCode.OK, updated.StatusCode);
+        var saved = (await GetCardsAsync(deckId))[0];
+        Assert.Equal("我这就回家。", saved.GetProperty("exampleZh").GetString());
+        Assert.Equal(0, saved.GetProperty("repetitions").GetInt32());
+    }
+
+    [Theory]
+    [InlineData("javascript:alert(1)")]
+    [InlineData("http://example.com/audio.mp3")]
+    [InlineData("not-a-url")]
+    public async Task CreateCard_InvalidAudioUrl_ReturnsBadRequest(string audioUrl)
+    {
+        var deckId = await CreateDeckAsync();
+        var body = ValidRequest();
+        body["audioUrl"] = audioUrl;
+
+        using var response = await client.PostAsJsonAsync($"/api/decks/{deckId}/cards", body);
+
+        await AssertProblemAsync(response, HttpStatusCode.BadRequest);
+    }
+
+    private static void AssertLearningFields(JsonElement card)
+    {
+        Assert.Equal("Jeg går hjem nu.", card.GetProperty("example").GetString());
+        Assert.Equal("我现在回家。", card.GetProperty("exampleZh").GetString());
+        Assert.Equal("gå hjem：回家。", card.GetProperty("usage").GetString());
+        Assert.Equal("[ˈɡ̊ɔˀ]", card.GetProperty("pronunciation").GetString());
+        Assert.Equal("gå", card.GetProperty("pronunciationText").GetString());
+        Assert.Equal("da-DK", card.GetProperty("pronunciationLanguage").GetString());
+        Assert.Equal("https://static.ordnet.dk/example.mp3", card.GetProperty("audioUrl").GetString());
+    }
+
     private async Task<int> CreateDeckAsync()
     {
         using var response = await client.PostAsJsonAsync("/api/decks", new { name = "Verbs" });
