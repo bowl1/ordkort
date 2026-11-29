@@ -60,7 +60,8 @@ Tick the box when the task is merged.
   - `GET /api/decks/{deckId}/due?limit=20` — cards with `DueAt <= now`, oldest first.
   - **Tests first (FakeTimeProvider):** returns only due cards; ordered by `DueAt`; respects `limit`; a card becomes due after time is advanced.
 
-- [ ] **T3.3 Submit a review**
+- [x] **T3.3 Submit a review**
+  - **Status:** squash-merged into local `main` from `feat/t3.3-submit-review`; tests first failed to compile because ReviewService did not exist. All 100 tests now pass against PostgreSQL; Release build: zero warnings. Covers four valid ratings, invalid/malformed requests, missing cards, review logs, due-list progression, IScheduler delegation, one save, and rollback on log failure.
   - `POST /api/cards/{id}/review` with `{ "quality": 4 }`. `ReviewService` loads the card, calls `IScheduler`, calls `card.ApplySchedule`, writes a `ReviewLog`, saves once.
   - **Tests first:** valid review → 200 with new interval and due date; `ReviewLog` row written with `IntervalAfter`/`EaseAfter`; quality 2 or 6 → 400; unknown card → 404; after a "Good" the card is no longer in the due list.
 

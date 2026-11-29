@@ -218,6 +218,14 @@ public class Card : Entity
 - limit 省略时为 20，必须是正的 32 位整数；无效值返回 400 ProblemDetails。先校验参数，再查找卡组。
 - 卡组不存在返回 404 ProblemDetails；卡组为空或暂时没有到期词卡返回 200 和 `[]`。本接口只查询，不改变排程状态。
 
+**提交复习（T3.3）**
+
+- `POST /api/cards/{id}/review` 接收整数 quality，仅允许 1、3、4、5。接口先校验评分，再转为 ReviewQuality；缺失、无效评分或无法解析的 JSON 返回 400 ProblemDetails。词卡不存在返回 404 ProblemDetails。
+- 成功返回 200 和 ReviewResponse：`cardId`、`repetitions`、`intervalDays`、`easeFactor`、`dueAt`。响应不包含 EF 实体或导航属性。
+- ReviewService 依赖 AppDbContext、IScheduler 和 TimeProvider。读取词卡后，将当前状态快照交给排程器，调用 ApplySchedule，新增 ReviewLog，再调用一次 SaveChangesAsync；数据库操作传递 CancellationToken。
+- 本次复习只读取一次 UTC 时间；日志的 ReviewedAt / CreatedAt 使用该时间，Quality 保存对应整数，IntervalAfter / EaseAfter 保存排程后的结果。
+- 词卡更新与日志插入在同一次保存的数据库事务中提交；任意一项失败则两项都回滚。缺失词卡不调用排程器，也不保存。
+
 **提交复习：请求**
 
 ```json
