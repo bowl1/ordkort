@@ -94,7 +94,7 @@ Ordkort/
 - App 使用 useState 管理卡组、加载状态和错误，useEffect 发起请求。组件卸载或重新请求时取消旧请求，避免旧结果覆盖当前页面。HTTP 非成功状态和网络错误均显示可重试提示。
 - 列表展示名称、description（缺省时显示固定词表说明）和 dueCount；顶部汇总当前列表的卡组数与待复习数。不硬编码卡组数量，不计算尚未提供的词卡总数，不提供新增、编辑或删除按钮。
 - 提供加载中、空列表、失败重试状态；桌面两列、窄屏一列，标题和状态具有语义标签。卡组列表通过“开始复习 / 查看复习”按钮进入 T5.2 的复习页。
-- Vite 开发服务器固定 `localhost:5173` 并启用 strictPort，端口被占用时不静默换端口。后端只在 Development 启用 CORS 策略，精确允许 `http://localhost:5173`、GET/POST 和 Content-Type，不允许跨域凭据；Production 不发送此策略的允许头。没有更改业务 API 或数据库模型。
+- Vite 开发服务器固定 `localhost:5173` 并启用 strictPort，端口被占用时不静默换端口。后端只在 Development 启用 CORS 策略，精确允许 `http://localhost:5173` 和 `http://127.0.0.1:5173` 两个来源、GET/POST 和 Content-Type，不允许跨域凭据；Production 不发送此策略的允许头。没有更改业务 API 或数据库模型。
 - 使用官方 React/TypeScript 模板的基础依赖和 Oxlint；不添加前端测试框架、路由或状态管理库。验证命令为 npm run build / npm run lint；CORS 使用 WebApplicationFactory 测试允许来源、其他来源和生产环境，以及 GET/JSON POST 预检。
 
 
@@ -109,6 +109,8 @@ Ordkort/
 - 每批结束会重新读取到期卡，只有后端返回空列表才显示“All caught up”；不是取满 20 张后就假定整组完成。本轮已复习数是当前页面成功提交次数，重新同步无法确认的提交不计入此本地数字，数据库统计仍以日志为准。
 - 提供加载、加载失败重试、保存状态、保存结果未确认提示和完成页；窄屏评分按钮为两列。前端 build / lint 与后端回归测试是自动验证；实际翻面、快捷键、错误重试和手机布局仍需浏览器检查。
 
+
+**本机来源修复（T5.3a）：** 浏览器把 localhost 与 127.0.0.1 视为不同来源，开发 CORS 明确列出两者的 HTTP 5173 入口。响应按请求来源返回对应 Access-Control-Allow-Origin；其他端口、HTTPS、外部域名及 Production 均不放行，不允许跨域凭据。新增 GET / OPTIONS 测试先确认缺失响应头，再更新允许列表并重建 API；业务 API 与数据模型不变。
 
 **词卡列表、统计与英文界面（T5.3）：**
 

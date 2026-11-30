@@ -48,7 +48,7 @@ For first setup, copy `.env.example` to `.env` and replace the password. Keep yo
 docker compose up -d --build --wait
 ```
 
-- App: http://localhost:5173
+- App: http://localhost:5173 (also http://127.0.0.1:5173)
 - API documentation: http://localhost:5051/scalar
 - PostgreSQL on the host: `127.0.0.1:5433`
 

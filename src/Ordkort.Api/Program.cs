@@ -31,7 +31,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 // 开发前端与 API 端口不同，只允许指定来源跨域读取和提交复习。
 // CORS 是 ASP.NET Core 内置功能，不需要新增 NuGet 包。
 builder.Services.AddCors(options => options.AddPolicy("ViteDevelopment", policy =>
-    policy.WithOrigins("http://localhost:5173")
+    // 浏览器将 localhost 和 127.0.0.1 视为不同来源，两个本机入口都明确列出。
+    policy.WithOrigins("http://localhost:5173", "http://127.0.0.1:5173")
         .WithMethods("GET", "POST")
         .WithHeaders("Content-Type")));
 

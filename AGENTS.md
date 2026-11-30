@@ -100,7 +100,7 @@ cd frontend && npm install && npm run dev
 - Never commit secrets. `.env` is in `.gitignore`; only `.env.example` with placeholder values is committed.
 - Frontend reads the API base URL from `VITE_API_URL` (default `http://localhost:5000`).
 - Compose serves the frontend at `http://localhost:5173` and API at `http://localhost:5051`; the container connection uses `postgres:5432`. See README for manual source-development connection setup.
-- CORS: allow the Vite dev origin `http://localhost:5173` in Development only.
+- CORS: allow only `http://localhost:5173` and `http://127.0.0.1:5173` in Development. Other ports/schemes/origins and Production remain disallowed.
 
 ## Object-oriented design (keep to this)
 

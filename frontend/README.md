@@ -10,7 +10,7 @@ React + Vite + TypeScript。显示固定卡组和待复习数量，点击 Review
 docker compose up -d --build --wait
 ```
 
-打开 http://localhost:5173，无需分别启动前后端。镜像先用 Node 构建，再用 Nginx 提供静态文件；浏览器 API 地址在构建时设为 http://localhost:5051，修改前端源文件后需重新 build。
+打开 http://localhost:5173 或 http://127.0.0.1:5173，无需分别启动前后端。镜像先用 Node 构建，再用 Nginx 提供静态文件；浏览器 API 地址在构建时设为 http://localhost:5051，修改前端源文件后需重新 build。
 
 Docker 构建不会复制本机 `.env`、node_modules 或 dist；前端只使用公开的构建参数，不接触数据库密码。Vite 开发服务器不是这个运行方式的一部分。
 
@@ -52,7 +52,7 @@ dotnet run --project src/Ordkort.Api -- --urls http://localhost:5051
 VITE_API_URL=http://localhost:5051 npm run dev
 ```
 
-后端仅在 Development 允许来源 http://localhost:5173，支持 GET 和复习用的 JSON POST，不开放其他来源或携带凭据的跨域请求。
+后端仅在 Development 允许来源 http://localhost:5173 和 http://127.0.0.1:5173，支持 GET 和复习用的 JSON POST，不开放其他来源或携带凭据的跨域请求。
 
 ## 主要文件
 

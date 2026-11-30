@@ -115,6 +115,12 @@ Frontend has no test framework yet (do not add one without asking). Check each t
   - **Status:** implemented on `feat/t5.3-cards-stats-english` (not merged). All frontend UI copy/metadata is English; Danish and Chinese learning data and Chinese code comments are retained. Frontend build/lint and zero-warning Release backend build pass; all 120 backend tests pass. Actual frontend API-module smoke check covered Danish/English/Chinese searches, literal wildcards, no matches, deck isolation, statistics, HTTP errors and cancellation without writing learning data.
   - CardList has submitted-query search, Clear, count/empty/error states and native details; StatsScreen shows four server statistics and refresh. No new packages or API/model changes. Frontend Docker image rebuilt/deployed; served English HTML/bundle and Compose connectivity verified. Browser host is unavailable: interaction/mobile/error-retry checks remain pending, so the task stays unchecked.
 
+- [x] **T5.3a Loopback CORS fix**
+  - **Status:** completed on `fix/t5.3a-loopback-cors` (not merged). New IP-origin GET/preflight cases first failed (3 failed, 10 passed). All 126 tests now pass; Release build has zero warnings/errors. API image rebuilt/replaced and healthy; real GET and JSON POST preflight responses return the matching allow-origin for both loopback names. Other origins remain denied. Verification used only GET/OPTIONS, without submitting reviews or resetting data.
+  - Allow both explicit HTTP 5173 origins (localhost and 127.0.0.1) in Development; preserve other restrictions.
+  - **Tests first:** GET and GET/JSON POST preflight for the IP origin fail before implementation; other ports/schemes and Production remain denied.
+  - Update configuration notes and Compose smoke check; rebuild only API, then verify real response headers without submitting reviews.
+
 ## Milestone 6 — Ship it
 
 - [x] **T6.1a Local Compose startup**

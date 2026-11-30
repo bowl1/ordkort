@@ -39,8 +39,19 @@ const bundle = await fetch(new URL(asset[1], frontendUrl))
 assert.equal(bundle.status, 200)
 assert.ok((await bundle.text()).includes(apiUrl), 'Frontend API address is incorrect')
 
-const cors = await fetch(`${apiUrl}/api/decks`, { headers: { Origin: frontendUrl } })
-assert.equal(cors.headers.get('access-control-allow-origin'), frontendUrl)
+// 两个本机入口都是实际用户会打开的来源，GET 和 JSON POST 预检都应放行。
+for (const origin of [frontendUrl, 'http://127.0.0.1:5173']) {
+  const cors = await fetch(`${apiUrl}/api/decks`, { headers: { Origin: origin } })
+  assert.equal(cors.status, 200)
+  assert.equal(cors.headers.get('access-control-allow-origin'), origin)
+  const preflight = await fetch(`${apiUrl}/api/cards/1/review`, {
+    method: 'OPTIONS',
+    headers: { Origin: origin, 'Access-Control-Request-Method': 'POST', 'Access-Control-Request-Headers': 'content-type' },
+  })
+  assert.equal(preflight.status, 204)
+  assert.equal(preflight.headers.get('access-control-allow-origin'), origin)
+  assert.ok(preflight.headers.get('access-control-allow-methods').includes('POST'))
+}
 // 容器之间使用服务名，而不是把容器内 localhost 误当作另一个容器。
 execFileSync('docker', ['compose', 'exec', '-T', 'frontend', 'wget', '-q', '-O', '/dev/null', 'http://api:8080/health'])
 console.log('Compose check passed: all three services, built frontend, API, database, vocabulary and CORS are connected.')
