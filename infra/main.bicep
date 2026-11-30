@@ -22,7 +22,7 @@ param postgresSku string = 'Standard_B1ms'
 
 @description('数据库管理员密码；使用环境变量或部署提示传入，禁止提交实际密码。')
 // 安全参数避免密码作为普通参数显示；不等于自动创建 Key Vault。
-// 安全参数也不能硬编码进仓库，应用最终仍需从 App Service 设置中读取它。
+// 安全参数也不能硬编码进仓库；连接字符串会写入下方显式声明的 Key Vault。
 @secure()
 @minLength(12)
 @maxLength(128)
@@ -116,6 +116,10 @@ resource app 'Microsoft.Web/sites@2024-11-01' = {
   name: '${namePrefix}-app-${suffix}'
   location: location
   kind: 'app,linux'
+  // 系统分配托管身份是网站在 Azure 中的身份，无需在代码里保存登录凭据。
+  identity: {
+    type: 'SystemAssigned'
+  }
   properties: {
     // .id 是资源完整标识；引用 plan.id 也让 Azure 自动等待 Plan 创建完成。
     serverFarmId: plan.id
@@ -139,23 +143,71 @@ resource app 'Microsoft.Web/sites@2024-11-01' = {
   }
 }
 
-// 环境变量名称与 .NET GetConnectionString("Default") 对应。
-// 密码用连接字符串的双引号规则转义，支持分号和引号等字符。
-// appsettings 是 App Service 的环境配置，不是修改仓库中的 appsettings.json。
+// Key Vault 独立保存秘密；固定前缀加稳定后缀，保持名称在 24 字符限制内。
+resource vault 'Microsoft.KeyVault/vaults@2025-05-01' = {
+  name: 'ordkortkv-${suffix}'
+  location: location
+  properties: {
+    tenantId: tenant().tenantId
+    sku: {
+      family: 'A'
+      name: 'standard'
+    }
+    // 使用 Azure RBAC 角色授权，不使用旧式 accessPolicies。
+    enableRbacAuthorization: true
+    accessPolicies: []
+    enableSoftDelete: true
+    enablePurgeProtection: true
+    softDeleteRetentionInDays: 7
+    // 使用公开的 HTTPS 端点，但读取秘密仍必须通过身份和权限检查。
+    // Key Vault 引用的请求来源不能简单套用数据库的出口 IP 白名单。
+    publicNetworkAccess: 'Enabled'
+    networkAcls: {
+      defaultAction: 'Allow'
+      bypass: 'None'
+    }
+  }
+}
+
+// 整条连接字符串作为一个秘密保存；双引号转义保留密码中的特殊字符。
+resource connectionSecret 'Microsoft.KeyVault/vaults/secrets@2025-05-01' = {
+  parent: vault
+  name: 'database-connection'
+  properties: {
+    value: 'Host=${postgres.properties.fullyQualifiedDomainName};Port=5432;Database=${databaseName};Username=${postgresAdmin};Password="${replace(postgresPassword, '"', '""')}";SSL Mode=VerifyFull'
+  }
+}
+
+// Secrets User 是内置只读角色；网站不能用它写秘密或管理保管库。
+var secretsUserRoleId = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '4633458b-17de-408a-b874-0445c86b69e6')
+resource secretReader 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  scope: vault
+  // GUID 根据保管库、网站资源和角色生成，重复部署使用同一个授权资源。
+  name: guid(vault.id, app.id, secretsUserRoleId)
+  properties: {
+    principalId: app.identity.principalId
+    principalType: 'ServicePrincipal'
+    roleDefinitionId: secretsUserRoleId
+  }
+}
+
+// App Service 保存引用，由平台用网站身份读取秘密并注入进程环境。
+// C# 仍使用 GetConnectionString("Default")，不需要新增 Key Vault SDK。
 resource settings 'Microsoft.Web/sites/config@2024-11-01' = {
   parent: app
   name: 'appsettings'
   properties: {
     // Production 关闭本项目的开发 CORS、Scalar 和 OpenAPI 文档入口。
     ASPNETCORE_ENVIRONMENT: 'Production'
-    // 双下划线映射为 .NET 配置的冒号，即 ConnectionStrings:Default。
-    // 使用云端数据库域名；VerifyFull 同时验证 TLS 证书和主机名。
-    ConnectionStrings__Default: 'Host=${postgres.properties.fullyQualifiedDomainName};Port=5432;Database=${databaseName};Username=${postgresAdmin};Password="${replace(postgresPassword, '"', '""')}";SSL Mode=VerifyFull'
+    // 双下划线对应 ConnectionStrings:Default；这里不再保存实际密码。
+    // 不固定秘密版本，允许平台后续刷新到最新版本；这不是自动轮换数据库密码。
+    ConnectionStrings__Default: '@Microsoft.KeyVault(SecretUri=${vault.properties.vaultUri}secrets/${connectionSecret.name})'
     // 本地已经构建好前后端，Azure 接收 ZIP 后不再重新构建源码。
     SCM_DO_BUILD_DURING_DEPLOYMENT: 'false'
   }
-  // 显式等待空数据库创建后再配置连接；只控制资源配置顺序，不代表应用已上线。
-  dependsOn: [database]
+  // 等数据库和读取授权创建后再设置引用；秘密依赖由上面的资源引用自动推导。
+  // RBAC 传播仍可能延迟，真实部署后需要验证引用解析成功。
+  dependsOn: [database, secretReader]
 }
 
 // 出口地址需等应用创建后才能获取，子部署负责按地址数量生成规则。
@@ -177,3 +229,4 @@ output appName string = app.name
 output appUrl string = 'https://${app.properties.defaultHostName}'
 output postgresServerName string = postgres.name
 output databaseHost string = postgres.properties.fullyQualifiedDomainName
+output keyVaultName string = vault.name

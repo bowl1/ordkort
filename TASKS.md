@@ -147,6 +147,12 @@ Frontend has no test framework yet (do not add one without asking). Check each t
   - Comments only in all three Bicep/parameter files; no new tests or deployment changes.
   - **Status:** completed on `feat/t6.1d-bicep-comments` (not merged). Source code excluding comments is unchanged, and compiled ARM JSON (including nested module) matches exactly. Bicep compilation and infrastructure checks pass; Release build has zero warnings/errors; all 134 tests pass. No cloud deployment performed.
 
+- [x] **T6.1e Key Vault connection secret**
+  - Add Key Vault with RBAC/soft delete/purge protection; use App Service system-assigned identity and Secrets User role.
+  - Move the connection string to a secret and keep only a Key Vault reference in application settings; preserve C# configuration and TLS.
+  - **Tests first:** added checks fail on the original direct connection string; verify secure input, vault, identity, read-only role/scope, secret/reference and deployment dependencies. Existing 134 tests pass before implementation.
+  - **Status:** completed on `feat/t6.1e-key-vault` (not merged). Bicep compilation and secret/reference/identity/RBAC/dependency checks pass without compiler warnings. Release build: zero warnings/errors; all 134 application tests pass. No packages, API/model changes, cloud login or resource deployment. Live reference resolution and RBAC propagation remain deployment checks; F1 changes remain separate.
+
 - [ ] **T6.2 README** — screenshots or GIF, architecture diagram, how to run, what I learned, SM-2 explanation.
   - **Status:** README text updated on `feat/t6.2-readme` (not merged): current features/scope, Docker first setup without relying on .env.example, operations, Mermaid architecture, repository guide, API table, SM-2 rules/example, checks, common problems, learning focus and vocabulary provenance. Local links, data counts and the worked example verified; Compose read-only integration passes. Release build: zero warnings/errors; all 126 existing tests pass.
   - Real screenshots and browser/mobile checks remain pending: browser access host is unavailable. No simulated screenshot or empty image link added. Task remains unchecked until screenshot work is completed. Documentation-only; no new behavior tests or application changes.

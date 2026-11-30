@@ -32,7 +32,30 @@ try {
   assert.equal(app.properties.siteConfig.minTlsVersion, '1.2')
   const settings = resource('Microsoft.Web/sites/config').properties
   assert.equal(settings.ASPNETCORE_ENVIRONMENT, 'Production')
-  assert.match(settings.ConnectionStrings__Default, /SSL Mode=VerifyFull/)
+  // 应用只保存 Key Vault 引用；实际连接信息必须在秘密中。
+  assert.match(settings.ConnectionStrings__Default, /@Microsoft\.KeyVault\(SecretUri=/)
+  assert.doesNotMatch(settings.ConnectionStrings__Default, /Password=|postgresPassword|Host=/)
+  assert.equal(app.identity.type, 'SystemAssigned')
+  const vault = resource('Microsoft.KeyVault/vaults')
+  assert.equal(vault.properties.enableRbacAuthorization, true)
+  assert.equal(vault.properties.enableSoftDelete, true)
+  assert.equal(vault.properties.enablePurgeProtection, true)
+  const secret = resource('Microsoft.KeyVault/vaults/secrets')
+  assert.match(secret.properties.value, /SSL Mode=VerifyFull/)
+  assert.match(secret.properties.value, /postgresPassword/)
+  const reader = resource('Microsoft.Authorization/roleAssignments')
+  // 内置 Secrets User 只读秘密，不授予写秘密或管理保管库的权限。
+  // ARM 编译器可以把角色 ID 提取为变量，沿引用检查实际角色值。
+  const roleVariable = /^\[variables\('([^']+)'\)\]$/.exec(reader.properties.roleDefinitionId)
+  const roleDefinition = roleVariable ? template.variables[roleVariable[1]] : reader.properties.roleDefinitionId
+  assert.match(roleDefinition, /4633458b-17de-408a-b874-0445c86b69e6/)
+  assert.match(reader.properties.principalId, /Microsoft.Web\/sites.*identity.principalId/)
+  assert.equal(reader.properties.principalType, 'ServicePrincipal')
+  assert.match(reader.scope, /Microsoft.KeyVault\/vaults/)
+  const settingsResource = resource('Microsoft.Web/sites/config')
+  assert.match(JSON.stringify(settingsResource.dependsOn), /Microsoft.Authorization\/roleAssignments/)
+  assert.match(JSON.stringify(settingsResource.dependsOn), /Microsoft.KeyVault\/vaults\/secrets/)
+
   assert.equal(resource('Microsoft.Web/serverfarms').properties.reserved, true)
   assert.equal(resource('Microsoft.DBforPostgreSQL/flexibleServers').properties.version, '17')
   resource('Microsoft.DBforPostgreSQL/flexibleServers/databases')
