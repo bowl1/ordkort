@@ -131,6 +131,8 @@ Frontend has no test framework yet (do not add one without asking). Check each t
 
 - [ ] **T6.1 Docker and deployment (optional)** — Dockerfile for the API; deploy to Azure Container Apps with a managed PostgreSQL; secrets via environment variables.
 - [ ] **T6.2 README** — screenshots or GIF, architecture diagram, how to run, what I learned, SM-2 explanation.
+  - **Status:** README text updated on `feat/t6.2-readme` (not merged): current features/scope, Docker first setup without relying on .env.example, operations, Mermaid architecture, repository guide, API table, SM-2 rules/example, checks, common problems, learning focus and vocabulary provenance. Local links, data counts and the worked example verified; Compose read-only integration passes. Release build: zero warnings/errors; all 126 existing tests pass.
+  - Real screenshots and browser/mobile checks remain pending: browser access host is unavailable. No simulated screenshot or empty image link added. Task remains unchecked until screenshot work is completed. Documentation-only; no new behavior tests or application changes.
 
 ---
 

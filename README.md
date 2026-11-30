@@ -1,107 +1,248 @@
 # Ordkort
 
-A Danish verb flashcard app with spaced repetition (SM-2), using 515 entries from a user-provided vocabulary list.
+A local, single-user Danish verb trainer built with C# and ASP.NET Core. It uses spaced repetition to help learners practice 515 entries from a supplied vocabulary list.
 
-> 🚧 Work in progress — see [TASKS.md](TASKS.md) for progress.
-
-<!-- Screenshot or GIF of the review screen goes here -->
+The interface is English. Danish vocabulary and Chinese learning translations are preserved. Progress and remaining verification work are tracked in [TASKS.md](TASKS.md).
 
 ## Features
 
-- 515 verb entries from the supplied PDF, including phrases, with infinitive, present, past and past participle forms, plus English and Chinese learning glosses
-- SM-2 spaced repetition: answer Again / Hard / Good / Easy and each card comes back at the right time
-- Decks, search, and simple study statistics
-- REST API with OpenAPI documentation
+- Six fixed decks containing 100, 100, 100, 100, 100 and 15 cards.
+- Infinitive, present, past and past participle forms, English/Chinese meanings, examples and usage notes.
+- Read-only card browsing with search across Danish infinitives and English/Chinese meanings.
+- Flip-card practice with Again, Hard, Good and Easy ratings, plus keyboard shortcuts 1–4.
+- Automatic continuation after each batch of 20 due cards; completion appears only when the API returns no due cards.
+- Total cards, currently due cards, reviews today and consecutive study days.
+- OpenAPI and Scalar documentation for the local API.
 
-## Tech stack
+Deck/card creation, editing and deletion are outside the current scope. Only submitting a review writes study progress. Pronunciation metadata is available, but an audio player has not been implemented.
 
-**Backend:** C# · .NET 10 · ASP.NET Core Minimal APIs · Entity Framework Core · PostgreSQL
-**Frontend:** React · Vite · TypeScript
-**Testing:** xUnit · WebApplicationFactory · Testcontainers
-**DevOps:** Docker · GitHub Actions
+## Run everything with Docker
 
-## Architecture
+Docker Desktop with Docker Compose is enough to run the app. A host .NET SDK and Node.js are needed only for source development or the checks described below.
 
-<!-- Architecture diagram goes here -->
+On first use, create `.env` in the repository root with your own local database password:
 
-```
-React frontend → Minimal API endpoints → Services (ReviewService, StatsService)
-                                              ↓ uses IScheduler (Sm2Scheduler, pure logic)
-                                         EF Core → PostgreSQL
+```dotenv
+POSTGRES_PASSWORD=replace-with-your-own-long-local-password
 ```
 
-The SM-2 algorithm lives behind an `IScheduler` interface and has no database or clock dependency,
-so it is fully unit-tested on its own. `Card` keeps its scheduling state private and only changes it
-through `ApplySchedule`.
+Keep an existing `.env` and its password when continuing with an initialized database. `.env` is ignored by Git. Compose constructs the API connection string from this password; no manual `export` is needed for Docker mode.
 
-## Getting started
-
-One-click local runtime: Docker Desktop with Docker Compose. .NET 10 SDK and Node.js are only needed for running source code or checks on the host.
-
-The API provides `/health`, development API documentation, the initial EF Core data model and migration, read-only deck endpoints at `/api/decks`, read-only card listing/search endpoints, and due-card queries at `/api/decks/{deckId}/due?limit=20`. Reviews can be submitted to `POST /api/cards/{id}/review` with `{ "quality": 4 }`; the API applies SM-2 and records the review atomically. Global statistics are available at `GET /api/stats`. The React frontend has an English UI with deck browsing, searchable read-only cards, learning statistics, and flip-card reviews with four ratings and keyboard shortcuts.
-
-The app uses a fixed 515-entry vocabulary: users can browse, search, review and view statistics. Deck/card creation, editing and deletion are removed. Existing databases and review progress are preserved; no reset or new migration is needed. The only business write endpoint is review submission.
-
-For first setup, copy `.env.example` to `.env` and replace the password. Keep your existing `.env` if already configured. Then one command starts the database, API and frontend:
+From the repository root:
 
 ```bash
 docker compose up -d --build --wait
 ```
 
-- App: http://localhost:5173 (also http://127.0.0.1:5173)
-- API documentation: http://localhost:5051/scalar
-- PostgreSQL on the host: `127.0.0.1:5433`
+The first build downloads images and dependencies. Subsequent builds reuse cached layers.
 
-Compose loads the password from `.env`, waits for PostgreSQL readiness, then starts the API and static frontend. No manual connection-string export or separate `dotnet run` / `npm run dev` is needed. The first build downloads images and dependencies; later builds reuse cached layers.
+| Service | Host address | Container port |
+| --- | --- | --- |
+| Frontend | http://localhost:5173 or http://127.0.0.1:5173 | 80 |
+| API documentation | http://localhost:5051/scalar | 8080 |
+| PostgreSQL | `127.0.0.1:5433` | 5432 |
+
+Compose waits for PostgreSQL to become healthy, then starts the API, then the frontend. The API applies migrations before listening. An empty application imports the vocabulary into six decks. Later starts skip duplicate imports and fill only blank learning fields on matching entries, preserving existing content and review progress.
+
+Useful commands:
 
 ```bash
-docker compose logs -f api   # API logs
-# Stop all three services; the named database volume is retained.
-docker compose down
-# Start again using the existing images and data.
-docker compose up -d --wait
+docker compose ps                 # Service status
+docker compose logs -f api        # API logs; Ctrl+C stops following logs
+docker compose down               # Stop/remove containers, retain the database volume
+docker compose up -d --wait       # Start again with existing images and data
 ```
 
-The local stack uses Development for API documentation/CORS and binds ports only on loopback. It is not a public deployment configuration. Database data stays in the existing `postgres-data` volume. Browser API requests use `localhost:5051`; container-to-container database requests use `postgres:5432`.
+PostgreSQL stores data in the named `postgres-data` volume. It survives normal container recreation and `docker compose down`. Adding `-v` to `down` deletes the volume and its data. A persistent volume is not a backup.
 
-Startup applies migrations and imports the bundled vocabulary only if there are no decks. The 515 entries form six decks (100/100/100/100/100/15 cards). Restarting fills blank learning fields on cards matching both source rank and infinitive, preserving existing content, original vocabulary and review progress. `rank` / `frequencyRank` is the source-list order, not a verified frequency ranking.
+The local stack uses Development for Scalar and CORS, and exposes ports only on loopback. It is not a public Azure deployment configuration. Within Docker, the API connects to `postgres:5432`; the browser connects to `localhost:5051`.
 
-For manual migration commands, install `dotnet-ef` 10.0.15 and run `dotnet ef database update --project src/Ordkort.Api` with the same connection string. `SeedData__Enabled=false` disables startup migration/import when managing initialization separately.
+## Use the app
 
-Each entry includes a Danish example, Chinese translation, usage notes and Danish speech text. Dictionary IPA is available for 504 entries; the remaining 11 have dictionary audio links. Recording URLs are available for 24 entries overall. Source IPA conventions and compound abbreviations are preserved and explained in usage notes. See [learning content sources](docs/VERB_DATA.md).
+1. Open a deck with **Browse cards** to inspect forms and meanings. **Search** accepts a Danish infinitive or an English/Chinese meaning; **Clear** restores the full deck.
+2. Expand **Example & usage** to read the learning notes.
+3. Choose **Review** or **Check due cards**. Recall the answer, then select **Reveal answer**.
+4. Rate the card using a button or a number key:
 
-The frontend shows deck summaries, searchable cards, statistics and review cards with forms, meanings, examples, usage and available IPA. Danish vocabulary and Chinese learning translations are preserved within the English interface. Pronunciation playback remains later frontend work. Browser speech synthesis depends on an available Danish voice; API pronunciation fields alone do not play audio.
+| Button | Meaning | Keyboard key | API quality |
+| --- | --- | --- | --- |
+| Again | Forgot the answer | 1 | 1 |
+| Hard | Remembered with difficulty | 2 | 3 |
+| Good | Remembered normally | 3 | 4 |
+| Easy | Remembered easily | 4 | 5 |
 
-For source-code development instead of Docker-hosted application containers, stop `api` and `frontend` first to free their ports, keep the Compose database running, and follow [source development setup](frontend/README.md). Vite uses `VITE_API_URL` (default `http://localhost:5000`); the Docker frontend sets it to `http://localhost:5051` at build time. Frontend checks: `npm run build` and `npm run lint` inside `frontend/`.
+A successful save advances to the next card. While saving, repeat submissions and the page's back action are blocked. If the save result cannot be confirmed, **Reload due cards** rereads server state instead of automatically posting the score again.
 
-After Compose is healthy, an optional read-only integration check (requires Node.js) verifies the built frontend, API, database and CORS:
+Returning to the deck list refreshes due counts. **Statistics** reads saved server data; its **Refresh** button reloads it. Daily review totals and streaks use UTC dates. Repeated reviews of one card count separately. If today has no reviews yet, a streak may continue from yesterday.
+
+## Architecture
+
+Nginx serves the compiled React app. The browser calls the API; only the API connects to PostgreSQL.
+
+```mermaid
+flowchart LR
+    UI["React and TypeScript"] -->|HTTP| API["Minimal API endpoints"]
+    API --> Queries["DeckService / CardService / StatsService"]
+    API --> Review["ReviewService"]
+    Queries --> DB["AppDbContext / EF Core"]
+    Review --> DB
+    Review --> Scheduler["IScheduler / Sm2Scheduler"]
+    DB --> PG[("PostgreSQL")]
+```
+
+- **Endpoints** bind and validate HTTP inputs, call services and return DTOs. EF entities are not returned directly.
+- **Services** coordinate database operations. `ReviewService` reads a card, calls the scheduler, applies its result and adds a log in one save.
+- **Card** protects scheduling properties with private setters and changes them through `ApplySchedule`.
+- **Sm2Scheduler** is pure calculation: it receives state, quality and time, with no database or clock access.
+- **TimeProvider** supplies current time to services and can be replaced by a fake clock in tests.
+
+The single `SaveChangesAsync` in the review flow lets EF Core save the card update and review log in one transaction.
+
+### Repository guide
+
+```text
+src/Ordkort.Api/
+  Endpoints/       HTTP routing and response mapping
+  Services/        Card, deck, review and statistics operations
+  Scheduling/      Pure SM-2 algorithm and value records
+  Models/          Entity, Deck, Card and ReviewLog
+  Dtos/            Request/response records
+  Data/            DbContext, initialization, verbs.json and migrations
+frontend/src/
+  api/             Typed fetch functions and API configuration
+  components/      ReviewScreen, CardList and StatsScreen
+  App.tsx          Deck list and simple view navigation
+tests/Ordkort.Tests/
+  Scheduling/      Algorithm tests
+  Models/          Card behavior tests
+  Services/        Review coordination and transaction tests
+  Data/            Constraints, migrations, imports and backfill tests
+  Api/             HTTP and CORS integration tests
+  Infrastructure/  Test app factory and temporary PostgreSQL fixture
+scripts/check-compose.mjs   Read-only running-stack check
+```
+
+The stack uses .NET 10, ASP.NET Core Minimal APIs, EF Core with Npgsql, PostgreSQL 17, React, Vite and TypeScript. Tests use xUnit, WebApplicationFactory, Testcontainers and FakeTimeProvider. The GitHub Actions workflow restores, builds and tests the backend; remote CI verification is tracked separately in TASKS.md.
+
+## How SM-2 works
+
+Each card tracks consecutive successful reviews, its previous interval, an ease factor and its next due time. New cards start with repetitions `0`, interval `0`, ease `2.5`, and are due immediately.
+
+- **Again** resets repetitions to `0`, sets the interval to one day and leaves ease unchanged.
+- **Hard / Good / Easy** count as success. The first success schedules one day; the second schedules six days.
+- Later successes use `round(previous interval × previous ease)`, with midpoint rounding away from zero.
+- After calculating a successful interval, update ease with the chosen quality `q`:
+
+```text
+difference = 5 - q
+ease = max(1.3, previousEase + 0.1 - difference × (0.08 + 0.02 × difference))
+nextDueAt = reviewTime + intervalDays
+```
+
+Example sequence, with each row starting from the previous row's result:
+
+| Review | Repetitions | Interval | Ease |
+| --- | --- | --- | --- |
+| New card | 0 | 0 days | 2.50 |
+| Good | 1 | 1 day | 2.50 |
+| Good | 2 | 6 days | 2.50 |
+| Hard | 3 | 15 days | 2.36 |
+| Again | 0 | 1 day | 2.36 |
+
+The Hard row still uses the **previous** ease of 2.50 to calculate `6 × 2.50 = 15`. Its reduced ease affects later intervals. Due dates always start from the actual review time, including late reviews.
+
+These are the project's specified SM-2 rules, not a personalized prediction of memory. See [Sm2Scheduler.cs](src/Ordkort.Api/Scheduling/Sm2Scheduler.cs), the hand-calculated cases in [TASKS.md](TASKS.md#sm-2-test-cases), and [the design](docs/DESIGN.md).
+
+## API overview
+
+JSON uses camelCase. The frontend only calls the existing read and review endpoints.
+
+| Method | Path | Result |
+| --- | --- | --- |
+| GET | `/api/decks` | Decks with current due counts |
+| GET | `/api/decks/{deckId}` | One deck |
+| GET | `/api/decks/{deckId}/cards?search=...` | Read-only card list/search |
+| GET | `/api/decks/{deckId}/due?limit=20` | Due cards, oldest first |
+| POST | `/api/cards/{id}/review` | Save a quality and return the new schedule |
+| GET | `/api/stats` | `totalCards`, `dueCount`, `reviewedToday`, `streakDays` |
+| GET | `/health` | Application liveness; not a continuous database probe |
+
+A review request contains `{ "quality": 4 }`. Accepted values are `1`, `3`, `4`, `5`. Expected validation/not-found errors use ProblemDetails. Scalar and `/openapi/v1.json` are available only in Development.
+
+Due cards satisfy `DueAt <= now`, including overdue cards, but excluding cards due later today. Card search matches infinitives and both meanings without case sensitivity; `%`, `_` and backslash are treated as literal search text.
+
+## Develop and verify
+
+For source development, install .NET 10 SDK and a Vite-compatible Node version (20.19+ in the 20 series, or 22.12+). This project has been checked with Node 26. See [frontend development setup](frontend/README.md) for the separate host API/Vite workflow. Stop Compose's `api` and `frontend` before using the same ports for host processes.
+
+The host API reads `ConnectionStrings__Default`; it does not automatically load the root `.env`. Compose supplies that configuration for its API container. Host Vite reads `VITE_API_URL`, defaulting to `http://localhost:5000`; the Docker frontend build explicitly uses `http://localhost:5051`.
+
+Backend checks, from the repository root with Docker running:
+
+```bash
+dotnet build --configuration Release --warnaserror
+dotnet test --configuration Release
+```
+
+Testcontainers creates separate temporary PostgreSQL instances. The tests do not use or clear the local Compose database. On macOS, if a Docker socket bind error occurs:
+
+```bash
+TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock dotnet test --configuration Release
+```
+
+Frontend checks:
+
+```bash
+cd frontend
+npm ci
+npm run build
+npm run lint
+```
+
+With the Compose stack healthy, this optional Node check performs only read/OPTIONS requests:
 
 ```bash
 node scripts/check-compose.mjs
 ```
 
-Run the tests with Docker running. Testcontainers starts a separate temporary PostgreSQL instance and resets its database between tests; it does not use the local Compose database:
+It verifies the running services, built assets, API data, container connectivity and CORS. It does not replace browser checks for flipping, keyboard controls, retry actions and small-screen layout.
 
-```bash
-dotnet test
-```
+## Common local problems
 
-If Docker Desktop on macOS reports an invalid socket bind mount, run:
+| Symptom | Check |
+| --- | --- |
+| CORS error from `127.0.0.1` | Development explicitly allows HTTP origins `localhost:5173` and `127.0.0.1:5173`. Rebuild the API after policy changes. Other ports, HTTPS and external origins are not allowed. |
+| Port already in use | Check `docker compose ps` and leftover host `dotnet run` / `npm run dev` processes. The local stack uses 5173, 5051 and 5433. |
+| Password authentication fails | The password in `.env` must match the role already initialized in the database volume. Editing `.env` alone does not change an existing database role's password. |
+| Source changes are not visible | Docker serves compiled output. Run `docker compose up -d --build --wait` after changing source. |
+| API responds but data will not load | Inspect `docker compose logs api` and database status. `/health` checks application liveness; it does not prove the database is currently reachable. |
+| Today's statistics differ from local midnight | Daily review totals and streaks use UTC dates. |
 
-```bash
-TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock dotnet test
-```
+## C# and .NET learning focus
 
-## How SM-2 works
+For a learner with Java experience, these are the main concepts illustrated by the code:
 
-<!-- Short explanation with the formula and an example -->
+| Concept | Where to look | What to understand |
+| --- | --- | --- |
+| Encapsulation | [Card](src/Ordkort.Api/Models/Card.cs) | Scheduling state changes through a method rather than public setters. |
+| Interfaces and composition | [ReviewService](src/Ordkort.Api/Services/ReviewService.cs) | The service receives `IScheduler`, DbContext and a clock through its constructor. |
+| Immutable data | [Scheduling records](src/Ordkort.Api/Scheduling/CardState.cs) and DTOs | Records represent algorithm inputs/results and explicit HTTP contracts. |
+| Async I/O | [CardService](src/Ordkort.Api/Services/CardService.cs) | Await database calls and propagate cancellation instead of blocking a request thread. |
+| ORM and transactions | [AppDbContext](src/Ordkort.Api/Data/AppDbContext.cs) | EF maps entities/relationships and persists tracked changes. |
+| Testing | [SM-2 tests](tests/Ordkort.Tests/Scheduling/Sm2SchedulerTests.cs) | Compare pure logic against hand-calculated cases; use HTTP tests and real PostgreSQL for integration behavior. |
 
-## What I learned
+A useful learning exercise is to explain one review end to end: browser request → endpoint → service → scheduler and entity → database save → response DTO.
 
-<!-- Fill in at the end -->
+## Vocabulary sources and limitations
 
-## Word list
+The [original vocabulary PDF](docs/data/verblist.pdf) was supplied by the user, with metadata naming Anders Basby and the date 2012-01-25. Although its title says 500, it contains 515 distinct entries. `frequencyRank` stores source-list order, not a verified frequency ranking. Original forms, including documented suspected errors, are preserved.
 
-The input is the user-provided [original vocabulary PDF](docs/data/verblist.pdf) (`verblist copy.pdf`) (PDF metadata: Anders Basby, 2012-01-25). Despite its “500” title, it contains 515 distinct entries. Danish source forms are retained, including explicitly documented suspected errors; English and Chinese learning glosses were added with dictionary references.
+Examples, usage and Chinese learning translations were prepared for this app and have not been fully reviewed by a Danish teacher. Notation is provided for 504 cards, sourced from dictionaries or labelled word-by-word components; the remaining 11 have recording links. There are 24 recording links overall. Source notation, compound abbreviations and component-by-component pronunciations are explained in [VERB_DATA.md](docs/VERB_DATA.md).
 
-See [data sources, transformation rules, attribution and review notes](docs/VERB_DATA.md). The PDF supplied no redistribution license; its reuse permission remains unconfirmed. Wiktionary-derived glosses are attributed separately under CC BY-SA 4.0. The original PDF is included unchanged at the user’s request; the downloaded dictionary dump is not included.
+That document also records dictionary attribution and licenses. Wiktionary-derived material has separate CC BY-SA attribution; the supplied PDF did not include redistribution permission, which remains unconfirmed. No complete downloaded dictionary dump is bundled.
+
+## Remaining verification and optional work
+
+Real application screenshots and browser interaction/mobile checks are still pending because the browser connection was unavailable during verification. No screenshot or simulated UI image is included here. The running app can be viewed at the addresses above.
+
+Pronunciation playback, optional Azure deployment and remote GitHub CI confirmation remain separate work. See [TASKS.md](TASKS.md) for current status; this README does not mark unperformed checks as complete.
