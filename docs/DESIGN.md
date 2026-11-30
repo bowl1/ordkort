@@ -469,3 +469,8 @@ public sealed class Sm2Scheduler : IScheduler
 **做完后的简历描述（按实际完成的内容调整）：**
 
 > Ordkort – Danish vocabulary trainer. A C# / ASP.NET Core app for learning the 500 most common Danish verbs with spaced repetition. Implemented the SM-2 scheduling algorithm as a tested service, with EF Core and PostgreSQL for decks, cards and review history, xUnit unit and integration tests, and CI through GitHub Actions.
+
+
+### 本地前后端整合发布（T6.1b）
+
+`node scripts/publish-app.mjs` 构建 React 与 Release 后端，将前端静态文件复制到发布目录的 wwwroot；输出为忽略提交的 artifacts/publish。生产构建显式使用空 VITE_API_URL，浏览器通过同源 /api 请求；开发环境默认地址和 Compose 的显式独立 API 地址仍支持。后端提供静态文件和页面回退，保留未知 API、资源、文档路径的 404 ProblemDetails；Production 不启用开发 CORS 或文档。此步骤不部署 Azure、不改数据模型或业务 API。运行说明见 [PUBLISH.md](PUBLISH.md)。

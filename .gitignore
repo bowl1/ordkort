@@ -27,3 +27,6 @@ appsettings.*.local.json
 # OS
 .DS_Store
 Thumbs.db
+
+# Local application publish output
+artifacts/

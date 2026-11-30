@@ -129,6 +129,12 @@ Frontend has no test framework yet (do not add one without asking). Check each t
   - One command starts the stack on loopback ports 5173 / 5051 / 5433; reuse the existing database volume and private password.
   - **Tests first:** read-only Compose integration check fails when api/frontend services are missing. Verify build, connected services, static files, vocabulary and data preservation across switching/restart; run existing backend/frontend checks.
 
+- [x] **T6.1b Combined application publish**
+  - Build React into the ASP.NET Core publish directory's wwwroot; use same-origin API requests in production.
+  - Add a repeatable local publish script without new packages; preserve separate Compose development services.
+  - **Tests first:** production page/static asset requests initially return 404 (3 failed, 5 passed); verify API/documentation/missing assets retain 404 ProblemDetails.
+  - **Status:** completed on `feat/t6.1b-combined-publish` (not merged). All 134 tests pass, including 8 new production hosting cases; Release build has zero warnings/errors; frontend build/lint pass. Real published-app HTTP smoke verifies HTML, assets, same-origin configuration, page fallback and original API 404/405. Output is artifacts/publish; see docs/PUBLISH.md. No Azure resources created or existing learning data written.
+
 - [ ] **T6.1 Docker and deployment (optional)** — Dockerfile for the API; deploy to Azure Container Apps with a managed PostgreSQL; secrets via environment variables.
 - [ ] **T6.2 README** — screenshots or GIF, architecture diagram, how to run, what I learned, SM-2 explanation.
   - **Status:** README text updated on `feat/t6.2-readme` (not merged): current features/scope, Docker first setup without relying on .env.example, operations, Mermaid architecture, repository guide, API table, SM-2 rules/example, checks, common problems, learning focus and vocabulary provenance. Local links, data counts and the worked example verified; Compose read-only integration passes. Release build: zero warnings/errors; all 126 existing tests pass.
