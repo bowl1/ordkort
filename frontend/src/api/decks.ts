@@ -12,6 +12,6 @@ export interface Deck {
 export async function getDecks(signal: AbortSignal): Promise<Deck[]> {
   const response = await fetch(`${apiUrl}/api/decks`, { signal })
   // fetch 遇到 404、500 不会自动抛异常，需要检查 HTTP 状态。
-  if (!response.ok) throw new Error('无法加载卡组')
+  if (!response.ok) throw new Error('Unable to load decks')
   return response.json() as Promise<Deck[]>
 }

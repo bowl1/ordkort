@@ -127,6 +127,7 @@ cd frontend && npm install && npm run dev
 - Errors use ProblemDetails: 400 invalid input, 404 not found, 405 unsupported method on a read-only path.
 - JSON uses camelCase (ASP.NET Core default).
 - Keep files small and names descriptive. Comment *why*, not *what*.
+- Frontend interface text is English. Preserve Danish vocabulary and Chinese learning translations; keep necessary code comments short and in Chinese.
 
 ## SM-2 rules (must match docs/DESIGN.md)
 

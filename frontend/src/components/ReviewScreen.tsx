@@ -8,10 +8,10 @@ interface Props {
 }
 
 const ratings: { label: string; hint: string; quality: ReviewQuality; shortcut: string }[] = [
-  { label: 'Again', hint: '没记住', quality: 1, shortcut: '1' },
-  { label: 'Hard', hint: '有点难', quality: 3, shortcut: '2' },
-  { label: 'Good', hint: '记住了', quality: 4, shortcut: '3' },
-  { label: 'Easy', hint: '很轻松', quality: 5, shortcut: '4' },
+  { label: 'Again', hint: 'Forgot', quality: 1, shortcut: '1' },
+  { label: 'Hard', hint: 'Difficult', quality: 3, shortcut: '2' },
+  { label: 'Good', hint: 'Remembered', quality: 4, shortcut: '3' },
+  { label: 'Easy', hint: 'Effortless', quality: 5, shortcut: '4' },
 ]
 
 export default function ReviewScreen({ deck, onBack }: Props) {
@@ -99,56 +99,56 @@ export default function ReviewScreen({ deck, onBack }: Props) {
   return (
     <section className="review-screen" aria-labelledby="review-title" onKeyDown={handleKeyDown}>
       <div className="review-toolbar">
-        <button className="back-button" disabled={saving} onClick={() => { if (!savingRef.current) onBack() }}>← 返回卡组</button>
-        <span className="review-count" role="status">本轮已复习 {reviewed} 张</span>
+        <button className="back-button" disabled={saving} onClick={() => { if (!savingRef.current) onBack() }}>← Back to decks</button>
+        <span className="review-count" role="status">{reviewed} reviewed this session</span>
       </div>
       <div className="review-heading">
-        <p className="eyebrow">DAGENS ØVELSE · 今日练习</p>
+        <p className="eyebrow">TODAY’S PRACTICE</p>
         <h1 id="review-title" lang="en">{deck.name}</h1>
-        <p>先回想意思，再翻面查看答案。</p>
+        <p>Recall the meaning, then reveal the answer.</p>
       </div>
 
       {loading ? (
-        <div className="message-panel" role="status">正在加载待复习词卡…</div>
+        <div className="message-panel" role="status">Loading due cards…</div>
       ) : loadError ? (
         <div className="message-panel" role="alert">
-          <h2>暂时无法加载词卡</h2><p>请检查连接后重试。</p>
-          <button className="retry-button" onClick={loadNextBatch}>重新加载</button>
+          <h2>Unable to load cards</h2><p>Please check your connection and try again.</p>
+          <button className="retry-button" onClick={loadNextBatch}>Try again</button>
         </div>
       ) : !card ? (
         <div className="message-panel review-complete" role="status">
           <span className="complete-mark" aria-hidden="true">✓</span>
-          <h2>当前复习完成</h2><p>这个卡组目前没有到期词卡。下次再来，继续巩固。</p>
-          <button className="retry-button" onClick={onBack}>返回卡组</button>
-          <button className="text-button" onClick={loadNextBatch}>再检查一次</button>
+          <h2>All caught up</h2><p>There are no cards due in this deck right now. Come back later to keep practicing.</p>
+          <button className="retry-button" onClick={onBack}>Back to decks</button>
+          <button className="text-button" onClick={loadNextBatch}>Check again</button>
         </div>
       ) : (
         <>
           <article className="study-card" aria-labelledby="current-word" aria-busy={saving}>
-            <div className="study-card-top"><span className="card-label">{flipped ? 'SVAR · 答案' : 'TÆNK · 想一想'}</span><span>本批剩余 {cards.length} 张</span></div>
+            <div className="study-card-top"><span className="card-label">{flipped ? 'ANSWER' : 'RECALL'}</span><span>{cards.length} left in this batch</span></div>
             <h2 id="current-word" className="study-word" lang="da" tabIndex={-1} ref={titleRef}>{card.infinitive}</h2>
             {!flipped ? (
               <div className="card-front">
-                <p>还记得它的意思和变位吗？</p>
-                <button className="retry-button" onClick={() => setFlipped(true)} aria-expanded={false}>翻面查看答案</button>
+                <p>Can you remember its meaning and forms?</p>
+                <button className="retry-button" onClick={() => setFlipped(true)} aria-expanded={false}>Reveal answer</button>
               </div>
             ) : (
               <div className="card-answer">
                 {card.pronunciation && <p className="pronunciation" lang="da">{card.pronunciation}</p>}
-                <div className="word-meanings"><p>{card.meaningZh}</p><p lang="en">{card.meaningEn}</p></div>
+                <div className="word-meanings"><p lang="zh-CN">{card.meaningZh}</p><p lang="en">{card.meaningEn}</p></div>
                 <dl className="word-forms">
-                  <div><dt>现在时</dt><dd lang="da">{card.present}</dd></div>
-                  <div><dt>过去时</dt><dd lang="da">{card.past}</dd></div>
-                  <div><dt>过去分词</dt><dd lang="da">{card.pastParticiple}</dd></div>
+                  <div><dt>Present</dt><dd lang="da">{card.present}</dd></div>
+                  <div><dt>Past</dt><dd lang="da">{card.past}</dd></div>
+                  <div><dt>Past participle</dt><dd lang="da">{card.pastParticiple}</dd></div>
                 </dl>
-                {card.example && <div className="learning-note"><h3>例句</h3><p lang="da">{card.example}</p>{card.exampleZh && <p className="example-translation">{card.exampleZh}</p>}</div>}
-                {card.usage && <div className="learning-note"><h3>常用用法</h3><p>{card.usage}</p></div>}
+                {card.example && <div className="learning-note"><h3>Example</h3><p lang="da">{card.example}</p>{card.exampleZh && <p className="example-translation" lang="zh-CN">{card.exampleZh}</p>}</div>}
+                {card.usage && <div className="learning-note"><h3>Common usage</h3><p lang="zh-CN">{card.usage}</p></div>}
               </div>
             )}
           </article>
           {flipped && (
             <div className="rating-panel">
-              <p id="rating-prompt">这次记得怎么样？<span>也可按数字键 1–4</span></p>
+              <p id="rating-prompt">How well did you remember?<span>Or press 1–4</span></p>
               <div className="rating-buttons" role="group" aria-labelledby="rating-prompt">
                 {ratings.map((rating) => (
                   <button key={rating.quality} className={`rating-button rating-${rating.label.toLowerCase()}`} disabled={saving || saveError} onClick={() => void submit(rating.quality)} aria-keyshortcuts={rating.shortcut}>
@@ -158,11 +158,11 @@ export default function ReviewScreen({ deck, onBack }: Props) {
               </div>
             </div>
           )}
-          {saving && <p className="review-feedback" role="status">正在保存复习结果…</p>}
+          {saving && <p className="review-feedback" role="status">Saving your review…</p>}
           {saveError && (
             <div className="save-error" role="alert">
-              <p>未能确认保存结果。请重新同步词卡后继续，避免重复提交评分。</p>
-              <button className="retry-button" onClick={loadNextBatch}>重新同步词卡</button>
+              <p>We could not confirm your review was saved. Reload due cards before continuing to avoid submitting the same review twice.</p>
+              <button className="retry-button" onClick={loadNextBatch}>Reload due cards</button>
             </div>
           )}
         </>

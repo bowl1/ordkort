@@ -38,7 +38,7 @@ export interface ReviewResponse {
 
 export async function getDueCards(deckId: number, signal: AbortSignal): Promise<Card[]> {
   const response = await fetch(`${apiUrl}/api/decks/${deckId}/due?limit=20`, { signal })
-  if (!response.ok) throw new Error('无法加载待复习词卡')
+  if (!response.ok) throw new Error('Unable to load due cards')
   return response.json() as Promise<Card[]>
 }
 
@@ -49,6 +49,16 @@ export async function reviewCard(cardId: number, quality: ReviewQuality): Promis
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ quality }),
   })
-  if (!response.ok) throw new Error('未能确认复习保存结果')
+  if (!response.ok) throw new Error('Unable to confirm the review was saved')
   return response.json() as Promise<ReviewResponse>
+}
+
+// URLSearchParams 负责转义丹麦语、中文和特殊字符；搜索规则由后端统一处理。
+export async function getCards(deckId: number, search: string, signal: AbortSignal): Promise<Card[]> {
+  const query = new URLSearchParams()
+  if (search.trim()) query.set('search', search.trim())
+  const suffix = query.size > 0 ? `?${query}` : ''
+  const response = await fetch(`${apiUrl}/api/decks/${deckId}/cards${suffix}`, { signal })
+  if (!response.ok) throw new Error('Unable to load cards')
+  return response.json() as Promise<Card[]>
 }

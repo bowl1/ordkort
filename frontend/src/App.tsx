@@ -1,11 +1,15 @@
 import { useEffect, useState } from 'react'
 import { getDecks, type Deck } from './api/decks'
+import CardList from './components/CardList'
 import ReviewScreen from './components/ReviewScreen'
+import StatsScreen from './components/StatsScreen'
 import './App.css'
 
+// 用一个状态描述当前页面，只有词卡页和复习页需要携带选中的卡组。
+type View = { page: 'decks' } | { page: 'stats' } | { page: 'cards' | 'review'; deck: Deck }
+
 export default function App() {
-  // 页面只管理请求状态；词汇数据来自后端，不在前端重复保存固定词表。
-  const [selectedDeck, setSelectedDeck] = useState<Deck | null>(null)
+  const [view, setView] = useState<View>({ page: 'decks' })
   const [decks, setDecks] = useState<Deck[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
@@ -18,13 +22,11 @@ export default function App() {
         if (!controller.signal.aborted) setDecks(result)
       })
       .catch(() => {
-        // 页面卸载或请求被替换时的主动取消，不显示成加载失败。
         if (!controller.signal.aborted) setError(true)
       })
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false)
       })
-    // 避免旧请求在组件卸载后更新状态，也兼容 StrictMode 的开发检查。
     return () => controller.abort()
   }, [reload])
 
@@ -34,9 +36,9 @@ export default function App() {
     setReload((value) => value + 1)
   }
 
-  // 返回列表时重新查询后端，让待复习数量反映刚保存的排程。
+  // 返回列表时重新查询，待复习数量以刚保存的后端排程为准。
   function returnToDecks() {
-    setSelectedDeck(null)
+    setView({ page: 'decks' })
     retry()
   }
 
@@ -45,67 +47,72 @@ export default function App() {
   return (
     <div className="app-shell">
       <header className="site-header">
-        <div className="brand" aria-label="Ordkort 丹麦语动词卡">
+        <div className="brand" aria-label="Ordkort Danish verb cards">
           <span className="brand-mark" aria-hidden="true">o.</span>
-          <span>Ordkort<span className="brand-caption">丹麦语动词卡</span></span>
+          <span>Ordkort<span className="brand-caption">Danish verb cards</span></span>
         </div>
-        <span className="header-note">一点丹麦语，每天都进步。</span>
+        {/* 复习期间只保留组件内受提交状态保护的返回按钮。 */}
+        {view.page !== 'review' && (
+          <nav className="app-nav" aria-label="Main navigation">
+            <button onClick={returnToDecks} aria-current={view.page === 'decks' ? 'page' : undefined}>Decks</button>
+            <button onClick={() => setView({ page: 'stats' })} aria-current={view.page === 'stats' ? 'page' : undefined}>Statistics</button>
+          </nav>
+        )}
       </header>
 
       <main id="main-content">
-        {selectedDeck ? (
-          <ReviewScreen key={selectedDeck.id} deck={selectedDeck} onBack={returnToDecks} />
+        {view.page === 'review' ? (
+          <ReviewScreen key={view.deck.id} deck={view.deck} onBack={returnToDecks} />
+        ) : view.page === 'cards' ? (
+          <CardList key={view.deck.id} deck={view.deck} onBack={returnToDecks} />
+        ) : view.page === 'stats' ? (
+          <StatsScreen onBack={returnToDecks} />
         ) : (
           <>
             <section className="intro" aria-labelledby="page-title">
               <div>
-                <p className="eyebrow">DANSKE VERBER · 丹麦语动词</p>
-                <h1 id="page-title">从一个动词，<br />到每一天的积累。</h1>
-                <p className="intro-text">认识常用动词，在一次次复习中记得更牢。</p>
+                <p className="eyebrow">COMMON DANISH VERBS</p>
+                <h1 id="page-title">One verb today.<br />A little more tomorrow.</h1>
+                <p className="intro-text">Build your vocabulary, one thoughtful review at a time.</p>
               </div>
-              <aside className="daily-note" aria-label="学习提示">
-                <span className="note-label">DAG FOR DAG</span>
-                <p>不用一次记住所有。<br /><strong>今天学一点，明天再见。</strong></p>
+              <aside className="daily-note" aria-label="Study tip">
+                <span className="note-label">DAY BY DAY</span>
+                <p>You do not need to learn it all.<br /><strong>Learn a little. Come back tomorrow.</strong></p>
                 <span className="note-line" aria-hidden="true" />
-                <span className="note-caption">小步学习，反复巩固。</span>
+                <span className="note-caption">Small steps. Lasting memories.</span>
               </aside>
             </section>
 
             <section className="deck-section" aria-labelledby="decks-title" aria-busy={loading}>
               <div className="section-heading">
-                <div>
-                  <p className="eyebrow">DIN SAMLING</p>
-                  <h2 id="decks-title">动词卡组</h2>
-                </div>
+                <div><p className="eyebrow">YOUR COLLECTION</p><h2 id="decks-title">Verb decks</h2></div>
                 {!loading && !error && decks.length > 0 && (
-                  <p className="collection-summary">{decks.length} 个卡组<span aria-hidden="true"> / </span><strong>{dueCount} 张待复习</strong></p>
+                  <p className="collection-summary">{decks.length} {decks.length === 1 ? 'deck' : 'decks'}<span aria-hidden="true"> / </span><strong>{dueCount} due now</strong></p>
                 )}
               </div>
-
               {loading ? (
-                <div className="message-panel" role="status"><span className="loading-dot" aria-hidden="true" />正在加载卡组…</div>
+                <div className="message-panel" role="status"><span className="loading-dot" aria-hidden="true" />Loading decks…</div>
               ) : error ? (
                 <div className="message-panel" role="alert">
-                  <h3>暂时无法加载卡组</h3>
-                  <p>请稍后重试。</p>
-                  <button className="retry-button" onClick={retry}>重新加载</button>
+                  <h3>Unable to load decks</h3><p>Please check your connection and try again.</p>
+                  <button className="retry-button" onClick={retry}>Try again</button>
                 </div>
               ) : decks.length === 0 ? (
-                <div className="message-panel" role="status"><h3>暂无卡组</h3><p>卡组准备好后会显示在这里。</p></div>
+                <div className="message-panel" role="status"><h3>No decks yet</h3><p>Your decks will appear here when they are ready.</p></div>
               ) : (
                 <ul className="deck-grid">
                   {decks.map((deck, index) => (
                     <li key={deck.id}>
                       <article className="deck-card" aria-labelledby={`deck-${deck.id}`}>
-                        <div className="card-topline"><span className="card-label">VERBER</span><span className="card-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span></div>
-                        <h3 id={`deck-${deck.id}`} lang="en">{deck.name}</h3>
-                        <p className="card-description">{deck.description || '常用丹麦语动词 · 按原词表顺序分组'}</p>
+                        <div className="card-topline"><span className="card-label">VERBS</span><span className="card-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span></div>
+                        <h3 id={`deck-${deck.id}`}>{deck.name}</h3>
+                        <p className="card-description">{deck.description || 'Common Danish verbs · grouped in source-list order'}</p>
                         <div className="card-footer">
-                          <span className={`due-badge ${deck.dueCount === 0 ? 'is-clear' : ''}`}>
-                            <span className="badge-dot" aria-hidden="true" />
-                            {deck.dueCount > 0 ? `${deck.dueCount} 张待复习` : '暂无到期词卡'}
-                          </span>
-                          <button className="start-review" onClick={() => setSelectedDeck(deck)} aria-label={`复习 ${deck.name}`}>{deck.dueCount > 0 ? '开始复习' : '查看复习'} <span aria-hidden="true">→</span></button>
+                          <span className={`due-badge ${deck.dueCount === 0 ? 'is-clear' : ''}`}><span className="badge-dot" aria-hidden="true" />{deck.dueCount > 0 ? `${deck.dueCount} due now` : 'No cards due'}</span>
+                          <div className="deck-actions">
+                            <button className="text-button" onClick={() => setView({ page: 'cards', deck })} aria-label={`Browse cards in ${deck.name}`}>Browse cards</button>
+                            <button className="start-review" onClick={() => setView({ page: 'review', deck })} aria-label={`Review ${deck.name}`}>{deck.dueCount > 0 ? 'Review' : 'Check due cards'} <span aria-hidden="true">→</span></button>
+                          </div>
                         </div>
                       </article>
                     </li>
@@ -116,7 +123,7 @@ export default function App() {
           </>
         )}
       </main>
-      <footer className="site-footer"><span>Ordkort</span><span lang="da">Lidt hver dag.</span></footer>
+      <footer className="site-footer"><span>Ordkort</span><span>A little every day.</span></footer>
     </div>
   )
 }

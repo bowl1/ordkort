@@ -38,7 +38,7 @@ through `ApplySchedule`.
 
 One-click local runtime: Docker Desktop with Docker Compose. .NET 10 SDK and Node.js are only needed for running source code or checks on the host.
 
-The API provides `/health`, development API documentation, the initial EF Core data model and migration, read-only deck endpoints at `/api/decks`, read-only card listing/search endpoints, and due-card queries at `/api/decks/{deckId}/due?limit=20`. Reviews can be submitted to `POST /api/cards/{id}/review` with `{ "quality": 4 }`; the API applies SM-2 and records the review atomically. Global statistics are available at `GET /api/stats`. The React frontend lists fixed decks and due counts, and supports flip-card reviews with four ratings and keyboard shortcuts.
+The API provides `/health`, development API documentation, the initial EF Core data model and migration, read-only deck endpoints at `/api/decks`, read-only card listing/search endpoints, and due-card queries at `/api/decks/{deckId}/due?limit=20`. Reviews can be submitted to `POST /api/cards/{id}/review` with `{ "quality": 4 }`; the API applies SM-2 and records the review atomically. Global statistics are available at `GET /api/stats`. The React frontend has an English UI with deck browsing, searchable read-only cards, learning statistics, and flip-card reviews with four ratings and keyboard shortcuts.
 
 The app uses a fixed 515-entry vocabulary: users can browse, search, review and view statistics. Deck/card creation, editing and deletion are removed. Existing databases and review progress are preserved; no reset or new migration is needed. The only business write endpoint is review submission.
 
@@ -70,7 +70,7 @@ For manual migration commands, install `dotnet-ef` 10.0.15 and run `dotnet ef da
 
 Each entry includes a Danish example, Chinese translation, usage notes and Danish speech text. Dictionary IPA is available for 504 entries; the remaining 11 have dictionary audio links. Recording URLs are available for 24 entries overall. Source IPA conventions and compound abbreviations are preserved and explained in usage notes. See [learning content sources](docs/VERB_DATA.md).
 
-The frontend shows deck summaries and review cards with forms, meanings, examples, usage and available IPA. Pronunciation playback remains later frontend work. Browser speech synthesis depends on an available Danish voice; API pronunciation fields alone do not play audio.
+The frontend shows deck summaries, searchable cards, statistics and review cards with forms, meanings, examples, usage and available IPA. Danish vocabulary and Chinese learning translations are preserved within the English interface. Pronunciation playback remains later frontend work. Browser speech synthesis depends on an available Danish voice; API pronunciation fields alone do not play audio.
 
 For source-code development instead of Docker-hosted application containers, stop `api` and `frontend` first to free their ports, keep the Compose database running, and follow [source development setup](frontend/README.md). Vite uses `VITE_API_URL` (default `http://localhost:5000`); the Docker frontend sets it to `http://localhost:5051` at build time. Frontend checks: `npm run build` and `npm run lint` inside `frontend/`.
 
