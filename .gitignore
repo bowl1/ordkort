@@ -30,3 +30,6 @@ Thumbs.db
 
 # Local application publish output
 artifacts/
+
+# Generated ARM templates and parameter JSON
+infra/*.json

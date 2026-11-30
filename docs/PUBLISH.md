@@ -46,4 +46,4 @@ npm --prefix frontend run lint
 
 `FrontendHostingTests` 使用临时静态文件验证 Production 下的页面、资源和 404 行为。真实发布包还应验证首页、首页引用的资源、`/health` 与 `/api/decks`。
 
-后续再使用 Bicep 配置 App Service 和托管 PostgreSQL，并上传此目录的内容。当前没有执行云端部署。
+Bicep 模板和 CLI 部署步骤见 [infra/README.md](../infra/README.md)。先创建 App Service 和托管 PostgreSQL，再上传此目录的内容。当前没有执行云端部署。

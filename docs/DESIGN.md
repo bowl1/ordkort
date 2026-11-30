@@ -32,7 +32,7 @@ Ordkort 是一个用间隔重复记忆丹麦语常用动词的 C# / ASP.NET Core
 | 时间 | TimeProvider | 测试里可以控制“现在”，用于测试复习日期 |
 | 前端 | React + Vite | TypeScript，调用后端 REST API；我最熟悉，做得最快 |
 | CI | GitHub Actions | 每次推送自动构建并跑测试 |
-| 部署（可选） | Docker + Azure Container Apps | 和 HeyWrite 用同一套方式 |
+| 部署（可选） | Azure App Service + Bicep | 前后端整合发布，托管 PostgreSQL |
 
 ## 系统架构
 
@@ -437,7 +437,7 @@ public sealed class Sm2Scheduler : IScheduler
 
 ## CI、部署与后续扩展
 
-每次推送都自动构建和测试；部署是加分项，沿用 HeyWrite 的 Azure Container Apps 方式。
+每次推送都自动构建和测试；可选部署采用 Azure App Service，使用 Bicep 管理资源，CLI 上传前后端整合发布包。
 
 **CI（GitHub Actions）：** 推送和拉取请求时触发，依次运行 `dotnet restore`、`dotnet build`、`dotnet test`，任何一步失败就拦下。
 
@@ -455,9 +455,11 @@ public sealed class Sm2Scheduler : IScheduler
 
 **部署（可选）：**
 
-- 用多阶段 Dockerfile 打包 API
-- 部署到 Azure Container Apps；数据库用托管的 PostgreSQL，如 Azure Database for PostgreSQL 或 Neon，连接字符串放在 Container Apps 的密钥里
-- GitHub Actions 登录 Azure 用 OIDC，不在仓库里存密钥
+- `infra/main.bicep` 创建 Linux App Service Plan（默认 B1）、.NET 10 App Service、PostgreSQL 17 Flexible Server（默认 Standard_B1ms，32 GiB，7 天备份）及 ordkort 数据库。
+- 数据库采用公网端点加防火墙：子模块读取 App Service 的可能出口 IP，按地址创建精确规则；不允许所有 Azure 服务或整个互联网。出口 IP 共享且可能变化；更换计划或重建时须更新并清理过时规则。
+- 数据库密码为无默认值的安全参数，从终端环境变量读取；连接字符串以 ConnectionStrings__Default 写入 App Service 设置，使用 SSL Mode=VerifyFull，不通过输出暴露。运行环境 Production，沿用同源 API 和现有启动迁移/词表初始化。
+- Bicep 创建资源，CLI 独立上传 artifacts/publish 内容组成的 ZIP；应用启动命令为 dotnet Ordkort.Api.dll。资源建立与应用上传是两个步骤。
+- 当前只编写和本地验证模板，未创建云端资源；部署命令、费用/配额说明和验证边界见 [infra/README.md](../infra/README.md)。后续自动部署可使用 GitHub Actions OIDC，不在仓库里存密钥。
 
 **后续扩展，按价值排序：**
 
