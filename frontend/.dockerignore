@@ -1,0 +1,11 @@
+# 白名单避免把 .env、本机依赖和旧构建文件复制进镜像。
+**
+!package.json
+!package-lock.json
+!index.html
+!vite.config.ts
+!tsconfig*.json
+!src/
+!src/**
+!public/
+!public/**

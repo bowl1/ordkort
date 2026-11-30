@@ -426,6 +426,18 @@ public sealed class Sm2Scheduler : IScheduler
 
 **CI（GitHub Actions）：** 推送和拉取请求时触发，依次运行 `dotnet restore`、`dotnet build`、`dotnet test`，任何一步失败就拦下。
 
+**本地 Docker 一键运行（T6.1a）：**
+
+- `docker compose up -d --build --wait` 启动 postgres、api、frontend。Compose 默认加载根目录 .env 的 POSTGRES_PASSWORD，应用容器内连接字符串指向 `postgres:5432`，不使用宿主机 localhost；不用在宿主机手动 export。
+- PostgreSQL 17 继续使用原 `postgres-data` 卷；宿主机绑定 `127.0.0.1:5433`，API 绑定 `127.0.0.1:5051`，静态前端绑定 `127.0.0.1:5173`，避开已有服务。旧本机端口覆盖文件继续兼容，不创建另一份数据库卷。
+- API Dockerfile 多阶段构建：SDK 还原/发布，ASP.NET Alpine 运行时以非 root 用户运行；Data/verbs.json 随发布复制。启动沿用现有自动迁移和幂等词表初始化，不增加数据库迁移或接口。
+- 前端 Dockerfile 用 Node 26 构建现有依赖，然后 Nginx 提供 dist 静态文件；不使用 Vite 开发服务器。浏览器请求 `http://localhost:5051`，地址在构建时传入；本机前端 .env 不进入 Docker 构建上下文。
+- 根和前端 .dockerignore 白名单分别限制需要的构建文件，排除本地密码、Git 历史、node_modules 和 bin/obj。数据库密码只从根 .env 注入服务环境，不写入 Dockerfile 或前端构建参数。
+- depends_on + service_healthy 等待数据库就绪后再启动 API，API 健康后再启动前端；三个服务各有健康检查，restart: unless-stopped。API 在初始化完成后才监听，因此该启动阶段的 /health 可用于确认初始化已结束；它仍不持续探测数据库。
+- API 使用 Development，以保留本地 Scalar 和现有精确 CORS 策略；仅绑定回环地址，此任务不是云端或公开部署。docker compose down 默认保留命名卷；再次 up 继续使用原数据。
+- 先写只读集成检查 scripts/check-compose.mjs，在缺少应用服务时确认失败；随后验证所有容器健康、静态资源、API、词表、容器间连通和 CORS，并比较切换前后及重启后的数据指纹。宿主机源码开发前先停止应用容器，避免端口冲突。
+- 官方参考：[Compose 启动顺序](https://docs.docker.com/compose/how-tos/startup-order/)、[ASP.NET Docker 多阶段构建](https://learn.microsoft.com/aspnet/core/host-and-deploy/docker/building-net-docker-images?view=aspnetcore-10.0)。
+
 **部署（可选）：**
 
 - 用多阶段 Dockerfile 打包 API

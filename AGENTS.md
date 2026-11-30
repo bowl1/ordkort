@@ -75,12 +75,16 @@ Ordkort/
 dotnet tool install --global dotnet-ef
 cp .env.example .env
 
-# local database
-docker compose up -d
+# all services (database, API, static frontend)
+docker compose up -d --build --wait
+
+# source development: release application ports, retain the database
+docker compose stop api frontend
+docker compose up -d postgres
 
 # backend
 dotnet ef database update --project src/Ordkort.Api
-dotnet run --project src/Ordkort.Api
+dotnet run --project src/Ordkort.Api -- --urls http://localhost:5051
 
 # tests (Docker must be running: Testcontainers starts its own PostgreSQL)
 dotnet test
@@ -92,9 +96,10 @@ cd frontend && npm install && npm run dev
 ## Configuration
 
 - Connection string key: `ConnectionStrings:Default` (env var `ConnectionStrings__Default`).
-- docker-compose: image `postgres:17`, port `5432`, database `ordkort`, user `ordkort`, password from `.env` (`POSTGRES_PASSWORD`).
+- docker-compose: image `postgres:17`, host port `5433` (container port `5432`), database `ordkort`, user `ordkort`, password from `.env` (`POSTGRES_PASSWORD`).
 - Never commit secrets. `.env` is in `.gitignore`; only `.env.example` with placeholder values is committed.
 - Frontend reads the API base URL from `VITE_API_URL` (default `http://localhost:5000`).
+- Compose serves the frontend at `http://localhost:5173` and API at `http://localhost:5051`; the container connection uses `postgres:5432`. See README for manual source-development connection setup.
 - CORS: allow the Vite dev origin `http://localhost:5173` in Development only.
 
 ## Object-oriented design (keep to this)

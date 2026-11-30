@@ -2,16 +2,40 @@
 
 React + Vite + TypeScript。显示固定卡组和待复习数量，点击“开始复习 / 查看复习”进入翻卡练习。支持加载、空列表、错误重试和窄屏布局。
 
-## 本地运行
+## Docker 一键运行
+
+在仓库根目录配置 `.env` 中的 POSTGRES_PASSWORD，然后执行：
+
+```bash
+docker compose up -d --build --wait
+```
+
+打开 http://localhost:5173，无需分别启动前后端。镜像先用 Node 构建，再用 Nginx 提供静态文件；浏览器 API 地址在构建时设为 http://localhost:5051，修改前端源文件后需重新 build。
+
+Docker 构建不会复制本机 `.env`、node_modules 或 dist；前端只使用公开的构建参数，不接触数据库密码。Vite 开发服务器不是这个运行方式的一部分。
+
+## 本机源码开发
 
 需要 Node.js 20.19+（20 系列）或 22.12+；本次使用 Node 26 验证。版本要求见 [Vite 官方指南](https://vite.dev/guide/)。
 
-先按仓库根目录 README 配置并启动 PostgreSQL 和 API，然后在另一个终端执行：
+若 Docker 应用容器已运行，先释放 API 和前端端口。在仓库根目录执行：
+
+```bash
+docker compose stop api frontend
+docker compose up -d postgres
+set -a
+source .env
+set +a
+export ConnectionStrings__Default="Host=127.0.0.1;Port=5433;Database=ordkort;Username=ordkort;Password=${POSTGRES_PASSWORD}"
+dotnet run --project src/Ordkort.Api -- --urls http://localhost:5051
+```
+
+然后在另一个终端执行（已有 frontend/.env 时沿用其配置）：
 
 ```bash
 cd frontend
 npm ci
-npm run dev
+VITE_API_URL=http://localhost:5051 npm run dev
 ```
 
 打开 http://localhost:5173。开发端口固定为 5173；若被占用，Vite 会报错，不会切换到后端未允许的端口。

@@ -115,6 +115,12 @@ Frontend has no test framework yet (do not add one without asking). Check each t
 
 ## Milestone 6 — Ship it
 
+- [x] **T6.1a Local Compose startup**
+  - **Status:** completed on `feat/t6.1a-compose-local` (not merged). Integration check first failed because api was absent. Images built successfully; three services are healthy. Existing decks/cards/reviews/migration fingerprints match before switching and after restart. A separate fresh project verified 2 migrations, 6 decks and 515 cards, then its disposable volume was removed. All 120 backend tests pass; Release build has zero warnings/errors; frontend build/lint pass. Actual local stack remains running. No new NuGet/npm packages or schema changes.
+  - API and frontend multi-stage Dockerfiles, build-context ignore rules, all three Compose services with health-based dependencies.
+  - One command starts the stack on loopback ports 5173 / 5051 / 5433; reuse the existing database volume and private password.
+  - **Tests first:** read-only Compose integration check fails when api/frontend services are missing. Verify build, connected services, static files, vocabulary and data preservation across switching/restart; run existing backend/frontend checks.
+
 - [ ] **T6.1 Docker and deployment (optional)** — Dockerfile for the API; deploy to Azure Container Apps with a managed PostgreSQL; secrets via environment variables.
 - [ ] **T6.2 README** — screenshots or GIF, architecture diagram, how to run, what I learned, SM-2 explanation.
 

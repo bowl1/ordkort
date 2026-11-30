@@ -36,27 +36,33 @@ through `ApplySchedule`.
 
 ## Getting started
 
-Requirements: .NET 10 SDK, Docker, Node.js 20+
+One-click local runtime: Docker Desktop with Docker Compose. .NET 10 SDK and Node.js are only needed for running source code or checks on the host.
 
 The API provides `/health`, development API documentation, the initial EF Core data model and migration, read-only deck endpoints at `/api/decks`, read-only card listing/search endpoints, and due-card queries at `/api/decks/{deckId}/due?limit=20`. Reviews can be submitted to `POST /api/cards/{id}/review` with `{ "quality": 4 }`; the API applies SM-2 and records the review atomically. Global statistics are available at `GET /api/stats`. The React frontend lists fixed decks and due counts, and supports flip-card reviews with four ratings and keyboard shortcuts.
 
 The app uses a fixed 515-entry vocabulary: users can browse, search, review and view statistics. Deck/card creation, editing and deletion are removed. Existing databases and review progress are preserved; no reset or new migration is needed. The only business write endpoint is review submission.
 
-Set up the local database once:
+For first setup, copy `.env.example` to `.env` and replace the password. Keep your existing `.env` if already configured. Then one command starts the database, API and frontend:
 
 ```bash
-cp .env.example .env
-# Edit .env and replace the POSTGRES_PASSWORD placeholder before starting PostgreSQL.
-docker compose up -d
+docker compose up -d --build --wait
 ```
 
-Set the API connection string to match your local .env password (the API does not load .env automatically), then start the API:
+- App: http://localhost:5173
+- API documentation: http://localhost:5051/scalar
+- PostgreSQL on the host: `127.0.0.1:5433`
+
+Compose loads the password from `.env`, waits for PostgreSQL readiness, then starts the API and static frontend. No manual connection-string export or separate `dotnet run` / `npm run dev` is needed. The first build downloads images and dependencies; later builds reuse cached layers.
 
 ```bash
-export ConnectionStrings__Default='Host=localhost;Port=5432;Database=ordkort;Username=ordkort;Password=YOUR_LOCAL_PASSWORD'
-dotnet run --project src/Ordkort.Api
-# http://localhost:5000/scalar
+docker compose logs -f api   # API logs
+# Stop all three services; the named database volume is retained.
+docker compose down
+# Start again using the existing images and data.
+docker compose up -d --wait
 ```
+
+The local stack uses Development for API documentation/CORS and binds ports only on loopback. It is not a public deployment configuration. Database data stays in the existing `postgres-data` volume. Browser API requests use `localhost:5051`; container-to-container database requests use `postgres:5432`.
 
 Startup applies migrations and imports the bundled vocabulary only if there are no decks. The 515 entries form six decks (100/100/100/100/100/15 cards). Restarting fills blank learning fields on cards matching both source rank and infinitive, preserving existing content, original vocabulary and review progress. `rank` / `frequencyRank` is the source-list order, not a verified frequency ranking.
 
@@ -66,16 +72,13 @@ Each entry includes a Danish example, Chinese translation, usage notes and Danis
 
 The frontend shows deck summaries and review cards with forms, meanings, examples, usage and available IPA. Pronunciation playback remains later frontend work. Browser speech synthesis depends on an available Danish voice; API pronunciation fields alone do not play audio.
 
-Start the frontend in another terminal:
+For source-code development instead of Docker-hosted application containers, stop `api` and `frontend` first to free their ports, keep the Compose database running, and follow [source development setup](frontend/README.md). Vite uses `VITE_API_URL` (default `http://localhost:5000`); the Docker frontend sets it to `http://localhost:5051` at build time. Frontend checks: `npm run build` and `npm run lint` inside `frontend/`.
+
+After Compose is healthy, an optional read-only integration check (requires Node.js) verifies the built frontend, API, database and CORS:
 
 ```bash
-cd frontend
-npm ci
-npm run dev
-# http://localhost:5173
+node scripts/check-compose.mjs
 ```
-
-It reads `VITE_API_URL` (default `http://localhost:5000`). Development CORS allows only `http://localhost:5173`; frontend dev port 5173 is fixed. See [frontend setup](frontend/README.md) for configuration, checks and an alternate API port if 5000 is already occupied. Frontend checks: `npm run build` and `npm run lint` inside `frontend/`.
 
 Run the tests with Docker running. Testcontainers starts a separate temporary PostgreSQL instance and resets its database between tests; it does not use the local Compose database:
 

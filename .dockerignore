@@ -1,0 +1,10 @@
+# 只发送 API 所需文件，本地密码、Git 历史和前端不进入构建上下文。
+**
+!global.json
+!src/
+!src/Ordkort.Api/
+!src/Ordkort.Api/**
+**/bin/
+**/obj/
+**/appsettings.*.local.json
+**/.env*
