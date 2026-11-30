@@ -1,7 +1,12 @@
+// using 关联目标模板；此文件只提供输入值，不声明 Azure 资源。
 using './main.bicep'
 
 // 可以提交非敏感参数；密码只在执行命令时从终端环境读取。
+// 资源实际名称还会拼接模板根据资源组 ID 计算的后缀。
 param namePrefix = 'ordkort'
+// 应用计算资源与数据库计算资源分别选规格，二者独立计费。
 param appServiceSku = 'B1'
 param postgresSku = 'Standard_B1ms'
+// 读取执行 Azure CLI 的本机进程环境，不是读取 Azure 网站的环境变量。
+// 变量不存在时编译会失败；不要用真实密码替换下面这个表达式。
 param postgresPassword = readEnvironmentVariable('ORDKORT_DB_PASSWORD')
