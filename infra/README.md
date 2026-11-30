@@ -12,7 +12,11 @@
 
 `param` 是部署时输入，`resource` 声明需要的 Azure 资源，`output` 返回非敏感部署结果。`module` 把防火墙规则拆成一个子部署：网站建好后才知道出口 IP，子部署收到这些地址后才能确定规则数量。
 
-默认配置是单实例 App Service B1、PostgreSQL Standard_B1ms、32 GiB 存储和 7 天备份，无高可用。App Service、数据库和 Key Vault 操作均需分别核对计费；当前网站模板仍为 B1，用户要求的 F1 调整尚未实施。部署前在订阅所在地区核对 [App Service 价格](https://azure.microsoft.com/pricing/details/app-service/linux/) 和 [PostgreSQL 价格](https://azure.microsoft.com/pricing/details/postgresql/flexible-server/)。规格、地区和配额是否可用需要在自己的订阅中确认。
+默认配置是 App Service F1（Free，共享计算资源）、PostgreSQL Standard_B1ms、32 GiB 存储和 7 天备份，无高可用。模板只允许网站选择 F1，关闭 Always On，并省略专用实例数量配置。健康检查路径 /health 继续保留，但 F1 不支持扩展实例来实现故障切换。
+
+F1 每天有 60 分钟 CPU 用量额度，不是网站只能访问一小时；空闲后可能卸载，再次访问会有冷启动。它适合学习和演示，不承诺全天候可用。见 [Linux App Service 价格及配额](https://azure.microsoft.com/pricing/details/app-service/linux/)。
+
+网站 F1 免费不代表整个方案免费：PostgreSQL 的计算、存储和备份是否免费取决于订阅资格及剩余额度；Key Vault 操作单独核对计费。部署前检查 [PostgreSQL 价格](https://azure.microsoft.com/pricing/details/postgresql/flexible-server/)，以及自己的免费服务使用情况。地区、规格和订阅配额是否可用仍需云端验证；模板不会自动降级或改用付费规格。
 
 ## 1. 本地检查
 
@@ -51,7 +55,7 @@ export ORDKORT_DB_PASSWORD
 
 部署账号除了资源创建和秘密写入权限，还必须有 `Microsoft.Authorization/roleAssignments/write`，以便为网站身份授予读取权限。Owner 通常具备所需角色分配能力，单独的 Contributor 不具备。模板不自动给部署者授予读取秘密的权限。
 
-修改 `main.bicepparam` 的非敏感参数即可选择规格。`namePrefix` 使用 3–12 个小写字母或数字，以字母开头；模板根据资源组 ID 添加稳定后缀。
+可在 `main.bicepparam` 修改非敏感参数；网站规格限定为 F1，数据库规格独立选择。`namePrefix` 使用 3–12 个小写字母或数字，以字母开头；模板根据资源组 ID 添加稳定后缀。
 
 ## 3. 预览，然后创建基础设施
 
@@ -156,3 +160,6 @@ Key Vault 的 Standard 秘密操作有独立计费规则；不能仅凭 F1 或 P
 
 - [App Service Key Vault 引用](https://learn.microsoft.com/azure/app-service/app-service-key-vault-references)
 - [Key Vault RBAC 权限](https://learn.microsoft.com/azure/key-vault/general/rbac-guide)
+
+- [Always On 配置](https://learn.microsoft.com/azure/app-service/configure-common)
+- [免费层健康检查限制](https://learn.microsoft.com/azure/app-service/monitor-instances-health-check#limitations)

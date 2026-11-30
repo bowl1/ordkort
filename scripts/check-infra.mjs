@@ -26,7 +26,15 @@ try {
   }
   assert.equal(template.parameters.postgresPassword.type.toLowerCase(), 'securestring')
   assert.equal(template.parameters.postgresPassword.defaultValue, undefined)
+  // 免费规格必须同时调整层级和常驻配置，避免只换参数仍部署付费计划。
+  assert.equal(template.parameters.appServiceSku.defaultValue, 'F1')
+  assert.deepEqual(template.parameters.appServiceSku.allowedValues, ['F1'])
+  const plan = resource('Microsoft.Web/serverfarms')
+  assert.equal(plan.sku.name, "[parameters('appServiceSku')]")
+  assert.equal(plan.sku.tier, 'Free')
+  assert.equal(plan.sku.capacity, undefined)
   const app = resource('Microsoft.Web/sites')
+  assert.equal(app.properties.siteConfig.alwaysOn, false)
   assert.equal(app.properties.httpsOnly, true)
   assert.equal(app.properties.siteConfig.linuxFxVersion, 'DOTNETCORE|10.0')
   assert.equal(app.properties.siteConfig.minTlsVersion, '1.2')
@@ -77,6 +85,8 @@ try {
     cwd: root, encoding: 'utf8', env: { ...process.env, ORDKORT_DB_PASSWORD: 'CompilationOnly-Example123!' },
   })
   assert.equal(result.status, 0, result.stderr || result.error?.message)
+  const parameters = JSON.parse(readFileSync(join(temporary, 'params.json'), 'utf8'))
+  assert.equal(parameters.parameters.appServiceSku.value, 'F1')
   console.log('Infrastructure compile and configuration checks passed (no Azure deployment).')
 } finally {
   rmSync(temporary, { recursive: true, force: true })

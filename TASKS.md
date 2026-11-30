@@ -153,6 +153,12 @@ Frontend has no test framework yet (do not add one without asking). Check each t
   - **Tests first:** added checks fail on the original direct connection string; verify secure input, vault, identity, read-only role/scope, secret/reference and deployment dependencies. Existing 134 tests pass before implementation.
   - **Status:** completed on `feat/t6.1e-key-vault` (not merged). Bicep compilation and secret/reference/identity/RBAC/dependency checks pass without compiler warnings. Release build: zero warnings/errors; all 134 application tests pass. No packages, API/model changes, cloud login or resource deployment. Live reference resolution and RBAC propagation remain deployment checks; F1 changes remain separate.
 
+- [x] **T6.1f Free App Service plan**
+  - Restrict App Service SKU to F1 in template and parameter example; use Free tier, disable Always On, omit dedicated instance capacity.
+  - Preserve Key Vault, PostgreSQL, HTTPS and health path; document shared CPU limits, cold starts and separate database/secret costs.
+  - **Tests first:** added configuration checks fail with B1 != F1 before template changes; verify template defaults/allowed values, Free tier, capacity, Always On and compiled example parameters.
+  - **Status:** completed on `feat/t6.1f-free-app-service` (not merged). New checks first failed on B1 != F1, then Bicep/template-parameter/configuration checks passed with no compiler warnings. Release build: zero warnings/errors; all 134 application tests pass. No cloud login, resource updates or new packages. Subscription quota and live deployment remain unverified.
+
 - [ ] **T6.2 README** — screenshots or GIF, architecture diagram, how to run, what I learned, SM-2 explanation.
   - **Status:** README text updated on `feat/t6.2-readme` (not merged): current features/scope, Docker first setup without relying on .env.example, operations, Mermaid architecture, repository guide, API table, SM-2 rules/example, checks, common problems, learning focus and vocabulary provenance. Local links, data counts and the worked example verified; Compose read-only integration passes. Release build: zero warnings/errors; all 126 existing tests pass.
   - Real screenshots and browser/mobile checks remain pending: browser access host is unavailable. No simulated screenshot or empty image link added. Task remains unchecked until screenshot work is completed. Documentation-only; no new behavior tests or application changes.

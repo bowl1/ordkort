@@ -455,7 +455,7 @@ public sealed class Sm2Scheduler : IScheduler
 
 **部署（可选）：**
 
-- `infra/main.bicep` 创建 Linux App Service Plan（默认 B1）、.NET 10 App Service、PostgreSQL 17 Flexible Server（默认 Standard_B1ms，32 GiB，7 天备份）及 ordkort 数据库。
+- `infra/main.bicep` 创建 Linux App Service Plan（限定 F1 / Free，关闭 Always On，不声明专用实例数量）、.NET 10 App Service、PostgreSQL 17 Flexible Server（默认 Standard_B1ms，32 GiB，7 天备份）及 ordkort 数据库。
 - 数据库采用公网端点加防火墙：子模块读取 App Service 的可能出口 IP，按地址创建精确规则；不允许所有 Azure 服务或整个互联网。出口 IP 共享且可能变化；更换计划或重建时须更新并清理过时规则。
 - 数据库密码为无默认值的安全参数，从终端环境变量读取；完整连接字符串以秘密写入 Key Vault，使用 SSL Mode=VerifyFull；App Service 的 ConnectionStrings__Default 保存 Key Vault 引用，不通过输出暴露密码或连接字符串。运行环境 Production，沿用同源 API 和现有启动迁移/词表初始化。
 - Bicep 创建资源，CLI 独立上传 artifacts/publish 内容组成的 ZIP；应用启动命令为 dotnet Ordkort.Api.dll。资源建立与应用上传是两个步骤。
@@ -484,4 +484,9 @@ public sealed class Sm2Scheduler : IScheduler
 - 数据库连接字符串保存为 database-connection 秘密；安全密码参数仍用于配置 PostgreSQL 账号及秘密内容。App Service 启用系统分配托管身份，在该保管库范围授予 Key Vault Secrets User 只读角色。
 - 应用设置仅保存不带版本的 Key Vault 引用；平台解析后供 .NET GetConnectionString("Default") 使用，不新增 SDK 或修改业务 API/模型。设置依赖秘密、读取授权及数据库创建完成；RBAC 实际传播和引用解析须部署后验证。
 - 角色分配需要部署者有相应授权权限。更换密码需要同步数据库和秘密；平台刷新有缓存。保管库删除后恢复、网站身份重建与旧角色清理见 infra/README.md。Key Vault 操作单独核对费用。
-- 此任务只改模板和本地验证；没有创建云端资源。F1 修改为后续独立任务，当前模板仍为 B1。
+- 此任务只改模板和本地验证；没有创建云端资源。F1 免费规格调整见后续 T6.1f。
+
+
+### App Service F1 免费规格（T6.1f）
+
+主模板与参数文件均使用 F1，允许值仅包含 F1；Plan 层级为 Free，不声明专用实例 capacity，网站 alwaysOn=false。保留 .NET 10、HTTPS、健康检查路径、Key Vault 引用和数据库防火墙。F1 使用共享计算资源，每日有 CPU 配额，空闲后可卸载并产生冷启动；免费层健康检查不提供扩展实例故障切换。数据库仍为 Standard_B1ms，其免费资格/额度及 Key Vault 费用单独核对。当前仅修改本地模板，未更新任何云资源；实际地区/配额和部署行为需云端验证。

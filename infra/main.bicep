@@ -12,9 +12,9 @@ param location string = resourceGroup().location
 @maxLength(12)
 param namePrefix string = 'ordkort'
 
-@description('Linux App Service 付费规格，演示项目默认使用 B1。')
-@allowed(['B1', 'B2', 'B3'])
-param appServiceSku string = 'B1'
+@description('Linux App Service 免费规格；当前学习项目仅允许 F1，避免误选付费计划。')
+@allowed(['F1'])
+param appServiceSku string = 'F1'
 
 @description('PostgreSQL Burstable 规格，部署前检查所在地区的可用性和价格。')
 @allowed(['Standard_B1ms', 'Standard_B2s'])
@@ -44,9 +44,8 @@ resource plan 'Microsoft.Web/serverfarms@2024-11-01' = {
   kind: 'linux'
   sku: {
     name: appServiceSku
-    tier: 'Basic'
-    // 单实例适合当前演示；不是数据库数量，也不是 CPU 核数。
-    capacity: 1
+    // F1 使用共享计算资源，不声明付费专用实例的 capacity。
+    tier: 'Free'
   }
   properties: {
     // Azure 对 Linux App Service Plan 要求此属性，不表示预留实例购买。
@@ -130,8 +129,8 @@ resource app 'Microsoft.Web/sites@2024-11-01' = {
       linuxFxVersion: 'DOTNETCORE|10.0'
       // ZIP 解压到网站目录后，执行发布包中的后端入口 DLL。
       appCommandLine: 'dotnet Ordkort.Api.dll'
-      // 避免应用因空闲而卸载；这不保证程序永远不会重启或发生故障。
-      alwaysOn: true
+      // F1 不支持 Always On；空闲后可能卸载，下次访问需要重新启动。
+      alwaysOn: false
       // 使用 CLI 上传 ZIP，所以关闭不需要的 FTP/FTPS 发布入口。
       ftpsState: 'Disabled'
       // 网站与部署管理端点都至少使用 TLS 1.2。SCM 是部署管理端点。
