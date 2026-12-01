@@ -118,11 +118,11 @@ az deployment group show \
 
 ## 前端 GitHub 自动部署与首次迁移顺序
 
-当前仓库有完整工作流 `.github/workflows/frontend-deploy.yml`，无需 SWA CLI 或额外 npm 包。Bicep 使用部署令牌模式创建静态站点（provider: Custom），代码来源仍是 GitHub 仓库；不会通过 GitHub PAT 自动创建工作流或 Secret。不要同时在 Portal 生成另一份发布工作流，以免重复部署。
+当前仓库的 frontend-deploy.yml 和 backend-deploy.yml 分别发布前后端。两者使用 azure/login 的 OIDC 登录，不需要 SWA CLI、GitHub PAT、客户端密码或发布配置文件。SWA 的上传接口仍使用部署令牌，但只在 OIDC 登录后读取到运行中工作流，立即屏蔽，不长期保存在 GitHub Secrets 中。Bicep 保留 provider: Custom 的令牌上传模式，不把它伪称为纯 OIDC 上传；OIDC 负责 Azure 管理端的身份认证。不要同时在 Portal 生成另一份发布工作流，以免重复部署。
 
 迁移应按以下顺序执行，当前修改没有替你执行任何云操作：
 
-1. 将这个任务的代码合并到自己的 GitHub 仓库主分支；当前本地仓库未配置 remote，需要先按你的仓库地址配置。首次未配置变量/Secret 时工作流会失败，配置后可手动重跑。工作流仅监听 main 的 frontend/ 或自身变化，并支持手动运行；如果主分支名字不同，修改工作流中的 main。
+1. 将这个任务的代码合并到自己的 GitHub 仓库主分支；当前 remote 指向 bowl1/ordkort，OIDC 默认信任该仓库的 main 分支；使用其他仓库时先修改 infra/main.bicepparam 的 githubRepository。首次未配置 Variables 或联合身份时工作流会失败，配置后可手动重跑。工作流仅监听 main 的 frontend/ 或自身变化，并支持手动运行；如果主分支名字不同，同时修改工作流触发分支和 Bicep 联合凭据中的 main。
 2. 执行 `bash scripts/deploy-azure.sh --infra`。预览确认后，Bicep 新增 Static Web App，并将精确来源写入后端配置；随后上传 API-only 包，保留原数据库及 Key Vault。使用现有密码，不要更改资源组、名称前缀或已有资源地区。
 3. 查询这次部署输出（下面都是公开地址/名称，不含秘密）：
 
@@ -132,7 +132,7 @@ az deployment group show \
   --query properties.outputs --output json
 ```
 
-4. GitHub 仓库 → Settings → Secrets and variables → Actions：创建 **Variable** `VITE_API_URL`，值为输出的 `appUrl`（后端 HTTPS 根地址，不带 /api）。创建 **Secret** `AZURE_STATIC_WEB_APPS_API_TOKEN`，值为新静态站点 Overview → Manage deployment token 中的令牌。不要把令牌粘贴进代码、日志或聊天，Bicep 不输出它。
+4. 按下方 OIDC 一次性配置表设置 GitHub Variables。前端的 VITE_API_URL 使用输出的 appUrl（后端 HTTPS 根地址，不带 /api）。无需创建 AZURE_STATIC_WEB_APPS_API_TOKEN Secret，也不要手动复制部署令牌。
 5. GitHub → Actions → Deploy frontend → Run workflow，或在配置完成后推送一次 frontend/ 改动。工作流用 Node 26 执行 npm ci、lint、build，然后上传预构建的 frontend/dist。
 6. 打开输出的 frontendUrl，检查卡组、搜索和复习；浏览器 Network 中 API 请求应发往 appUrl，后端响应只允许这个前端来源。原 App Service 根地址不再提供 React 页面；更新书签。若 SWA 尚未上传内容，暂时看到平台默认页面属正常。
 
@@ -143,6 +143,44 @@ az deployment group show \
 Static Web Apps Free 有独立限额；数据库和 Key Vault 的费用单独核对。前端失败可在 GitHub Actions 日志中排查，后端日志继续在 App Service 查看。资源组内的已创建数据库和秘密不应因前端构建失败而删除重建。
 
 官方参考：[GitHub 来源创建静态站点](https://learn.microsoft.com/azure/static-web-apps/get-started-portal)、[预构建文件发布](https://learn.microsoft.com/azure/static-web-apps/build-configuration)、[SWA 配置文件](https://learn.microsoft.com/azure/static-web-apps/configuration)。
+
+## 前后端 OIDC 自动部署的一次性配置
+
+```text
+GitHub main → 短期 OIDC token → Entra 联合身份 → Azure 登录
+                                    ├→ 后端：Azure CLI 上传 API ZIP
+                                    └→ 前端：运行时读取 SWA 令牌 → 上传 dist
+```
+
+Bicep 新增用户分配托管身份 githubDeployer，并建立信任：issuer 为 token.actions.githubusercontent.com，audience 为 api://AzureADTokenExchange，subject 为 repo:bowl1/ordkort:ref:refs/heads/main。两个工作流都只从 main 发布，手动运行时也必须选 main；PR 或其他仓库不能使用这条信任。不要为了修复登录错误把信任放宽到任意仓库或分支。
+
+部署身份在后端应用范围具有 Website Contributor，在静态站点范围具有 Contributor，不是订阅/资源组级 Contributor。它不负责创建基础设施，不直接获得 PostgreSQL 或 Key Vault 的权限。网站原有的系统分配身份仍负责读取 Key Vault；两种身份职责不同。
+
+第一次仍需由有资源创建及角色分配权限的人员，在本地执行 `bash scripts/deploy-azure.sh --infra`。此操作创建联合身份和授权，是之后工作流能够无密码登录的前提。普通代码发布不再次部署 Bicep，不需要数据库密码。
+
+在 GitHub 仓库 Settings → Secrets and variables → Actions → Variables 中配置：
+
+| Variable | Bicep 输出或值 |
+| --- | --- |
+| AZURE_CLIENT_ID | deploymentClientId |
+| AZURE_TENANT_ID | deploymentTenantId |
+| AZURE_SUBSCRIPTION_ID | deploymentSubscriptionId |
+| AZURE_WEBAPP_NAME | appName |
+| AZURE_STATIC_WEB_APP_NAME | frontendName |
+| AZURE_RESOURCE_GROUP | rg-ordkort（未配置时也是这个默认值） |
+| VITE_API_URL | appUrl，不带 /api |
+
+这些都是公开标识或地址，不是密码。没有 AZURE_CREDENTIALS、发布配置文件或长期 SWA 令牌 Secret。若之前已保存旧的 SWA Secret，本工作流不再使用；确认新流程成功后可由你删除旧 Secret。
+
+前端工作流在 Node 26 构建和检查后，通过 OIDC 登录，读取目标 SWA 的 apiKey，只在当前 job 中用 add-mask 屏蔽后传给官方发布动作。这个 apiKey 本身不是短期 OIDC token，只是没有长期保存到 GitHub；部署身份仍需读取该令牌的权限。不要把令牌作为日志、缓存或 artifact 上传。
+
+后端工作流先执行 warning-free build、全部测试和 --api-only 打包，全部成功才 OIDC 登录并运行 az webapp deploy；不需要发布配置文件。清理的是应用文件目录，不是 PostgreSQL 或 Key Vault。
+
+首次授权传播可能延迟；如果 OIDC 登录失败，检查 repository/branch subject 和三个身份 ID。登录成功但部署返回 403，检查目标资源范围角色及传播状态。部署身份没有基础设施权限，工作流不应运行 Bicep 或重置数据库密码。
+
+本地验证工作流需要现有 Python/PyYAML，只读取 YAML，不运行 Actions：`python3 scripts/check-oidc-workflows.py`。本次未安装任何新 npm/NuGet 包，也没有执行云端身份创建、角色分配、推送或部署；真实 OIDC 交换及发布仍需你配置 Variables 后在 GitHub 验证。
+
+参考：[Azure Login OIDC](https://learn.microsoft.com/azure/developer/github/connect-from-azure-openid-connect)、[App Service GitHub 发布](https://learn.microsoft.com/azure/app-service/deploy-github-actions)、[SWA 发布动作参数](https://github.com/Azure/static-web-apps-deploy/blob/v1/action.yml)。
 
 ## Key Vault 工作方式与排查
 

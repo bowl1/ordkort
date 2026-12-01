@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 concurrency:
   group: frontend-production
@@ -21,8 +22,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      # API 根地址是公开配置；部署令牌只保存在 GitHub Secret。
+      # API 地址和身份 ID 都是公开配置，不保存长期部署凭据。
       VITE_API_URL: ${{ vars.VITE_API_URL }}
+      AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP || 'rg-ordkort' }}
+      AZURE_STATIC_WEB_APP_NAME: ${{ vars.AZURE_STATIC_WEB_APP_NAME }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -44,10 +47,26 @@ jobs:
       - name: Build frontend
         run: npm run build
         working-directory: frontend
+      - name: Log in to Azure using OIDC
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Read deployment token at runtime
+        id: deployment-token
+        shell: bash
+        run: |
+          set +x
+          # 官方 SWA 发布动作仍使用令牌；这里只在 OIDC 登录后读取，不保存在 GitHub Secrets。
+          token=$(az staticwebapp secrets list --name "$AZURE_STATIC_WEB_APP_NAME" --resource-group "$AZURE_RESOURCE_GROUP" --query properties.apiKey --output tsv)
+          test -n "$token" && test "$token" != null
+          echo "::add-mask::$token"
+          printf 'token=%s\n' "$token" >> "$GITHUB_OUTPUT"
       - name: Deploy built frontend
         uses: Azure/static-web-apps-deploy@v1
         with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          azure_static_web_apps_api_token: ${{ steps.deployment-token.outputs.token }}
           action: upload
           # 使用已在 Node 26 构建好的产物，不依赖平台构建器的 Node 版本。
           app_location: frontend/dist

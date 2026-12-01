@@ -81,6 +81,19 @@ try {
   assert.equal(rule.type, 'Microsoft.DBforPostgreSQL/flexibleServers/firewallRules')
   assert.equal(rule.properties.startIpAddress, rule.properties.endIpAddress)
   assert.ok(rule.copy, 'Generate a rule for every application outbound IP')
+  // GitHub 部署身份只信任指定仓库的 main 分支，不直接授予数据库/Key Vault 权限。
+  resource('Microsoft.ManagedIdentity/userAssignedIdentities')
+  const federation = resource('Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials')
+  assert.equal(federation.properties.issuer, 'https://token.actions.githubusercontent.com')
+  assert.deepEqual(federation.properties.audiences, ['api://AzureADTokenExchange'])
+  assert.match(federation.properties.subject, /repo:.*:ref:refs\/heads\/main/)
+  const deploymentRoles = resources.filter((item) => item.type === 'Microsoft.Authorization/roleAssignments' &&
+    item.properties.principalId.includes('Microsoft.ManagedIdentity/userAssignedIdentities'))
+  assert.equal(deploymentRoles.length, 2)
+  assert.ok(deploymentRoles.some((item) => item.scope.includes('Microsoft.Web/sites') &&
+    item.properties.roleDefinitionId.includes('de139f84-1756-47ae-9be6-808fbbe84772')))
+  assert.ok(deploymentRoles.some((item) => item.scope.includes('Microsoft.Web/staticSites') &&
+    item.properties.roleDefinitionId.includes('b24988ac-6180-42a0-ab88-20f7382dd24c')))
   for (const [name, value] of Object.entries(template.outputs)) {
     assert.doesNotMatch(name, /password|connectionString/i)
     assert.doesNotMatch(JSON.stringify(value), /postgresPassword/)

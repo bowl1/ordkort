@@ -15,6 +15,10 @@ param staticWebAppLocation string = 'westeurope'
 @maxLength(12)
 param namePrefix string = 'ordkort'
 
+@description('允许 GitHub Actions 部署的 owner/repository，仅信任该仓库 main 分支。')
+@minLength(3)
+param githubRepository string = 'bowl1/ordkort'
+
 @description('Linux App Service 免费规格；当前学习项目仅允许 F1，避免误选付费计划。')
 @allowed(['F1'])
 param appServiceSku string = 'F1'
@@ -254,3 +258,48 @@ output databaseHost string = postgres.properties.fullyQualifiedDomainName
 output keyVaultName string = vault.name
 output frontendName string = frontend.name
 output frontendUrl string = 'https://${frontend.properties.defaultHostname}'
+
+
+// 部署身份与网站读取 Key Vault 的运行身份分开，不需要客户端密码。
+resource githubDeployer 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
+  name: '${namePrefix}-github-${suffix}'
+  location: location
+}
+
+// GitHub 为 main 分支签发短期 OIDC token，Entra 校验仓库、分支与 audience。
+resource githubTrust 'Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials@2023-01-31' = {
+  parent: githubDeployer
+  name: 'github-main'
+  properties: {
+    issuer: 'https://token.actions.githubusercontent.com'
+    subject: 'repo:${githubRepository}:ref:refs/heads/main'
+    audiences: ['api://AzureADTokenExchange']
+  }
+}
+
+// Website Contributor 只作用于这个 API 应用，不授予订阅级权限。
+resource githubApiRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  scope: app
+  name: guid(app.id, githubDeployer.id, 'api-deployment')
+  properties: {
+    principalId: githubDeployer.properties.principalId
+    principalType: 'ServicePrincipal'
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'de139f84-1756-47ae-9be6-808fbbe84772')
+  }
+}
+
+// Contributor 严格限定到这个静态站点，用于读取发布令牌并部署；不是资源组/订阅 Contributor。
+resource githubFrontendRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  scope: frontend
+  name: guid(frontend.id, githubDeployer.id, 'frontend-deployment')
+  properties: {
+    principalId: githubDeployer.properties.principalId
+    principalType: 'ServicePrincipal'
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'b24988ac-6180-42a0-ab88-20f7382dd24c')
+  }
+}
+
+// 这些 ID 是公开标识，不是密码；配置为 GitHub Variables 即可。
+output deploymentClientId string = githubDeployer.properties.clientId
+output deploymentTenantId string = tenant().tenantId
+output deploymentSubscriptionId string = subscription().subscriptionId

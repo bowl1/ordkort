@@ -495,8 +495,17 @@ public sealed class Sm2Scheduler : IScheduler
 
 - Static Web Apps 使用 Free 规格，资源地区默认 westeurope（单独参数），不改变已有 App Service、PostgreSQL、Key Vault 的名称或地区。Bicep 创建静态站点，输出 frontendName/frontendUrl；不保存 GitHub PAT 或部署令牌、不自动生成第二份工作流。
 - GitHub 仓库中的 frontend-deploy.yml 在 main 前端修改或手动触发时，用 Node 26 执行 npm ci、lint、build，然后上传 frontend/dist。api_location 留空，前端直接访问独立 API；不使用需要 Standard 的 App Service 后端关联。不发布 PR 预览域名。
-- GitHub Variable VITE_API_URL 是后端 HTTPS 根地址（不带 /api）；构建前校验协议和路径。部署令牌只存于 GitHub Secret AZURE_STATIC_WEB_APPS_API_TOKEN；前端及 Bicep 输出均不包含数据库凭据。
+- GitHub Variable VITE_API_URL 是后端 HTTPS 根地址（不带 /api）；构建前校验协议和路径。前端经 OIDC 登录后在工作流运行时读取 SWA 发布令牌并屏蔽，不保存长期 GitHub Secret；前端及 Bicep 输出均不包含数据库凭据（详见 T6.1j）。
 - 后端通过 Cors:FrontendOrigin 配置生产精确来源，Bicep 从静态站点 defaultHostname 填入。只允许 GET/POST、Content-Type，不允许跨域凭据、通配符、HTTP、本机或任意其他静态站点。无配置时继续拒绝生产跨域；非法配置启动失败。CORS 是浏览器策略，不代替用户认证。
 - publish-app.mjs --api-only 不构建或复制 React，并移除旧 wwwroot；deploy-azure.sh 默认使用此模式。原整合打包模式及静态托管测试保留用于本地兼容验证；云端新发布包不包含前端。
 - frontend/public/staticwebapp.config.json 随 Vite 输出，支持页面导航回退，并排除 API/静态资源路径，避免缺失资源被改成 HTML。
 - 当前只实现并本地验证迁移，未创建静态站点、配置 GitHub Secret/Variable、推送代码或修改线上服务。上线步骤见 infra/README.md；现有云端仍需实际迁移验证。
+
+
+### 前后端 GitHub OIDC 发布（T6.1j）
+
+- 保留 Static Web Apps 前端、App Service API、PostgreSQL 和 Key Vault 的拆分结构；frontend-deploy.yml 与 backend-deploy.yml 都使用 azure/login + GitHub id-token:write，不保存客户端密码或发布配置文件。
+- Bicep 创建独立部署用用户分配托管身份，githubRepository 默认 bowl1/ordkort，只信任 main 分支和 AzureADTokenExchange audience；这是部署身份，不是网站读取秘密的运行身份。仅授予目标 API 应用范围 Website Contributor 和目标 SWA 范围 Contributor，不直接授予数据库/Key Vault 或订阅级权限。
+- 前端官方上传动作仍需 SWA apiKey；OIDC 登录后按需读取、add-mask 屏蔽并仅在当前 job 传递，移除对长期 GitHub Secret 的依赖。不把该上传接口描述成直接接受 Entra OIDC token。
+- 后端工作流在构建、测试和 API-only 打包成功后才登录并上传 ZIP。部署工作流不运行 Bicep、不需要数据库密码。首次身份/角色配置由本地有权人员执行基础设施部署。
+- 公开 client/tenant/subscription IDs 与资源名称作为 GitHub Variables；实际信任、权限传播、OIDC 交换和发布需要云端验证。本次仅完成本地代码与检查，不操作远程。

@@ -10,3 +10,6 @@ param postgresSku = 'Standard_B1ms'
 // 读取执行 Azure CLI 的本机进程环境，不是读取 Azure 网站的环境变量。
 // 变量不存在时编译会失败；不要用真实密码替换下面这个表达式。
 param postgresPassword = readEnvironmentVariable('ORDKORT_DB_PASSWORD')
+
+// 与 GitHub OIDC token 中的仓库名称一致；fork 后需明确改成自己的仓库。
+param githubRepository = 'bowl1/ordkort'
