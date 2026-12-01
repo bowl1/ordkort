@@ -1,49 +1,48 @@
-# 本地整合发布包
+# 本地发布包与云端前后端分离
 
-React 构建后的 HTML、JavaScript 和 CSS 位于发布包的 `wwwroot`，由 ASP.NET Core 提供。浏览器使用同源 `/api/...`，Production 不需要启用跨域策略。此步骤只准备本地文件，不创建 Azure 资源。
+当前云端部署结构：React → Azure Static Web Apps，.NET API → App Service。PostgreSQL 和 Key Vault 独立保留。
 
-## 构建
+## 后端发布包
 
-需要 Node.js、npm 和 .NET 10 SDK。在仓库根目录执行：
-
-```bash
-node scripts/publish-app.mjs
-```
-
-脚本执行 `npm ci`、前端构建和 Release `dotnet publish`，最终输出 `artifacts/publish/`。目录已忽略，不提交。脚本显式设置空的 `VITE_API_URL`，防止本机 frontend/.env 中的 localhost 地址进入云端发布包；Compose 的独立 API 地址配置仍可使用。
-
-```text
-artifacts/publish/
-├── Ordkort.Api.dll
-├── Ordkort.Api.runtimeconfig.json
-├── Data/verbs.json
-└── wwwroot/
-    ├── index.html
-    └── assets/
-```
-
-## 本地运行发布结果
-
-先在当前终端设置 `ConnectionStrings__Default`，指向可用的 PostgreSQL（本机 Compose 数据库使用 5433）。不要将密码写进提交文件。运行时工作目录必须是发布目录：
+在仓库根目录执行：
 
 ```bash
-cd artifacts/publish
-ASPNETCORE_ENVIRONMENT=Production dotnet Ordkort.Api.dll --urls http://localhost:5052
+node scripts/publish-app.mjs --api-only
 ```
 
-浏览器访问 http://localhost:5052 。前端页面和 API 均使用此地址。应用沿用启动迁移和幂等初始化；连接现有数据库会保留词库及复习进度。通过界面提交复习会写入配置的数据库。
+输出 `artifacts/publish/`，包含后端 DLL、运行配置和 `Data/verbs.json`，不包含 `wwwroot` 或 React。脚本使用临时目录，成功后替换旧产物，防止混入之前整合部署的页面。
 
-页面路由可以回退到 index.html；未知 `/api`、`/assets`、`/scalar`、`/openapi` 路径和缺失文件返回 404，而不是 HTML。Production 不暴露 Scalar/OpenAPI，现有 API 路由和错误码保持原有行为。
+上传现有 API：
 
-## 验证
+```bash
+bash scripts/deploy-azure.sh
+```
+
+该脚本已经使用 `--api-only`；前端由 GitHub 发布。需要同步 Bicep 时使用 `--infra`，先预览再确认，使用现有数据库密码。
+
+## 前端发布包
+
+前端构建时必须使用后端的公开 HTTPS 根地址，不带 `/api`：
+
+```bash
+cd frontend
+VITE_API_URL=https://YOUR-API.azurewebsites.net npm run build
+npm run lint
+```
+
+`frontend/dist` 交给 Static Web Apps。`staticwebapp.config.json` 从 public 目录随构建复制，页面导航可回退到 index.html，缺失资源与 API 路径不回退成页面。GitHub 构建和部署步骤见 [infra/README.md](../infra/README.md)。不要把数据库密码放进任何 VITE_ 配置。
+
+## 保留的本地整合模式
+
+不带选项的 `node scripts/publish-app.mjs` 仍会将 React 构建结果放入后端发布目录的 wwwroot，供之前的本地整合模式验证；新云端部署不使用该模式。该模式会显式覆盖本机 VITE_API_URL 为空并使用同源请求。
+
+## 检查
 
 ```bash
 dotnet build -c Release --warnaserror
 dotnet test -c Release
-npm --prefix frontend run build
-npm --prefix frontend run lint
+node scripts/check-deploy-script.mjs
+AZURE_CONFIG_DIR=/tmp/ordkort-azure-cli node scripts/check-infra.mjs
 ```
 
-`FrontendHostingTests` 使用临时静态文件验证 Production 下的页面、资源和 404 行为。真实发布包还应验证首页、首页引用的资源、`/health` 与 `/api/decks`。
-
-Bicep 模板和 CLI 部署步骤见 [infra/README.md](../infra/README.md)。先创建 App Service 和托管 PostgreSQL，再上传此目录的内容。当前没有执行云端部署。
+生产 CORS 测试验证只有配置的 HTTPS 前端来源可跨域访问；未配置时继续拒绝。保留的 FrontendHostingTests 验证本地整合托管兼容性。实际云端迁移后还需检查前端页面、浏览器 GET/POST 预检及数据库功能。

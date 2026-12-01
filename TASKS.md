@@ -170,6 +170,12 @@ Frontend has no test framework yet (do not add one without asking). Check each t
   - Comments only; executable lines verified unchanged. Bash syntax and 12 mocked workflow checks pass without Azure access.
   - **Status:** completed on `feat/t6.1h-deploy-comments` (not merged). Executable script lines verified unchanged; Bash syntax and 12 mocked workflow checks pass. Release build: zero warnings/errors; all 134 application tests pass. No new behavior tests needed and no Azure operations executed.
 
+- [x] **T6.1i Static Web Apps frontend**
+  - Host React in Static Web Apps Free and deploy main through GitHub Actions; keep .NET API, PostgreSQL and Key Vault separate.
+  - Add exact configurable production CORS, static navigation config, Bicep frontend/output settings and API-only packaging; preserve local workflows and add Chinese comments.
+  - **Tests first:** production CORS tests initially show 8 failures/18 passes; infrastructure check fails for missing staticSites; deployment mock fails because API-only flag is absent. Existing tests retained.
+  - **Status:** completed on `feat/t6.1i-static-web-apps` (not merged). Release build: zero warnings/errors; all 148 application tests pass. Infrastructure compile check, mocked deployment checks, Bash syntax, frontend build/lint pass; API-only package contains no wwwroot and frontend dist includes staticwebapp.config.json. No cloud writes, push, GitHub setup or new packages; production CORS rule change explicitly approved. Live migration (Bicep --infra, GitHub Variable/Secret, first workflow run) remains pending.
+
 - [ ] **T6.2 README** — screenshots or GIF, architecture diagram, how to run, what I learned, SM-2 explanation.
   - **Status:** README text updated on `feat/t6.2-readme` (not merged): current features/scope, Docker first setup without relying on .env.example, operations, Mermaid architecture, repository guide, API table, SM-2 rules/example, checks, common problems, learning focus and vocabulary provenance. Local links, data counts and the worked example verified; Compose read-only integration passes. Release build: zero warnings/errors; all 126 existing tests pass.
   - Real screenshots and browser/mobile checks remain pending: browser access host is unavailable. No simulated screenshot or empty image link added. Task remains unchecked until screenshot work is completed. Documentation-only; no new behavior tests or application changes.

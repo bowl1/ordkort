@@ -1,18 +1,18 @@
 # Azure App Service 部署
 
-本模板为 Ordkort 创建 Linux App Service、Azure Database for PostgreSQL Flexible Server 和 Azure Key Vault。前后端使用同一个网站，部署包来自 `artifacts/publish/`。
+本模板为 Ordkort 创建 Static Web Apps Free（React 前端）、Linux App Service（.NET API）、Azure Database for PostgreSQL Flexible Server 和 Azure Key Vault。前端由 GitHub Actions 发布，后端部署包来自 `artifacts/publish/`。后端 ZIP 使用 clean 发布以移除旧 React 文件；数据库和 Key Vault 不在应用文件目录中。
 
 ## 文件和资源
 
 | 文件 | 作用 |
 | --- | --- |
-| `main.bicep` | App Service Plan、.NET 10 网站、PostgreSQL 17、ordkort 数据库、Key Vault、托管身份和只读授权 |
+| `main.bicep` | Static Web Apps、App Service Plan、.NET 10 API、PostgreSQL 17、ordkort 数据库、Key Vault、托管身份和只读授权 |
 | `main.bicepparam` | 名称、规格等参数；从环境变量读取数据库密码 |
 | `postgres-firewall.bicep` | 根据网站的可能出口 IP，为数据库逐个创建防火墙规则 |
 
 `param` 是部署时输入，`resource` 声明需要的 Azure 资源，`output` 返回非敏感部署结果。`module` 把防火墙规则拆成一个子部署：网站建好后才知道出口 IP，子部署收到这些地址后才能确定规则数量。
 
-默认配置是 App Service F1（Free，共享计算资源）、PostgreSQL Standard_B1ms、32 GiB 存储和 7 天备份，无高可用。模板只允许网站选择 F1，关闭 Always On，并省略专用实例数量配置。健康检查路径 /health 继续保留，但 F1 不支持扩展实例来实现故障切换。
+前端使用 Static Web Apps Free，资源地区默认 westeurope，可通过 staticWebAppLocation 单独指定，已有后端/数据库地区保持原样。后端默认配置是 App Service F1（Free，共享计算资源）、PostgreSQL Standard_B1ms、32 GiB 存储和 7 天备份，无高可用。模板只允许网站选择 F1，关闭 Always On，并省略专用实例数量配置。健康检查路径 /health 继续保留，但 F1 不支持扩展实例来实现故障切换。
 
 F1 每天有 60 分钟 CPU 用量额度，不是网站只能访问一小时；空闲后可能卸载，再次访问会有冷启动。它适合学习和演示，不承诺全天候可用。见 [Linux App Service 价格及配额](https://azure.microsoft.com/pricing/details/app-service/linux/)。
 
@@ -84,13 +84,13 @@ unset ORDKORT_DB_PASSWORD
 
 ## 4. 上传应用
 
-Bicep 创建基础设施，应用 ZIP 通过 CLI 单独发布。基础设施创建后网站尚无业务代码，此时健康检查可能暂时失败。先完成本地打包：
+Bicep 创建基础设施，应用 ZIP 通过 CLI 单独发布。基础设施创建后网站尚无业务代码，此时健康检查可能暂时失败。先完成本地后端打包：
 
 ```bash
-node scripts/publish-app.mjs
+node scripts/publish-app.mjs --api-only
 ```
 
-将发布目录的**内容**打包，ZIP 根目录直接包含 Ordkort.Api.dll 和 wwwroot：
+将发布目录的**内容**打包，ZIP 根目录直接包含 Ordkort.Api.dll 和 Data/verbs.json（不含 wwwroot）：
 
 ```bash
 (cd artifacts/publish && zip -qr ../ordkort.zip .)
@@ -104,7 +104,7 @@ az webapp deploy \
   --resource-group rg-ordkort \
   --name "$app_name" \
   --src-path artifacts/ordkort.zip \
-  --type zip
+  --type zip --clean true
 
 az deployment group show \
   --resource-group rg-ordkort \
@@ -112,16 +112,44 @@ az deployment group show \
   --query properties.outputs.appUrl.value --output tsv
 ```
 
-打开输出的 HTTPS 网站，验证卡组和复习流程。首次运行沿用应用已有的迁移和词表导入；本地学习进度不会自动迁移到云端。当前应用没有用户账号，所有访问者共享同一份复习进度。
+输出的是后端 HTTPS 地址，可检查 /health 和 /api/decks；React 页面由下方 GitHub 工作流发布到独立前端地址。前端上线后再验证复习流程。首次运行沿用应用已有的迁移和词表导入；本地学习进度不会自动迁移到云端。当前应用没有用户账号，所有访问者共享同一份复习进度。
 
-网站通过 `ConnectionStrings__Default` 的 Key Vault 引用获取实际连接字符串，使用 `SSL Mode=VerifyFull` 验证证书和主机名；运行环境为 Production，不开放开发 CORS 或 Scalar。后续只改业务代码时，重新打包和上传即可。
+网站通过 `ConnectionStrings__Default` 的 Key Vault 引用获取实际连接字符串，使用 `SSL Mode=VerifyFull` 验证证书和主机名；运行环境为 Production，不开放开发 CORS 或 Scalar；Cors__FrontendOrigin 只允许 Bicep 输出的前端 HTTPS 来源。后端代码用脚本发布，前端代码推送到 GitHub main 后自动发布。
+
+## 前端 GitHub 自动部署与首次迁移顺序
+
+当前仓库有完整工作流 `.github/workflows/frontend-deploy.yml`，无需 SWA CLI 或额外 npm 包。Bicep 使用部署令牌模式创建静态站点（provider: Custom），代码来源仍是 GitHub 仓库；不会通过 GitHub PAT 自动创建工作流或 Secret。不要同时在 Portal 生成另一份发布工作流，以免重复部署。
+
+迁移应按以下顺序执行，当前修改没有替你执行任何云操作：
+
+1. 将这个任务的代码合并到自己的 GitHub 仓库主分支；当前本地仓库未配置 remote，需要先按你的仓库地址配置。首次未配置变量/Secret 时工作流会失败，配置后可手动重跑。工作流仅监听 main 的 frontend/ 或自身变化，并支持手动运行；如果主分支名字不同，修改工作流中的 main。
+2. 执行 `bash scripts/deploy-azure.sh --infra`。预览确认后，Bicep 新增 Static Web App，并将精确来源写入后端配置；随后上传 API-only 包，保留原数据库及 Key Vault。使用现有密码，不要更改资源组、名称前缀或已有资源地区。
+3. 查询这次部署输出（下面都是公开地址/名称，不含秘密）：
+
+```bash
+az deployment group show \
+  --resource-group rg-ordkort --name ordkort-infrastructure \
+  --query properties.outputs --output json
+```
+
+4. GitHub 仓库 → Settings → Secrets and variables → Actions：创建 **Variable** `VITE_API_URL`，值为输出的 `appUrl`（后端 HTTPS 根地址，不带 /api）。创建 **Secret** `AZURE_STATIC_WEB_APPS_API_TOKEN`，值为新静态站点 Overview → Manage deployment token 中的令牌。不要把令牌粘贴进代码、日志或聊天，Bicep 不输出它。
+5. GitHub → Actions → Deploy frontend → Run workflow，或在配置完成后推送一次 frontend/ 改动。工作流用 Node 26 执行 npm ci、lint、build，然后上传预构建的 frontend/dist。
+6. 打开输出的 frontendUrl，检查卡组、搜索和复习；浏览器 Network 中 API 请求应发往 appUrl，后端响应只允许这个前端来源。原 App Service 根地址不再提供 React 页面；更新书签。若 SWA 尚未上传内容，暂时看到平台默认页面属正常。
+
+前端构建配置等价于 app_location=frontend、output_location=dist。工作流先显式构建，再用 skip_app_build=true 上传 frontend/dist；api_location 为空，因为后端不是 Azure Functions。没有关联 App Service 后端功能，不需要为此选择 SWA Standard。
+
+生产 CORS 使用 `Cors__FrontendOrigin=https://<静态站点默认域名>`，只允许 GET/POST 与 Content-Type，不放开其他域名或跨域凭据；不会自动允许任意 azurestaticapps.net 域名或 PR 预览。GitHub 是部署来源，不是浏览器请求来源。自定义域名需另行更新明确的允许来源；CORS 不提供用户登录和进度隔离。
+
+Static Web Apps Free 有独立限额；数据库和 Key Vault 的费用单独核对。前端失败可在 GitHub Actions 日志中排查，后端日志继续在 App Service 查看。资源组内的已创建数据库和秘密不应因前端构建失败而删除重建。
+
+官方参考：[GitHub 来源创建静态站点](https://learn.microsoft.com/azure/static-web-apps/get-started-portal)、[预构建文件发布](https://learn.microsoft.com/azure/static-web-apps/build-configuration)、[SWA 配置文件](https://learn.microsoft.com/azure/static-web-apps/configuration)。
 
 ## Key Vault 工作方式与排查
 
 ```text
 终端密码 → 安全部署参数 → PostgreSQL 账号 + Key Vault 中的完整连接字符串
                                                ↑ 只读 RBAC 授权
-浏览器 → App Service（系统分配托管身份）→ 平台解析秘密引用 → .NET 配置
+浏览器 → Static Web Apps → App Service（系统分配托管身份）→ 平台解析秘密引用 → .NET 配置
 ```
 
 App Service 应用设置保存 `@Microsoft.KeyVault(SecretUri=...)`，平台使用网站的系统分配托管身份读取秘密，再将解析结果提供给程序。C# 仍调用 `GetConnectionString("Default")`，不添加 NuGet 包。网站只拥有这个保管库范围内的 `Key Vault Secrets User` 角色，不能写秘密或管理保管库。
@@ -152,13 +180,13 @@ Key Vault 的 Standard 秘密操作有独立计费规则；不能仅凭 F1 或 P
 
 ## 使用自动化脚本更新现有部署
 
-已部署完成后，日常发布代码可以在仓库根目录执行：
+已部署完成后，日常发布后端代码可以在仓库根目录执行：
 
 ```bash
 bash scripts/deploy-azure.sh
 ```
 
-脚本显示订阅、资源组和地区，输入 `yes` 后自动构建前后端、生成临时 ZIP 并上传，最后输出网站地址。默认不更新 Bicep，不要求数据库密码，不修改 Key Vault 秘密。网站输出从原来的 `ordkort-infrastructure` 部署记录读取，需要保留该部署记录。
+脚本显示订阅、资源组和地区，输入 `yes` 后自动构建后端、生成临时 ZIP 并上传，最后输出 API 地址；前端由 GitHub Actions 发布。默认不更新 Bicep，不要求数据库密码，不修改 Key Vault 秘密。网站输出从原来的 `ordkort-infrastructure` 部署记录读取，需要保留该部署记录。
 
 需要同时更新基础设施时执行：
 

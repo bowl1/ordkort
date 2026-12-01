@@ -32,7 +32,7 @@ Ordkort 是一个用间隔重复记忆丹麦语常用动词的 C# / ASP.NET Core
 | 时间 | TimeProvider | 测试里可以控制“现在”，用于测试复习日期 |
 | 前端 | React + Vite | TypeScript，调用后端 REST API；我最熟悉，做得最快 |
 | CI | GitHub Actions | 每次推送自动构建并跑测试 |
-| 部署（可选） | Azure App Service + Bicep | 前后端整合发布，托管 PostgreSQL |
+| 部署（可选） | Static Web Apps + App Service + Bicep | GitHub 发布前端，托管 PostgreSQL |
 
 ## 系统架构
 
@@ -86,7 +86,7 @@ Ordkort/
 └── README.md
 ```
 
-前端用 React + Vite + TypeScript，放在 `frontend/`，通过 `VITE_API_URL` 访问后端。
+前端用 React + Vite + TypeScript，放在 `frontend/`，通过 `VITE_API_URL` 访问后端。云端由 Static Web Apps Free 托管 React，GitHub Actions 构建和部署；App Service 只发布 .NET API，PostgreSQL 和 Key Vault 独立保留。
 
 **卡组列表（T5.1）：**
 
@@ -94,7 +94,7 @@ Ordkort/
 - App 使用 useState 管理卡组、加载状态和错误，useEffect 发起请求。组件卸载或重新请求时取消旧请求，避免旧结果覆盖当前页面。HTTP 非成功状态和网络错误均显示可重试提示。
 - 列表展示名称、description（缺省时显示固定词表说明）和 dueCount；顶部汇总当前列表的卡组数与待复习数。不硬编码卡组数量，不计算尚未提供的词卡总数，不提供新增、编辑或删除按钮。
 - 提供加载中、空列表、失败重试状态；桌面两列、窄屏一列，标题和状态具有语义标签。卡组列表通过“开始复习 / 查看复习”按钮进入 T5.2 的复习页。
-- Vite 开发服务器固定 `localhost:5173` 并启用 strictPort，端口被占用时不静默换端口。后端只在 Development 启用 CORS 策略，精确允许 `http://localhost:5173` 和 `http://127.0.0.1:5173` 两个来源、GET/POST 和 Content-Type，不允许跨域凭据；Production 不发送此策略的允许头。没有更改业务 API 或数据库模型。
+- Vite 开发服务器固定 `localhost:5173` 并启用 strictPort，端口被占用时不静默换端口。开发 CORS 策略在 Development 启用，精确允许 `http://localhost:5173` 和 `http://127.0.0.1:5173` 两个来源、GET/POST 和 Content-Type，不允许跨域凭据；Production 不使用开发策略；云端精确来源规则见 T6.1i。没有更改业务 API 或数据库模型。
 - 使用官方 React/TypeScript 模板的基础依赖和 Oxlint；不添加前端测试框架、路由或状态管理库。验证命令为 npm run build / npm run lint；CORS 使用 WebApplicationFactory 测试允许来源、其他来源和生产环境，以及 GET/JSON POST 预检。
 
 
@@ -110,7 +110,7 @@ Ordkort/
 - 提供加载、加载失败重试、保存状态、保存结果未确认提示和完成页；窄屏评分按钮为两列。前端 build / lint 与后端回归测试是自动验证；实际翻面、快捷键、错误重试和手机布局仍需浏览器检查。
 
 
-**本机来源修复（T5.3a）：** 浏览器把 localhost 与 127.0.0.1 视为不同来源，开发 CORS 明确列出两者的 HTTP 5173 入口。响应按请求来源返回对应 Access-Control-Allow-Origin；其他端口、HTTPS、外部域名及 Production 均不放行，不允许跨域凭据。新增 GET / OPTIONS 测试先确认缺失响应头，再更新允许列表并重建 API；业务 API 与数据模型不变。
+**本机来源修复（T5.3a）：** 浏览器把 localhost 与 127.0.0.1 视为不同来源，开发 CORS 明确列出两者的 HTTP 5173 入口。响应按请求来源返回对应 Access-Control-Allow-Origin；该历史修复未放行其他端口、HTTPS、外部域名及 Production；后续 T6.1i 新增独立的生产精确来源策略，不允许跨域凭据。新增 GET / OPTIONS 测试先确认缺失响应头，再更新允许列表并重建 API；业务 API 与数据模型不变。
 
 **词卡列表、统计与英文界面（T5.3）：**
 
@@ -437,7 +437,7 @@ public sealed class Sm2Scheduler : IScheduler
 
 ## CI、部署与后续扩展
 
-每次推送都自动构建和测试；可选部署采用 Azure App Service，使用 Bicep 管理资源，CLI 上传前后端整合发布包。
+每次推送都自动构建和测试；云端部署使用 Bicep 管理资源，GitHub Actions 发布 React 到 Static Web Apps，CLI 上传独立 .NET API 包到 App Service。
 
 **CI（GitHub Actions）：** 推送和拉取请求时触发，依次运行 `dotnet restore`、`dotnet build`、`dotnet test`，任何一步失败就拦下。
 
@@ -457,8 +457,8 @@ public sealed class Sm2Scheduler : IScheduler
 
 - `infra/main.bicep` 创建 Linux App Service Plan（限定 F1 / Free，关闭 Always On，不声明专用实例数量）、.NET 10 App Service、PostgreSQL 17 Flexible Server（默认 Standard_B1ms，32 GiB，7 天备份）及 ordkort 数据库。
 - 数据库采用公网端点加防火墙：子模块读取 App Service 的可能出口 IP，按地址创建精确规则；不允许所有 Azure 服务或整个互联网。出口 IP 共享且可能变化；更换计划或重建时须更新并清理过时规则。
-- 数据库密码为无默认值的安全参数，从终端环境变量读取；完整连接字符串以秘密写入 Key Vault，使用 SSL Mode=VerifyFull；App Service 的 ConnectionStrings__Default 保存 Key Vault 引用，不通过输出暴露密码或连接字符串。运行环境 Production，沿用同源 API 和现有启动迁移/词表初始化。
-- Bicep 创建资源，CLI 独立上传 artifacts/publish 内容组成的 ZIP；应用启动命令为 dotnet Ordkort.Api.dll。资源建立与应用上传是两个步骤。
+- 数据库密码为无默认值的安全参数，从终端环境变量读取；完整连接字符串以秘密写入 Key Vault，使用 SSL Mode=VerifyFull；App Service 的 ConnectionStrings__Default 保存 Key Vault 引用，不通过输出暴露密码或连接字符串。运行环境 Production，采用 Static Web App 精确来源 CORS 和现有启动迁移/词表初始化。
+- Bicep 创建资源；CLI 上传仅含后端的 artifacts/publish ZIP，启动命令为 dotnet Ordkort.Api.dll；React 由 GitHub Actions 上传到 Static Web Apps。资源建立与代码发布分别处理。
 - 当前只编写和本地验证模板，未创建云端资源；部署命令、费用/配额说明和验证边界见 [infra/README.md](../infra/README.md)。后续自动部署可使用 GitHub Actions OIDC，不在仓库里存密钥。
 
 **后续扩展，按价值排序：**
@@ -490,3 +490,14 @@ public sealed class Sm2Scheduler : IScheduler
 ### App Service F1 免费规格（T6.1f）
 
 主模板与参数文件均使用 F1，允许值仅包含 F1；Plan 层级为 Free，不声明专用实例 capacity，网站 alwaysOn=false。保留 .NET 10、HTTPS、健康检查路径、Key Vault 引用和数据库防火墙。F1 使用共享计算资源，每日有 CPU 配额，空闲后可卸载并产生冷启动；免费层健康检查不提供扩展实例故障切换。数据库仍为 Standard_B1ms，其免费资格/额度及 Key Vault 费用单独核对。当前仅修改本地模板，未更新任何云资源；实际地区/配额和部署行为需云端验证。
+
+
+### Static Web Apps 前端与 GitHub 发布（T6.1i）
+
+- Static Web Apps 使用 Free 规格，资源地区默认 westeurope（单独参数），不改变已有 App Service、PostgreSQL、Key Vault 的名称或地区。Bicep 创建静态站点，输出 frontendName/frontendUrl；不保存 GitHub PAT 或部署令牌、不自动生成第二份工作流。
+- GitHub 仓库中的 frontend-deploy.yml 在 main 前端修改或手动触发时，用 Node 26 执行 npm ci、lint、build，然后上传 frontend/dist。api_location 留空，前端直接访问独立 API；不使用需要 Standard 的 App Service 后端关联。不发布 PR 预览域名。
+- GitHub Variable VITE_API_URL 是后端 HTTPS 根地址（不带 /api）；构建前校验协议和路径。部署令牌只存于 GitHub Secret AZURE_STATIC_WEB_APPS_API_TOKEN；前端及 Bicep 输出均不包含数据库凭据。
+- 后端通过 Cors:FrontendOrigin 配置生产精确来源，Bicep 从静态站点 defaultHostname 填入。只允许 GET/POST、Content-Type，不允许跨域凭据、通配符、HTTP、本机或任意其他静态站点。无配置时继续拒绝生产跨域；非法配置启动失败。CORS 是浏览器策略，不代替用户认证。
+- publish-app.mjs --api-only 不构建或复制 React，并移除旧 wwwroot；deploy-azure.sh 默认使用此模式。原整合打包模式及静态托管测试保留用于本地兼容验证；云端新发布包不包含前端。
+- frontend/public/staticwebapp.config.json 随 Vite 输出，支持页面导航回退，并排除 API/静态资源路径，避免缺失资源被改成 HTML。
+- 当前只实现并本地验证迁移，未创建静态站点、配置 GitHub Secret/Variable、推送代码或修改线上服务。上线步骤见 infra/README.md；现有云端仍需实际迁移验证。
