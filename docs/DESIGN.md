@@ -472,10 +472,9 @@ public sealed class Sm2Scheduler : IScheduler
 > Ordkort – Danish vocabulary trainer. A C# / ASP.NET Core app for learning the 500 most common Danish verbs with spaced repetition. Implemented the SM-2 scheduling algorithm as a tested service, with EF Core and PostgreSQL for decks, cards and review history, xUnit unit and integration tests, and CI through GitHub Actions.
 
 
-### 本地前后端整合发布（T6.1b）
+### 后端独立打包（T6.1b，T6.1l 更新）
 
-`node scripts/publish-app.mjs` 构建 React 与 Release 后端，将前端静态文件复制到发布目录的 wwwroot；输出为忽略提交的 artifacts/publish。生产构建显式使用空 VITE_API_URL，浏览器通过同源 /api 请求；开发环境默认地址和 Compose 的显式独立 API 地址仍支持。后端提供静态文件和页面回退，保留未知 API、资源、文档路径的 404 ProblemDetails；Production 不启用开发 CORS 或文档。此步骤不部署 Azure、不改数据模型或业务 API。运行说明见 [PUBLISH.md](PUBLISH.md)。
-
+`node scripts/publish-app.mjs` 只打包 Release 后端，输出 artifacts/publish，包含词表但不包含 React 或 wwwroot。后端不提供静态文件和页面回退；React 由 Static Web Apps 提供。
 
 ### Key Vault 秘密引用（T6.1e）
 
@@ -497,7 +496,7 @@ public sealed class Sm2Scheduler : IScheduler
 - GitHub 仓库中的 frontend-deploy.yml 在 main 前端修改或手动触发时，用 Node 26 执行 npm ci、lint、build，然后上传 frontend/dist。api_location 留空，前端直接访问独立 API；不使用需要 Standard 的 App Service 后端关联。不发布 PR 预览域名。
 - GitHub Variable VITE_API_URL 是后端 HTTPS 根地址（不带 /api）；构建前校验协议和路径。前端经 OIDC 登录后在工作流运行时读取 SWA 发布令牌并屏蔽，不保存长期 GitHub Secret；前端及 Bicep 输出均不包含数据库凭据（详见 T6.1j）。
 - 后端通过 Cors:FrontendOrigin 配置生产精确来源，Bicep 从静态站点 defaultHostname 填入。只允许 GET/POST、Content-Type，不允许跨域凭据、通配符、HTTP、本机或任意其他静态站点。无配置时继续拒绝生产跨域；非法配置启动失败。CORS 是浏览器策略，不代替用户认证。
-- publish-app.mjs --api-only 不构建或复制 React，并移除旧 wwwroot；后端 GitHub 工作流使用此模式。原整合打包模式及静态托管测试保留用于本地兼容验证；云端新发布包不包含前端。
+- publish-app.mjs 只构建后端并移除 wwwroot；GitHub 后端工作流使用同一个无参数命令。旧整合打包和后端页面托管已在 T6.1l 删除。
 - frontend/public/staticwebapp.config.json 随 Vite 输出，支持页面导航回退，并排除 API/静态资源路径，避免缺失资源被改成 HTML。
 - 当前只实现并本地验证迁移，未创建静态站点、配置 GitHub Secret/Variable、推送代码或修改线上服务。上线步骤见 infra/README.md；现有云端仍需实际迁移验证。
 
@@ -514,3 +513,7 @@ public sealed class Sm2Scheduler : IScheduler
 ### 仅从 GitHub 发布应用（T6.1k）
 
 删除本机手动上传后端的 deploy-azure.sh 及其专用模拟测试 check-deploy-script.mjs。前后端应用发布入口统一为 GitHub Actions 的 frontend-deploy.yml / backend-deploy.yml，均通过 OIDC 登录；可推送到 main 自动触发，或在 GitHub 上手动运行工作流。本机保留 publish-app.mjs 供构建验证和后端工作流使用，它不连接 Azure。Bicep 本地命令仅用于资源初始化或变更，不上传应用。没有删除云资源、数据、OIDC 工作流或本地 Compose，也没有改变业务 API、模型或静态托管兼容代码。
+
+### 删除整合托管（T6.1l）
+
+删除后端静态文件中间件和 React 页面回退；即使目录中存在 index.html 或 assets，页面及静态资源请求仍返回 404 ProblemDetails。测试先验证旧实现返回 200 而失败，再删除实现。前端仍独立部署到 Static Web Apps，业务 API、CORS 和本地 Compose 不变。

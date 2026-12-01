@@ -4,7 +4,7 @@ using Ordkort.Tests.Infrastructure;
 
 namespace Ordkort.Tests.Api;
 
-// 使用临时静态文件验证真实 HTTP 管线，不依赖开发者是否已构建 React。
+// 使用临时静态文件验证后端不再提供页面或静态文件的真实 HTTP 管线，不依赖开发者是否已构建 React。
 public sealed class FrontendHostingTests : IDisposable
 {
     private readonly string webRoot = Path.Combine(Path.GetTempPath(), $"ordkort-web-{Guid.NewGuid():N}");
@@ -20,26 +20,26 @@ public sealed class FrontendHostingTests : IDisposable
     [Theory]
     [InlineData("/")]
     [InlineData("/study")]
-    public async Task GetPage_Production_ReturnsFrontend(string path)
+    public async Task GetPage_Production_ReturnsNotFound(string path)
     {
         using var app = factory.WithWebHostBuilder(builder => builder.UseEnvironment("Production").UseWebRoot(webRoot));
         using var client = app.CreateClient();
         using var response = await client.GetAsync(path);
 
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        Assert.Equal("text/html", response.Content.Headers.ContentType?.MediaType);
-        Assert.Contains("Ordkort test", await response.Content.ReadAsStringAsync());
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        Assert.Equal("application/problem+json", response.Content.Headers.ContentType?.MediaType);
+        Assert.DoesNotContain("Ordkort test", await response.Content.ReadAsStringAsync());
     }
 
     [Fact]
-    public async Task GetAsset_Production_ReturnsStaticFile()
+    public async Task GetAsset_Production_ReturnsNotFound()
     {
         using var app = factory.WithWebHostBuilder(builder => builder.UseEnvironment("Production").UseWebRoot(webRoot));
         using var client = app.CreateClient();
         using var response = await client.GetAsync("/assets/app.js");
 
-        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-        Assert.Contains("console.log", await response.Content.ReadAsStringAsync());
+        Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        Assert.DoesNotContain("console.log", await response.Content.ReadAsStringAsync());
     }
 
     [Theory]

@@ -153,7 +153,7 @@ Bicep 新增用户分配托管身份 githubDeployer，并建立信任：issuer �
 
 前端工作流在 Node 26 构建和检查后，通过 OIDC 登录，读取目标 SWA 的 apiKey，只在当前 job 中用 add-mask 屏蔽后传给官方发布动作。这个 apiKey 本身不是短期 OIDC token，只是没有长期保存到 GitHub；部署身份仍需读取该令牌的权限。不要把令牌作为日志、缓存或 artifact 上传。
 
-后端工作流先执行 warning-free build、全部测试和 --api-only 打包，全部成功才 OIDC 登录并运行 az webapp deploy；不需要发布配置文件。清理的是应用文件目录，不是 PostgreSQL 或 Key Vault。
+后端工作流先执行 warning-free build、全部测试和 后端独立打包，全部成功才 OIDC 登录并运行 az webapp deploy；不需要发布配置文件。清理的是应用文件目录，不是 PostgreSQL 或 Key Vault。
 
 首次授权传播可能延迟；如果 OIDC 登录失败，检查 repository/branch subject 和三个身份 ID。登录成功但部署返回 403，检查目标资源范围角色及传播状态。部署身份没有基础设施权限，工作流不应运行 Bicep 或重置数据库密码。
 
@@ -200,7 +200,7 @@ Key Vault 的 Standard 秘密操作有独立计费规则；不能仅凭 F1 或 P
 本机保留构建与检查工具，但不提供应用上传入口：
 
 ```bash
-node scripts/publish-app.mjs --api-only
+node scripts/publish-app.mjs
 python3 scripts/check-oidc-workflows.py
 ```
 

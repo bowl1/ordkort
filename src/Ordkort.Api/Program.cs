@@ -72,31 +72,6 @@ if (app.Configuration.GetValue("SeedData:Enabled", true))
 // 为尚无响应体的错误状态补充内容；配合 AddProblemDetails 输出统一错误格式。
 app.UseStatusCodePages();
 
-// 发布包存在 wwwroot 时，由后端提供前端静态文件。
-if (Directory.Exists(app.Environment.WebRootPath))
-{
-    app.UseStaticFiles();
-}
-
-// 只为未匹配端点的页面请求返回 React，保留框架原有的 API 404/405。
-app.Use(async (context, next) =>
-{
-    var path = context.Request.Path;
-    var indexPath = Path.Combine(app.Environment.WebRootPath ?? Path.Combine(app.Environment.ContentRootPath, "wwwroot"), "index.html");
-    if (context.GetEndpoint() is null &&
-        (HttpMethods.IsGet(context.Request.Method) || HttpMethods.IsHead(context.Request.Method)) &&
-        !Path.HasExtension(path.Value) &&
-        !path.StartsWithSegments("/api") && !path.StartsWithSegments("/assets") &&
-        !path.StartsWithSegments("/scalar") && !path.StartsWithSegments("/openapi") &&
-        File.Exists(indexPath))
-    {
-        await Results.File(indexPath, "text/html").ExecuteAsync(context);
-        return;
-    }
-
-    await next(context);
-});
-
 // 开发环境才暴露 OpenAPI 描述和 Scalar 交互文档页面。
 if (app.Environment.IsDevelopment())
 {

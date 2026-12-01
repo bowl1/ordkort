@@ -33,6 +33,6 @@ for filename in ('frontend-deploy.yml', 'backend-deploy.yml'):
         deploy = next(i for i, step in enumerate(steps) if 'az webapp deploy' in step.get('run', ''))
         assert login < deploy
         assert any('dotnet test' in step.get('run', '') for step in steps[:login])
-        assert any('--api-only' in step.get('run', '') for step in steps[:login])
+        assert any('node scripts/publish-app.mjs' == step.get('run', '').strip() for step in steps[:login])
         assert '--clean true' in steps[deploy]['run']
 print('OIDC workflow checks passed locally; no cloud actions executed.')

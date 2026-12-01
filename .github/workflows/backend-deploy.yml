@@ -45,7 +45,7 @@ jobs:
         # GitHub Linux runner 的 Docker 可供 Testcontainers 启动独立 PostgreSQL。
         run: dotnet test Ordkort.sln -c Release --no-build
       - name: Publish API only
-        run: node scripts/publish-app.mjs --api-only
+        run: node scripts/publish-app.mjs
       - name: Package API
         run: zip -qr ../api.zip .
         working-directory: artifacts/publish
