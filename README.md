@@ -163,6 +163,34 @@ PostgreSQL stores data in the named `postgres-data` volume. It survives normal c
 
 The local stack uses Development for Scalar and CORS, and exposes ports only on loopback. It is not a public Azure deployment configuration. Within Docker, the API connects to `postgres:5432`; the browser connects to `localhost:5051`.
 
+## Azure deployment
+
+The cloud setup splits the frontend and the API into two services. All resources are defined in [infra/main.bicep](infra/main.bicep).
+
+```mermaid
+flowchart LR
+    Dev["GitHub repository"] -->|"Actions: build + deploy token"| SWA["Static Web Apps (Free)<br/>React build"]
+    Dev -.->|"scripts/deploy-azure.sh<br/>API-only ZIP"| App
+    User["Browser"] -->|"HTTPS: page"| SWA
+    User -->|"HTTPS: /api, CORS exact origin"| App["App Service F1<br/>.NET 10 API"]
+    App -->|"Managed identity<br/>Key Vault reference"| KV["Key Vault<br/>connection string secret"]
+    App -->|"SSL VerifyFull<br/>firewall: app outbound IPs"| PG[("PostgreSQL Flexible Server<br/>Standard_B1ms")]
+```
+
+| Part | Service | How it is deployed |
+| --- | --- | --- |
+| Frontend | Azure Static Web Apps (Free) | `.github/workflows/frontend-deploy.yml` builds `frontend/` on pushes to `main` and uploads `dist` |
+| API | Azure App Service, Linux F1 | `bash scripts/deploy-azure.sh` publishes an API-only ZIP (`--infra` also applies Bicep) |
+| Database | Azure Database for PostgreSQL Flexible Server 17 | Bicep; firewall rules allow only the App Service outbound IPs |
+| Secrets | Azure Key Vault | Bicep stores the connection string; the app reads it through a Key Vault reference with its managed identity |
+
+- The browser calls the API directly at `VITE_API_URL`. The API runs in Production and allows CORS only from the Static Web App's exact HTTPS origin (`Cors__FrontendOrigin`, set by Bicep).
+- No secrets are stored in the repository: the database password is a secure deployment parameter, and the Static Web Apps deployment token is a GitHub Secret.
+- Startup applies migrations and imports the vocabulary, the same as locally.
+- F1 is a free shared tier with a daily CPU quota; the API may cold-start after idle time.
+
+Setup steps, migration order and troubleshooting are in [infra/README.md](infra/README.md).
+
 
 
 

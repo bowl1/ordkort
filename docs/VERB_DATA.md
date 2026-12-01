@@ -2,11 +2,11 @@
 
 ## 原始词表
 
-- 用户提供：[原始词表 PDF](data/verblist.pdf)（原文件名 `verblist copy.pdf`），13 页；PDF 元数据作者 Anders Basby，日期 2012-01-25。
+- 用户提供：原始词表 PDF（原文件名 `verblist copy.pdf`），13 页；PDF 元数据作者 Anders Basby，日期 2012-01-25。
 - SHA-256：`be9e74ebfebab5626421e16a3e38daa81d2d9fc76cf83599e68d982d352d7fb3`。
 - 标题写 500，但按不定式列重建跨行单元格后，实际有 **515 个不同词条**，不是 500。各页数量：43、43、41、42、42、41、41、43、42、40、43、43、11。
 - 保留所有原条目及顺序，包括 `bevæge sig`、`koncentrere sig` 等反身形式，以及 `hænge, (tr).` / `hænge (intr).` 两个独立条目。不得去掉标记后合并。
-- 原 PDF 未附再分发许可。此记录不声称拥有原词表版权或已获公开再分发授权；原 PDF 按用户要求以 `docs/data/verblist.pdf` 原样加入仓库。
+- 原 PDF 未附再分发许可。此记录不声称拥有原词表版权或已获公开再分发授权。
 
 ## 文件与转换
 
