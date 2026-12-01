@@ -82,39 +82,18 @@ unset ORDKORT_DB_PASSWORD
 
 更换 App Service Plan、重建网站等操作可能改变出口 IP，需要重新部署规则并核对数据库防火墙，删除过时规则。增量部署不会自动清理不再声明的旧规则。
 
-## 4. 上传应用
+## 4. 从 GitHub 发布应用
 
-Bicep 创建基础设施，应用 ZIP 通过 CLI 单独发布。基础设施创建后网站尚无业务代码，此时健康检查可能暂时失败。先完成本地后端打包：
+前后端都只由 GitHub Actions 发布：
 
-```bash
-node scripts/publish-app.mjs --api-only
-```
+| 应用 | 工作流 | 触发方式 |
+| --- | --- | --- |
+| React 前端 | Deploy frontend | main 的前端改动，或 Actions 手动运行 |
+| .NET API | Deploy backend | main 的后端/测试/打包配置改动，或 Actions 手动运行 |
 
-将发布目录的**内容**打包，ZIP 根目录直接包含 Ordkort.Api.dll 和 Data/verbs.json（不含 wwwroot）：
+首次发布前先完成下方 OIDC 身份及 GitHub Variables 配置。需要重新发布时，在 GitHub → Actions 选择对应工作流 → Run workflow → main，不在本机运行上传命令。
 
-```bash
-(cd artifacts/publish && zip -qr ../ordkort.zip .)
-
-app_name=$(az deployment group show \
-  --resource-group rg-ordkort \
-  --name ordkort-infrastructure \
-  --query properties.outputs.appName.value --output tsv)
-
-az webapp deploy \
-  --resource-group rg-ordkort \
-  --name "$app_name" \
-  --src-path artifacts/ordkort.zip \
-  --type zip --clean true
-
-az deployment group show \
-  --resource-group rg-ordkort \
-  --name ordkort-infrastructure \
-  --query properties.outputs.appUrl.value --output tsv
-```
-
-输出的是后端 HTTPS 地址，可检查 /health 和 /api/decks；React 页面由下方 GitHub 工作流发布到独立前端地址。前端上线后再验证复习流程。首次运行沿用应用已有的迁移和词表导入；本地学习进度不会自动迁移到云端。当前应用没有用户账号，所有访问者共享同一份复习进度。
-
-网站通过 `ConnectionStrings__Default` 的 Key Vault 引用获取实际连接字符串，使用 `SSL Mode=VerifyFull` 验证证书和主机名；运行环境为 Production，不开放开发 CORS 或 Scalar；Cors__FrontendOrigin 只允许 Bicep 输出的前端 HTTPS 来源。后端代码用脚本发布，前端代码推送到 GitHub main 后自动发布。
+后端工作流自动构建、测试、API-only 打包和上传；前端工作流构建并上传 dist。首次后端启动仍执行已有数据库迁移和词表导入，本地进度不会自动迁移，当前所有访问者仍共享进度。Bicep 创建基础设施，不能代替应用代码发布。
 
 ## 前端 GitHub 自动部署与首次迁移顺序
 
@@ -123,7 +102,7 @@ az deployment group show \
 迁移应按以下顺序执行，当前修改没有替你执行任何云操作：
 
 1. 将这个任务的代码合并到自己的 GitHub 仓库主分支；当前 remote 指向 bowl1/ordkort，OIDC 默认信任该仓库的 main 分支；使用其他仓库时先修改 infra/main.bicepparam 的 githubRepository。首次未配置 Variables 或联合身份时工作流会失败，配置后可手动重跑。工作流仅监听 main 的 frontend/ 或自身变化，并支持手动运行；如果主分支名字不同，同时修改工作流触发分支和 Bicep 联合凭据中的 main。
-2. 执行 `bash scripts/deploy-azure.sh --infra`。预览确认后，Bicep 新增 Static Web App，并将精确来源写入后端配置；随后上传 API-only 包，保留原数据库及 Key Vault。使用现有密码，不要更改资源组、名称前缀或已有资源地区。
+2. 按前文第 2、3 节设置现有数据库密码、运行 Bicep what-if 并创建/更新资源。Bicep 配置静态站点、后端来源和 OIDC 身份；此步骤不上传应用。不要更改资源组、名称前缀或已有资源地区。
 3. 查询这次部署输出（下面都是公开地址/名称，不含秘密）：
 
 ```bash
@@ -156,7 +135,7 @@ Bicep 新增用户分配托管身份 githubDeployer，并建立信任：issuer �
 
 部署身份在后端应用范围具有 Website Contributor，在静态站点范围具有 Contributor，不是订阅/资源组级 Contributor。它不负责创建基础设施，不直接获得 PostgreSQL 或 Key Vault 的权限。网站原有的系统分配身份仍负责读取 Key Vault；两种身份职责不同。
 
-第一次仍需由有资源创建及角色分配权限的人员，在本地执行 `bash scripts/deploy-azure.sh --infra`。此操作创建联合身份和授权，是之后工作流能够无密码登录的前提。普通代码发布不再次部署 Bicep，不需要数据库密码。
+第一次仍需由有资源创建及角色分配权限的人员，按前文第 2、3 节执行 Bicep 资源初始化。它创建联合身份和授权，是之后工作流能够无密码登录的前提；不上传应用。普通代码发布只从 GitHub 工作流进行，不再次部署 Bicep，不需要数据库密码。
 
 在 GitHub 仓库 Settings → Secrets and variables → Actions → Variables 中配置：
 
@@ -214,36 +193,18 @@ Key Vault 的 Standard 秘密操作有独立计费规则；不能仅凭 F1 或 P
 
 ## 验证边界
 
-本地编译和契约检查无法证明订阅配额、地区容量、实际网络连通性和网站启动均成功。云端 `what-if`、资源创建、上传、首次初始化及浏览器验证需在真正部署时完成。模板不包含自动发布流水线或用户账号系统。
+本地编译和契约检查无法证明订阅配额、地区容量、实际网络连通性和网站启动均成功。云端 `what-if`、资源创建、上传、首次初始化及浏览器验证需在真正部署时完成。仓库已提供前后端 OIDC 发布工作流，但真实运行仍需验证；项目没有用户账号系统。
 
-## 使用自动化脚本更新现有部署
+## 本地验证
 
-已部署完成后，日常发布后端代码可以在仓库根目录执行：
-
-```bash
-bash scripts/deploy-azure.sh
-```
-
-脚本显示订阅、资源组和地区，输入 `yes` 后自动构建后端、生成临时 ZIP 并上传，最后输出 API 地址；前端由 GitHub Actions 发布。默认不更新 Bicep，不要求数据库密码，不修改 Key Vault 秘密。网站输出从原来的 `ordkort-infrastructure` 部署记录读取，需要保留该部署记录。
-
-需要同时更新基础设施时执行：
+本机保留构建与检查工具，但不提供应用上传入口：
 
 ```bash
-bash scripts/deploy-azure.sh --infra
+node scripts/publish-app.mjs --api-only
+python3 scripts/check-oidc-workflows.py
 ```
 
-该模式读取现有数据库密码、先运行 what-if，输入 `yes` 后才应用 Bicep 并上传代码。它复用已有资源组，不自动创建另一套资源，也不能绕过订阅配额；部署账号仍需前文说明的权限。Azure CLI 须先登录、Bicep 编译器须已安装。
-
-可以在调用前设置 `AZURE_SUBSCRIPTION_ID`、`AZURE_RESOURCE_GROUP` 和 `AZURE_DEPLOYMENT_NAME` 选择目标；默认使用当前 CLI 订阅、`rg-ordkort` 和 `ordkort-infrastructure`。后续所有 Azure 命令显式绑定同一订阅，不修改 CLI 全局选择。不要把密码直接写在命令参数里。
-
-脚本兼容 macOS Bash 3.2，失败立即停止，并清理临时 ZIP；无需修改 zsh 默认设置。成功上传后仍要检查网站和业务 API 是否正常。
-
-本地验证（不访问 Azure，全部云命令使用模拟程序）：
-
-```bash
-bash -n scripts/deploy-azure.sh
-node scripts/check-deploy-script.mjs
-```
+前者只生成后端文件；后者只读取工作流配置，不连接云端。本机手动发布脚本及其专用模拟测试已退役。
 
 ## 官方参考
 

@@ -436,7 +436,7 @@ public sealed class Sm2Scheduler : IScheduler
 
 ## CI、部署与后续扩展
 
-每次推送都自动构建和测试；云端部署使用 Bicep 管理资源，GitHub Actions 发布 React 到 Static Web Apps，CLI 上传独立 .NET API 包到 App Service。
+每次推送都自动构建和测试；云端部署使用 Bicep 管理资源，GitHub Actions 发布 React 到 Static Web Apps，并上传独立 .NET API 包到 App Service。
 
 **CI（GitHub Actions）：** 推送和拉取请求时触发，依次运行 `dotnet restore`、`dotnet build`、`dotnet test`，任何一步失败就拦下。
 
@@ -457,7 +457,7 @@ public sealed class Sm2Scheduler : IScheduler
 - `infra/main.bicep` 创建 Linux App Service Plan（限定 F1 / Free，关闭 Always On，不声明专用实例数量）、.NET 10 App Service、PostgreSQL 17 Flexible Server（默认 Standard_B1ms，32 GiB，7 天备份）及 ordkort 数据库。
 - 数据库采用公网端点加防火墙：子模块读取 App Service 的可能出口 IP，按地址创建精确规则；不允许所有 Azure 服务或整个互联网。出口 IP 共享且可能变化；更换计划或重建时须更新并清理过时规则。
 - 数据库密码为无默认值的安全参数，从终端环境变量读取；完整连接字符串以秘密写入 Key Vault，使用 SSL Mode=VerifyFull；App Service 的 ConnectionStrings__Default 保存 Key Vault 引用，不通过输出暴露密码或连接字符串。运行环境 Production，采用 Static Web App 精确来源 CORS 和现有启动迁移/词表初始化。
-- Bicep 创建资源；CLI 上传仅含后端的 artifacts/publish ZIP，启动命令为 dotnet Ordkort.Api.dll；React 由 GitHub Actions 上传到 Static Web Apps。资源建立与代码发布分别处理。
+- Bicep 创建资源；GitHub Actions 上传仅含后端的 artifacts/publish ZIP，启动命令为 dotnet Ordkort.Api.dll；React 由 GitHub Actions 上传到 Static Web Apps。资源建立与代码发布分别处理。
 - 当前只编写和本地验证模板，未创建云端资源；部署命令、费用/配额说明和验证边界见 [infra/README.md](../infra/README.md)。后续自动部署可使用 GitHub Actions OIDC，不在仓库里存密钥。
 
 **后续扩展，按价值排序：**
@@ -497,7 +497,7 @@ public sealed class Sm2Scheduler : IScheduler
 - GitHub 仓库中的 frontend-deploy.yml 在 main 前端修改或手动触发时，用 Node 26 执行 npm ci、lint、build，然后上传 frontend/dist。api_location 留空，前端直接访问独立 API；不使用需要 Standard 的 App Service 后端关联。不发布 PR 预览域名。
 - GitHub Variable VITE_API_URL 是后端 HTTPS 根地址（不带 /api）；构建前校验协议和路径。前端经 OIDC 登录后在工作流运行时读取 SWA 发布令牌并屏蔽，不保存长期 GitHub Secret；前端及 Bicep 输出均不包含数据库凭据（详见 T6.1j）。
 - 后端通过 Cors:FrontendOrigin 配置生产精确来源，Bicep 从静态站点 defaultHostname 填入。只允许 GET/POST、Content-Type，不允许跨域凭据、通配符、HTTP、本机或任意其他静态站点。无配置时继续拒绝生产跨域；非法配置启动失败。CORS 是浏览器策略，不代替用户认证。
-- publish-app.mjs --api-only 不构建或复制 React，并移除旧 wwwroot；deploy-azure.sh 默认使用此模式。原整合打包模式及静态托管测试保留用于本地兼容验证；云端新发布包不包含前端。
+- publish-app.mjs --api-only 不构建或复制 React，并移除旧 wwwroot；后端 GitHub 工作流使用此模式。原整合打包模式及静态托管测试保留用于本地兼容验证；云端新发布包不包含前端。
 - frontend/public/staticwebapp.config.json 随 Vite 输出，支持页面导航回退，并排除 API/静态资源路径，避免缺失资源被改成 HTML。
 - 当前只实现并本地验证迁移，未创建静态站点、配置 GitHub Secret/Variable、推送代码或修改线上服务。上线步骤见 infra/README.md；现有云端仍需实际迁移验证。
 
@@ -509,3 +509,8 @@ public sealed class Sm2Scheduler : IScheduler
 - 前端官方上传动作仍需 SWA apiKey；OIDC 登录后按需读取、add-mask 屏蔽并仅在当前 job 传递，移除对长期 GitHub Secret 的依赖。不把该上传接口描述成直接接受 Entra OIDC token。
 - 后端工作流在构建、测试和 API-only 打包成功后才登录并上传 ZIP。部署工作流不运行 Bicep、不需要数据库密码。首次身份/角色配置由本地有权人员执行基础设施部署。
 - 公开 client/tenant/subscription IDs 与资源名称作为 GitHub Variables；实际信任、权限传播、OIDC 交换和发布需要云端验证。本次仅完成本地代码与检查，不操作远程。
+
+
+### 仅从 GitHub 发布应用（T6.1k）
+
+删除本机手动上传后端的 deploy-azure.sh 及其专用模拟测试 check-deploy-script.mjs。前后端应用发布入口统一为 GitHub Actions 的 frontend-deploy.yml / backend-deploy.yml，均通过 OIDC 登录；可推送到 main 自动触发，或在 GitHub 上手动运行工作流。本机保留 publish-app.mjs 供构建验证和后端工作流使用，它不连接 Azure。Bicep 本地命令仅用于资源初始化或变更，不上传应用。没有删除云资源、数据、OIDC 工作流或本地 Compose，也没有改变业务 API、模型或静态托管兼容代码。

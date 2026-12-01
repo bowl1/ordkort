@@ -12,13 +12,9 @@ node scripts/publish-app.mjs --api-only
 
 输出 `artifacts/publish/`，包含后端 DLL、运行配置和 `Data/verbs.json`，不包含 `wwwroot` 或 React。脚本使用临时目录，成功后替换旧产物，防止混入之前整合部署的页面。
 
-上传现有 API：
+这个脚本只生成本地文件，不上传应用。后端只从 GitHub 的 **Deploy backend** 工作流发布：推送相关代码到 main，或在 Actions 中手动运行该工作流（选择 main）。不再提供本机手动上传后端的脚本或命令。
 
-```bash
-bash scripts/deploy-azure.sh
-```
-
-该脚本已经使用 `--api-only`；前端由 GitHub 发布。需要同步 Bicep 时使用 `--infra`，先预览再确认，使用现有数据库密码。
+Bicep 初始化与资源更新不属于应用代码发布，仍由有权限的人员按 [infra/README.md](../infra/README.md) 执行。GitHub 部署工作流不需要数据库密码。
 
 ## 前端发布包
 
@@ -41,7 +37,7 @@ npm run lint
 ```bash
 dotnet build -c Release --warnaserror
 dotnet test -c Release
-node scripts/check-deploy-script.mjs
+python3 scripts/check-oidc-workflows.py
 AZURE_CONFIG_DIR=/tmp/ordkort-azure-cli node scripts/check-infra.mjs
 ```
 

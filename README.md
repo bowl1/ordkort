@@ -169,8 +169,8 @@ The cloud setup splits the frontend and the API into two services. All resources
 
 ```mermaid
 flowchart LR
-    Dev["GitHub repository"] -->|"Actions: build + deploy token"| SWA["Static Web Apps (Free)<br/>React build"]
-    Dev -.->|"scripts/deploy-azure.sh<br/>API-only ZIP"| App
+    Dev["GitHub repository"] -->|"Actions: OIDC + build + deploy"| SWA["Static Web Apps (Free)<br/>React build"]
+    Dev -->|"Actions: OIDC<br/>API-only ZIP"| App
     User["Browser"] -->|"HTTPS: page"| SWA
     User -->|"HTTPS: /api, CORS exact origin"| App["App Service F1<br/>.NET 10 API"]
     App -->|"Managed identity<br/>Key Vault reference"| KV["Key Vault<br/>connection string secret"]
@@ -180,12 +180,12 @@ flowchart LR
 | Part | Service | How it is deployed |
 | --- | --- | --- |
 | Frontend | Azure Static Web Apps (Free) | `.github/workflows/frontend-deploy.yml` builds `frontend/` on pushes to `main` and uploads `dist` |
-| API | Azure App Service, Linux F1 | `bash scripts/deploy-azure.sh` publishes an API-only ZIP (`--infra` also applies Bicep) |
+| API | Azure App Service, Linux F1 | `.github/workflows/backend-deploy.yml` tests/builds the API and deploys an API-only ZIP using OIDC |
 | Database | Azure Database for PostgreSQL Flexible Server 17 | Bicep; firewall rules allow only the App Service outbound IPs |
 | Secrets | Azure Key Vault | Bicep stores the connection string; the app reads it through a Key Vault reference with its managed identity |
 
 - The browser calls the API directly at `VITE_API_URL`. The API runs in Production and allows CORS only from the Static Web App's exact HTTPS origin (`Cors__FrontendOrigin`, set by Bicep).
-- No secrets are stored in the repository: the database password is a secure deployment parameter, and the Static Web Apps deployment token is a GitHub Secret.
+- No secrets are stored in the repository: the database password is a secure deployment parameter, and both workflows authenticate with OIDC; the Static Web Apps upload token is fetched and masked at runtime rather than stored as a GitHub Secret.
 - Startup applies migrations and imports the vocabulary, the same as locally.
 - F1 is a free shared tier with a daily CPU quota; the API may cold-start after idle time.
 
