@@ -165,6 +165,11 @@ Frontend has no test framework yet (do not add one without asking). Check each t
   - **Tests first:** mock-based check initially fails because deploy-azure.sh is absent; verify code-only/full modes, cancellation, preview/apply/build/upload failures, empty password, subscription override, help and invalid flags. No live Azure operations.
   - **Status:** completed on `feat/t6.1g-deploy-script` (not merged). Bash syntax and 12 mocked workflow checks pass; Release build has zero warnings/errors; all 134 application tests pass. No cloud commands executed by this task, no new packages. User reports cloud deployment already completed; scripts target the existing deployment and live execution remains untested.
 
+- [x] **T6.1h Deployment script learning comments**
+  - Explain Bash options, parameter handling, variable defaults, cleanup traps, subscription selection, password input and deployment flow with Chinese comments.
+  - Comments only; executable lines verified unchanged. Bash syntax and 12 mocked workflow checks pass without Azure access.
+  - **Status:** completed on `feat/t6.1h-deploy-comments` (not merged). Executable script lines verified unchanged; Bash syntax and 12 mocked workflow checks pass. Release build: zero warnings/errors; all 134 application tests pass. No new behavior tests needed and no Azure operations executed.
+
 - [ ] **T6.2 README** — screenshots or GIF, architecture diagram, how to run, what I learned, SM-2 explanation.
   - **Status:** README text updated on `feat/t6.2-readme` (not merged): current features/scope, Docker first setup without relying on .env.example, operations, Mermaid architecture, repository guide, API table, SM-2 rules/example, checks, common problems, learning focus and vocabulary provenance. Local links, data counts and the worked example verified; Compose read-only integration passes. Release build: zero warnings/errors; all 126 existing tests pass.
   - Real screenshots and browser/mobile checks remain pending: browser access host is unavailable. No simulated screenshot or empty image link added. Task remains unchecked until screenshot work is completed. Documentation-only; no new behavior tests or application changes.
