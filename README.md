@@ -16,46 +16,6 @@ The interface is English. Danish vocabulary and Chinese learning translations ar
 
 Deck/card creation, editing and deletion are outside the current scope. Only submitting a review writes study progress. Pronunciation metadata is available, but an audio player has not been implemented.
 
-## Run everything with Docker
-
-Docker Desktop with Docker Compose is enough to run the app. A host .NET SDK and Node.js are needed only for source development or the checks described below.
-
-On first use, create `.env` in the repository root with your own local database password:
-
-```dotenv
-POSTGRES_PASSWORD=replace-with-your-own-long-local-password
-```
-
-Keep an existing `.env` and its password when continuing with an initialized database. `.env` is ignored by Git. Compose constructs the API connection string from this password; no manual `export` is needed for Docker mode.
-
-From the repository root:
-
-```bash
-docker compose up -d --build --wait
-```
-
-The first build downloads images and dependencies. Subsequent builds reuse cached layers.
-
-| Service | Host address | Container port |
-| --- | --- | --- |
-| Frontend | http://localhost:5173 or http://127.0.0.1:5173 | 80 |
-| API documentation | http://localhost:5051/scalar | 8080 |
-| PostgreSQL | `127.0.0.1:5433` | 5432 |
-
-Compose waits for PostgreSQL to become healthy, then starts the API, then the frontend. The API applies migrations before listening. An empty application imports the vocabulary into six decks. Later starts skip duplicate imports and fill only blank learning fields on matching entries, preserving existing content and review progress.
-
-Useful commands:
-
-```bash
-docker compose ps                 # Service status
-docker compose logs -f api        # API logs; Ctrl+C stops following logs
-docker compose down               # Stop/remove containers, retain the database volume
-docker compose up -d --wait       # Start again with existing images and data
-```
-
-PostgreSQL stores data in the named `postgres-data` volume. It survives normal container recreation and `docker compose down`. Adding `-v` to `down` deletes the volume and its data. A persistent volume is not a backup.
-
-The local stack uses Development for Scalar and CORS, and exposes ports only on loopback. It is not a public Azure deployment configuration. Within Docker, the API connects to `postgres:5432`; the browser connects to `localhost:5051`.
 
 ## Use the app
 
@@ -171,78 +131,38 @@ A review request contains `{ "quality": 4 }`. Accepted values are `1`, `3`, `4`,
 
 Due cards satisfy `DueAt <= now`, including overdue cards, but excluding cards due later today. Card search matches infinitives and both meanings without case sensitivity; `%`, `_` and backslash are treated as literal search text.
 
-## Develop and verify
+## Run everything with Docker
 
-For source development, install .NET 10 SDK and a Vite-compatible Node version (20.19+ in the 20 series, or 22.12+). This project has been checked with Node 26. See [frontend development setup](frontend/README.md) for the separate host API/Vite workflow. Stop Compose's `api` and `frontend` before using the same ports for host processes.
 
-The host API reads `ConnectionStrings__Default`; it does not automatically load the root `.env`. Compose supplies that configuration for its API container. Host Vite reads `VITE_API_URL`, defaulting to `http://localhost:5000`; the Docker frontend build explicitly uses `http://localhost:5051`.
-
-Backend checks, from the repository root with Docker running:
+From the repository root:
 
 ```bash
-dotnet build --configuration Release --warnaserror
-dotnet test --configuration Release
+docker compose up -d --build --wait
 ```
 
-Testcontainers creates separate temporary PostgreSQL instances. The tests do not use or clear the local Compose database. On macOS, if a Docker socket bind error occurs:
+The first build downloads images and dependencies. Subsequent builds reuse cached layers.
 
-```bash
-TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock dotnet test --configuration Release
-```
-
-Frontend checks:
-
-```bash
-cd frontend
-npm ci
-npm run build
-npm run lint
-```
-
-With the Compose stack healthy, this optional Node check performs only read/OPTIONS requests:
-
-```bash
-node scripts/check-compose.mjs
-```
-
-It verifies the running services, built assets, API data, container connectivity and CORS. It does not replace browser checks for flipping, keyboard controls, retry actions and small-screen layout.
-
-## Common local problems
-
-| Symptom | Check |
-| --- | --- |
-| CORS error from `127.0.0.1` | Development explicitly allows HTTP origins `localhost:5173` and `127.0.0.1:5173`. Rebuild the API after policy changes. Other ports, HTTPS and external origins are not allowed. |
-| Port already in use | Check `docker compose ps` and leftover host `dotnet run` / `npm run dev` processes. The local stack uses 5173, 5051 and 5433. |
-| Password authentication fails | The password in `.env` must match the role already initialized in the database volume. Editing `.env` alone does not change an existing database role's password. |
-| Source changes are not visible | Docker serves compiled output. Run `docker compose up -d --build --wait` after changing source. |
-| API responds but data will not load | Inspect `docker compose logs api` and database status. `/health` checks application liveness; it does not prove the database is currently reachable. |
-| Today's statistics differ from local midnight | Daily review totals and streaks use UTC dates. |
-
-## C# and .NET learning focus
-
-For a learner with Java experience, these are the main concepts illustrated by the code:
-
-| Concept | Where to look | What to understand |
+| Service | Host address | Container port |
 | --- | --- | --- |
-| Encapsulation | [Card](src/Ordkort.Api/Models/Card.cs) | Scheduling state changes through a method rather than public setters. |
-| Interfaces and composition | [ReviewService](src/Ordkort.Api/Services/ReviewService.cs) | The service receives `IScheduler`, DbContext and a clock through its constructor. |
-| Immutable data | [Scheduling records](src/Ordkort.Api/Scheduling/CardState.cs) and DTOs | Records represent algorithm inputs/results and explicit HTTP contracts. |
-| Async I/O | [CardService](src/Ordkort.Api/Services/CardService.cs) | Await database calls and propagate cancellation instead of blocking a request thread. |
-| ORM and transactions | [AppDbContext](src/Ordkort.Api/Data/AppDbContext.cs) | EF maps entities/relationships and persists tracked changes. |
-| Testing | [SM-2 tests](tests/Ordkort.Tests/Scheduling/Sm2SchedulerTests.cs) | Compare pure logic against hand-calculated cases; use HTTP tests and real PostgreSQL for integration behavior. |
+| Frontend | http://localhost:5173 or http://127.0.0.1:5173 | 80 |
+| API documentation | http://localhost:5051/scalar | 8080 |
+| PostgreSQL | `127.0.0.1:5433` | 5432 |
 
-A useful learning exercise is to explain one review end to end: browser request → endpoint → service → scheduler and entity → database save → response DTO.
+Compose waits for PostgreSQL to become healthy, then starts the API, then the frontend. The API applies migrations before listening. An empty application imports the vocabulary into six decks. Later starts skip duplicate imports and fill only blank learning fields on matching entries, preserving existing content and review progress.
 
-## Vocabulary sources and limitations
+Useful commands:
 
-The [original vocabulary PDF](docs/data/verblist.pdf) was supplied by the user, with metadata naming Anders Basby and the date 2012-01-25. Although its title says 500, it contains 515 distinct entries. `frequencyRank` stores source-list order, not a verified frequency ranking. Original forms, including documented suspected errors, are preserved.
+```bash
+docker compose ps                 # Service status
+docker compose logs -f api        # API logs; Ctrl+C stops following logs
+docker compose down               # Stop/remove containers, retain the database volume
+docker compose up -d --wait       # Start again with existing images and data
+```
 
-Examples, usage and Chinese learning translations were prepared for this app and have not been fully reviewed by a Danish teacher. Notation is provided for 504 cards, sourced from dictionaries or labelled word-by-word components; the remaining 11 have recording links. There are 24 recording links overall. Source notation, compound abbreviations and component-by-component pronunciations are explained in [VERB_DATA.md](docs/VERB_DATA.md).
+PostgreSQL stores data in the named `postgres-data` volume. It survives normal container recreation and `docker compose down`. Adding `-v` to `down` deletes the volume and its data. A persistent volume is not a backup.
 
-That document also records dictionary attribution and licenses. Wiktionary-derived material has separate CC BY-SA attribution; the supplied PDF did not include redistribution permission, which remains unconfirmed. No complete downloaded dictionary dump is bundled.
+The local stack uses Development for Scalar and CORS, and exposes ports only on loopback. It is not a public Azure deployment configuration. Within Docker, the API connects to `postgres:5432`; the browser connects to `localhost:5051`.
 
-## Remaining verification and optional work
 
-Real application screenshots and browser interaction/mobile checks are still pending because the browser connection was unavailable during verification. No screenshot or simulated UI image is included here. The running app can be viewed at the addresses above.
 
-Pronunciation playback, optional Azure deployment and remote GitHub CI confirmation remain separate work. See [TASKS.md](TASKS.md) for current status; this README does not mark unperformed checks as complete.
+
