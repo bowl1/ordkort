@@ -150,6 +150,35 @@ Key Vault 的 Standard 秘密操作有独立计费规则；不能仅凭 F1 或 P
 
 本地编译和契约检查无法证明订阅配额、地区容量、实际网络连通性和网站启动均成功。云端 `what-if`、资源创建、上传、首次初始化及浏览器验证需在真正部署时完成。模板不包含自动发布流水线或用户账号系统。
 
+## 使用自动化脚本更新现有部署
+
+已部署完成后，日常发布代码可以在仓库根目录执行：
+
+```bash
+bash scripts/deploy-azure.sh
+```
+
+脚本显示订阅、资源组和地区，输入 `yes` 后自动构建前后端、生成临时 ZIP 并上传，最后输出网站地址。默认不更新 Bicep，不要求数据库密码，不修改 Key Vault 秘密。网站输出从原来的 `ordkort-infrastructure` 部署记录读取，需要保留该部署记录。
+
+需要同时更新基础设施时执行：
+
+```bash
+bash scripts/deploy-azure.sh --infra
+```
+
+该模式读取现有数据库密码、先运行 what-if，输入 `yes` 后才应用 Bicep 并上传代码。它复用已有资源组，不自动创建另一套资源，也不能绕过订阅配额；部署账号仍需前文说明的权限。Azure CLI 须先登录、Bicep 编译器须已安装。
+
+可以在调用前设置 `AZURE_SUBSCRIPTION_ID`、`AZURE_RESOURCE_GROUP` 和 `AZURE_DEPLOYMENT_NAME` 选择目标；默认使用当前 CLI 订阅、`rg-ordkort` 和 `ordkort-infrastructure`。后续所有 Azure 命令显式绑定同一订阅，不修改 CLI 全局选择。不要把密码直接写在命令参数里。
+
+脚本兼容 macOS Bash 3.2，失败立即停止，并清理临时 ZIP；无需修改 zsh 默认设置。成功上传后仍要检查网站和业务 API 是否正常。
+
+本地验证（不访问 Azure，全部云命令使用模拟程序）：
+
+```bash
+bash -n scripts/deploy-azure.sh
+node scripts/check-deploy-script.mjs
+```
+
 ## 官方参考
 
 - [Bicep 参数文件](https://learn.microsoft.com/azure/azure-resource-manager/bicep/parameter-files)
