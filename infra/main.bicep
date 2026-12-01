@@ -7,6 +7,9 @@ targetScope = 'resourceGroup'
 @description('资源地区；默认与资源组一致。所选地区须支持 .NET 10 和数据库规格。')
 param location string = resourceGroup().location
 
+@description('Static Web Apps 资源地区，与现有后端地区独立；静态页面由全球节点提供。')
+param staticWebAppLocation string = 'westeurope'
+
 @description('名称前缀：3–12 个小写字母或数字，以字母开头。')
 @minLength(3)
 @maxLength(12)
@@ -109,7 +112,25 @@ resource database 'Microsoft.DBforPostgreSQL/flexibleServers/databases@2024-08-0
   }
 }
 
-// 创建实际运行应用的网站：同一个 .NET 进程提供 API 和 React 静态文件。
+// 只创建免费静态站点，不在部署参数中传 GitHub 账号令牌。
+// GitHub Actions 使用仓库 Secret 中的部署令牌上传 dist，不由 Bicep 自动生成工作流。
+resource frontend 'Microsoft.Web/staticSites@2024-11-01' = {
+  name: '${namePrefix}-web-${suffix}'
+  location: staticWebAppLocation
+  sku: {
+    name: 'Free'
+    tier: 'Free'
+  }
+  properties: {
+    provider: 'Custom'
+    stagingEnvironmentPolicy: 'Disabled'
+    buildProperties: {
+      skipGithubActionWorkflowGeneration: true
+    }
+  }
+}
+
+// App Service 只发布 .NET API；React 由上方 Static Web App 独立托管。
 // Bicep 只准备运行环境，程序发布包仍通过 az webapp deploy 单独上传。
 resource app 'Microsoft.Web/sites@2024-11-01' = {
   name: '${namePrefix}-app-${suffix}'
@@ -196,8 +217,10 @@ resource settings 'Microsoft.Web/sites/config@2024-11-01' = {
   parent: app
   name: 'appsettings'
   properties: {
-    // Production 关闭本项目的开发 CORS、Scalar 和 OpenAPI 文档入口。
+    // Production 关闭开发 CORS 和文档，只允许配置的静态站点来源。
     ASPNETCORE_ENVIRONMENT: 'Production'
+    // 两个服务域名不同，后端精确允许前端 HTTPS 来源；这不是用户身份认证。
+    Cors__FrontendOrigin: 'https://${frontend.properties.defaultHostname}'
     // 双下划线对应 ConnectionStrings:Default；这里不再保存实际密码。
     // 不固定秘密版本，允许平台后续刷新到最新版本；这不是自动轮换数据库密码。
     ConnectionStrings__Default: '@Microsoft.KeyVault(SecretUri=${vault.properties.vaultUri}secrets/${connectionSecret.name})'
@@ -229,3 +252,5 @@ output appUrl string = 'https://${app.properties.defaultHostName}'
 output postgresServerName string = postgres.name
 output databaseHost string = postgres.properties.fullyQualifiedDomainName
 output keyVaultName string = vault.name
+output frontendName string = frontend.name
+output frontendUrl string = 'https://${frontend.properties.defaultHostname}'

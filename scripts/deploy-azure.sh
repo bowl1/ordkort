@@ -11,7 +11,8 @@ usage() {
   cat <<'HELP'
 Usage: bash scripts/deploy-azure.sh [--infra] [--help]
 
-Default: build and publish code to the existing App Service.
+Default: build and publish the API to the existing App Service.
+Frontend: deployed separately from GitHub Actions to Static Web Apps.
 --infra: preview and apply Bicep before publishing (requires the current database password).
 
 Optional environment variables:
@@ -120,8 +121,8 @@ app_url=$(az deployment group show --subscription "$subscription_id" \
 # && 表示前一条件成功才检查下一条件；缺少任何输出都不能继续上传。
 [ -n "$app_name" ] && [ -n "$app_url" ] || { printf 'Application outputs missing from the selected Bicep deployment.\n' >&2; exit 1; }
 
-# 复用已经验证的整合发布脚本，失败时 set -e 阻止上传旧版本。
-node scripts/publish-app.mjs
+# 前端由 GitHub 发布到 Static Web Apps；这里只打包后端，失败时不上传旧版本。
+node scripts/publish-app.mjs --api-only
 # -f 检查文件存在，防止缺少后端入口时误上传不完整发布包。
 [ -f artifacts/publish/Ordkort.Api.dll ] || { printf 'Published DLL is missing.\n' >&2; exit 1; }
 # mktemp 创建独立临时目录，避免并行发布或旧 ZIP 互相干扰。
@@ -129,9 +130,10 @@ deployment_temp=$(mktemp -d "${TMPDIR:-/tmp}/ordkort-deploy.XXXXXX")
 # 每次生成全新 ZIP，根目录直接包含 DLL，避免旧压缩包残留文件。
 # (...) 在子 Shell 中切目录，结束后主脚本仍位于仓库根目录；. 表示目录内容。
 (cd artifacts/publish && zip -qr "$deployment_temp/ordkort.zip" .)
-# 上传现成 ZIP；这一步会更新线上应用，CLI 返回失败时不会打印成功提示。
+# 上传现成 ZIP，并清理旧部署文件，移除之前整合部署留下的前端。
+# 数据库存储独立于应用目录；这一步不删除数据库或 Key Vault。
 az webapp deploy --subscription "$subscription_id" \
   --resource-group "$resource_group" --name "$app_name" \
-  --src-path "$deployment_temp/ordkort.zip" --type zip --output none
+  --src-path "$deployment_temp/ordkort.zip" --type zip --clean true --output none
 # 上传成功仍不等于业务验证成功，因此提醒检查页面、健康检查和数据库功能。
-printf 'Deployment completed: %s\nVerify the page, /health and database-backed features.\n' "$app_url"
+printf 'Deployment completed: %s\nVerify /health and database-backed APIs. Frontend deploys separately through GitHub Actions.\n' "$app_url"

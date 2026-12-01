@@ -49,6 +49,8 @@ esac` : command === 'node' ? 'if [ "${FAIL_BUILD:-}" = 1 ]; then exit 17; fi' : 
   result = run([], 'yes\n')
   assert.equal(result.status, 0, result.stderr)
   assert.match(result.commands, /webapp deploy/)
+  assert.match(result.commands, /node scripts\/publish-app.mjs --api-only/)
+  assert.match(result.commands, /--type zip --clean true/)
   assert.doesNotMatch(result.commands, /deployment group (create|what-if)/)
   assert.match(result.commands, /--subscription test-subscription/)
   result = run([], 'no\n')

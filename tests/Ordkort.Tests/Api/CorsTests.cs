@@ -1,5 +1,6 @@
 using System.Net;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.Extensions.Configuration;
 using Ordkort.Tests.Infrastructure;
 
 namespace Ordkort.Tests.Api;
@@ -17,6 +18,7 @@ public sealed class CorsTests
     [InlineData("Development", "https://example.com", false)]
     [InlineData("Production", "http://localhost:5173", false)]
     [InlineData("Production", "http://127.0.0.1:5173", false)]
+    [InlineData("Production", "https://ordkort-test.azurestaticapps.net", false)]
     public async Task GetHealth_OriginAndEnvironment_OnlyAllowsViteInDevelopment(
         string environment, string origin, bool allowed)
     {
@@ -55,4 +57,67 @@ public sealed class CorsTests
         Assert.Contains(method, string.Join(",", response.Headers.GetValues("Access-Control-Allow-Methods")));
         Assert.Contains("content-type", string.Join(",", response.Headers.GetValues("Access-Control-Allow-Headers")), StringComparison.OrdinalIgnoreCase);
     }
+
+    [Theory]
+    [InlineData("https://ordkort-test.azurestaticapps.net", true)]
+    [InlineData("https://other.azurestaticapps.net", false)]
+    [InlineData("https://ordkort-test.azurestaticapps.net.evil.example", false)]
+    [InlineData("http://ordkort-test.azurestaticapps.net", false)]
+    [InlineData("https://ordkort-test.azurestaticapps.net:444", false)]
+    [InlineData("http://localhost:5173", false)]
+    public async Task GetHealth_ConfiguredProductionOrigin_OnlyAllowsExactFrontend(string origin, bool allowed)
+    {
+        await using var factory = ProductionFactory("https://ordkort-test.azurestaticapps.net");
+        using var client = factory.CreateClient();
+        using var request = new HttpRequestMessage(HttpMethod.Get, "/health");
+        request.Headers.Add("Origin", origin);
+        using var response = await client.SendAsync(request);
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal(allowed, response.Headers.Contains("Access-Control-Allow-Origin"));
+        if (allowed) Assert.Equal(origin, Assert.Single(response.Headers.GetValues("Access-Control-Allow-Origin")));
+        Assert.False(response.Headers.Contains("Access-Control-Allow-Credentials"));
+    }
+
+    [Theory]
+    [InlineData("POST", "content-type", true)]
+    [InlineData("GET", "content-type", true)]
+    [InlineData("DELETE", "content-type", false)]
+    [InlineData("POST", "authorization", false)]
+    public async Task Preflight_ProductionFrontend_OnlyAllowsReadAndReview(string method, string header, bool allowed)
+    {
+        await using var factory = ProductionFactory("https://ordkort-test.azurestaticapps.net");
+        using var client = factory.CreateClient();
+        using var request = new HttpRequestMessage(HttpMethod.Options, "/api/cards/1/review");
+        request.Headers.Add("Origin", "https://ordkort-test.azurestaticapps.net");
+        request.Headers.Add("Access-Control-Request-Method", method);
+        request.Headers.Add("Access-Control-Request-Headers", header);
+        using var response = await client.SendAsync(request);
+
+        Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
+        var methods = response.Headers.TryGetValues("Access-Control-Allow-Methods", out var values) ? string.Join(",", values) : "";
+        var headers = response.Headers.TryGetValues("Access-Control-Allow-Headers", out values) ? string.Join(",", values) : "";
+        Assert.Equal(allowed, methods.Contains(method, StringComparison.OrdinalIgnoreCase) && headers.Contains(header, StringComparison.OrdinalIgnoreCase));
+        Assert.False(response.Headers.Contains("Access-Control-Allow-Credentials"));
+    }
+
+    [Theory]
+    [InlineData("*")]
+    [InlineData("http://ordkort-test.azurestaticapps.net")]
+    [InlineData("https://ordkort-test.azurestaticapps.net/path")]
+    public void Start_InvalidProductionOrigin_RejectsConfiguration(string origin)
+    {
+        using var factory = ProductionFactory(origin);
+        Assert.Throws<InvalidOperationException>(() => factory.CreateClient());
+    }
+
+    // 在生产测试中显式提供前端域名，不读取本机配置，也不访问真实数据库。
+    private static Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory<Program> ProductionFactory(string origin) =>
+        new ApiFactory().WithWebHostBuilder(builder =>
+        {
+            builder.UseEnvironment("Production");
+            builder.ConfigureAppConfiguration((_, configuration) => configuration.AddInMemoryCollection(
+                new Dictionary<string, string?> { ["Cors:FrontendOrigin"] = origin }));
+        });
+
 }

@@ -28,13 +28,28 @@ builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
 
-// 开发前端与 API 端口不同，只允许指定来源跨域读取和提交复习。
-// CORS 是 ASP.NET Core 内置功能，不需要新增 NuGet 包。
-builder.Services.AddCors(options => options.AddPolicy("ViteDevelopment", policy =>
-    // 浏览器将 localhost 和 127.0.0.1 视为不同来源，两个本机入口都明确列出。
-    policy.WithOrigins("http://localhost:5173", "http://127.0.0.1:5173")
-        .WithMethods("GET", "POST")
-        .WithHeaders("Content-Type")));
+// 开发只放行两个本机来源；生产只放行配置的单个前端来源，不使用通配符。
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("ViteDevelopment", policy =>
+        policy.WithOrigins("http://localhost:5173", "http://127.0.0.1:5173")
+            .WithMethods("GET", "POST")
+            .WithHeaders("Content-Type"));
+
+    var origin = builder.Configuration["Cors:FrontendOrigin"];
+    if (builder.Environment.IsProduction() && !string.IsNullOrWhiteSpace(origin))
+    {
+        // Origin 只能包含 HTTPS 协议和主机/端口，不能包含路径、账号或通配符。
+        if (!Uri.TryCreate(origin, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps ||
+            origin.Contains('*') || !string.IsNullOrEmpty(uri.UserInfo) ||
+            !string.Equals(origin, uri.GetLeftPart(UriPartial.Authority), StringComparison.OrdinalIgnoreCase))
+        {
+            throw new InvalidOperationException("Cors:FrontendOrigin must be an exact HTTPS origin without a trailing slash.");
+        }
+        options.AddPolicy("StaticWebApp", policy => policy.WithOrigins(origin)
+            .WithMethods("GET", "POST").WithHeaders("Content-Type"));
+    }
+});
 
 var app = builder.Build();
 
@@ -85,10 +100,16 @@ app.Use(async (context, next) =>
 // 开发环境才暴露 OpenAPI 描述和 Scalar 交互文档页面。
 if (app.Environment.IsDevelopment())
 {
-    // 生产环境不启用此策略，不自动放开跨域来源。
+    // 开发策略不用于生产环境。
     app.UseCors("ViteDevelopment");
     app.MapOpenApi();
     app.MapScalarApiReference();
+}
+
+// 未配置前端来源时生产跨域保持关闭；不向预览站点或其他域名自动放行。
+if (app.Environment.IsProduction() && !string.IsNullOrWhiteSpace(app.Configuration["Cors:FrontendOrigin"]))
+{
+    app.UseCors("StaticWebApp");
 }
 
 // 健康检查只确认应用能响应请求；业务路由按模块集中注册。

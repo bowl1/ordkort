@@ -33,6 +33,9 @@ try {
   assert.equal(plan.sku.name, "[parameters('appServiceSku')]")
   assert.equal(plan.sku.tier, 'Free')
   assert.equal(plan.sku.capacity, undefined)
+  const frontend = resource('Microsoft.Web/staticSites')
+  assert.equal(frontend.sku.name, 'Free')
+  assert.match(template.outputs.frontendUrl.value, /Microsoft.Web\/staticSites/)
   const app = resource('Microsoft.Web/sites')
   assert.equal(app.properties.siteConfig.alwaysOn, false)
   assert.equal(app.properties.httpsOnly, true)
@@ -40,6 +43,8 @@ try {
   assert.equal(app.properties.siteConfig.minTlsVersion, '1.2')
   const settings = resource('Microsoft.Web/sites/config').properties
   assert.equal(settings.ASPNETCORE_ENVIRONMENT, 'Production')
+  assert.match(settings.Cors__FrontendOrigin, /https:.*Microsoft.Web\/staticSites.*defaultHostname/)
+  assert.doesNotMatch(settings.Cors__FrontendOrigin, /\*/)
   // 应用只保存 Key Vault 引用；实际连接信息必须在秘密中。
   assert.match(settings.ConnectionStrings__Default, /@Microsoft\.KeyVault\(SecretUri=/)
   assert.doesNotMatch(settings.ConnectionStrings__Default, /Password=|postgresPassword|Host=/)
