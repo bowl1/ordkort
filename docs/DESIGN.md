@@ -378,7 +378,6 @@ public sealed class Sm2Scheduler : IScheduler
 
 **资源与测试：** verbs.json 随构建和发布复制到 Data/，应用读取 ContentRootPath 下的文件，不读取开发者桌面文件。普通 API 测试通过 ApiFactory 关闭启动初始化；独立启动测试显式开启，验证空库迁移、完整数据导入及重复启动幂等性。
 
-**来源与许可：** PDF 元数据作者为 Anders Basby，文件日期为 2012-01-25，未附再分发许可。词典参考和 Wiktionary 衍生释义署名/许可说明见 `docs/VERB_DATA.md`。公开分发前仍需确认 PDF 词表的再利用许可。
 
 ## 测试策略
 

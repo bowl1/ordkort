@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git check-ignore *)",
+      "Bash(dotnet build *)",
+      "Bash(dotnet test *)",
+      "Bash(node scripts/check-infra.mjs)",
+      "Bash(echo \"infra exit=$?\")",
+      "Bash(node scripts/check-deploy-script.mjs)",
+      "Bash(echo \"deploy exit=$?\")",
+      "Bash(bash -n scripts/deploy-azure.sh)",
+      "Bash(npm run *)",
+      "Bash(git fetch *)",
+      "Bash(gh auth *)",
+      "Bash(gh repo *)",
+      "Bash(gh run *)",
+      "Bash(gh api *)",
+      "Bash(echo \"exit=$?\")"
+    ],
+    "additionalDirectories": [
+      "/Users/libowen/github/dansk"
+    ]
+  }
+}
