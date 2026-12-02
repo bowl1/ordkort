@@ -8,12 +8,28 @@ targetScope = 'resourceGroup'
 param location string = resourceGroup().location
 
 @description('Static Web Apps 资源地区，与现有后端地区独立；静态页面由全球节点提供。')
-param staticWebAppLocation string = 'westeurope'
+// Static Web Apps 不支持 northeurope，且当前订阅的 westeurope 不接受新资源；页面仍由全球边缘节点分发。
+param staticWebAppLocation string = 'eastus2'
 
 @description('名称前缀：3–12 个小写字母或数字，以字母开头。')
 @minLength(3)
 @maxLength(12)
 param namePrefix string = 'ordkort'
+
+@description('允许 GitHub Actions 部署的 owner/repository，仅信任该仓库 main 分支。')
+@minLength(3)
+param githubRepository string = 'bowl1/ordkort'
+
+// GitHub 新版 subject 包含永久 ID，必须与运行日志中的 subject 精确一致。
+@description('GitHub 仓库所有者永久 ID；更换账号或组织时同步修改。')
+@minLength(1)
+param githubOwnerId string = '174901566'
+
+@description('GitHub 仓库永久 ID；更换仓库时同步修改。')
+@minLength(1)
+param githubRepositoryId string = '1478651204'
+
+var githubOidcRepository = '${split(githubRepository, '/')[0]}@${githubOwnerId}/${split(githubRepository, '/')[1]}@${githubRepositoryId}'
 
 @description('Linux App Service 免费规格；当前学习项目仅允许 F1，避免误选付费计划。')
 @allowed(['F1'])
@@ -254,3 +270,96 @@ output databaseHost string = postgres.properties.fullyQualifiedDomainName
 output keyVaultName string = vault.name
 output frontendName string = frontend.name
 output frontendUrl string = 'https://${frontend.properties.defaultHostname}'
+
+
+// 部署身份与网站读取 Key Vault 的运行身份分开，不需要客户端密码。
+resource githubDeployer 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
+  name: '${namePrefix}-github-${suffix}'
+  location: location
+}
+
+// GitHub 为 main 分支签发短期 OIDC token，Entra 校验仓库、分支与 audience。
+resource githubTrust 'Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials@2023-01-31' = {
+  parent: githubDeployer
+  name: 'github-main'
+  properties: {
+    issuer: 'https://token.actions.githubusercontent.com'
+    subject: 'repo:${githubOidcRepository}:ref:refs/heads/main'
+    audiences: ['api://AzureADTokenExchange']
+  }
+}
+
+// Website Contributor 只作用于这个 API 应用，不授予订阅级权限。
+resource githubApiRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  scope: app
+  name: guid(app.id, githubDeployer.id, 'api-deployment')
+  properties: {
+    principalId: githubDeployer.properties.principalId
+    principalType: 'ServicePrincipal'
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'de139f84-1756-47ae-9be6-808fbbe84772')
+  }
+}
+
+// Contributor 严格限定到这个静态站点，用于读取发布令牌并部署；不是资源组/订阅 Contributor。
+resource githubFrontendRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  scope: frontend
+  name: guid(frontend.id, githubDeployer.id, 'frontend-deployment')
+  properties: {
+    principalId: githubDeployer.properties.principalId
+    principalType: 'ServicePrincipal'
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', 'b24988ac-6180-42a0-ab88-20f7382dd24c')
+  }
+}
+
+// 这些 ID 是公开标识，不是密码；配置为 GitHub Variables 即可。
+output deploymentClientId string = githubDeployer.properties.clientId
+output deploymentTenantId string = tenant().tenantId
+output deploymentSubscriptionId string = subscription().subscriptionId
+
+// PR 预览身份独立于 main 发布身份；不获得应用写入和数据面权限。
+resource githubPreview 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
+  name: '${namePrefix}-preview-${suffix}'
+  location: location
+}
+
+resource githubPreviewTrust 'Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials@2023-01-31' = {
+  parent: githubPreview
+  name: 'github-pr'
+  properties: {
+    issuer: 'https://token.actions.githubusercontent.com'
+    subject: 'repo:${githubOidcRepository}:pull_request'
+    audiences: ['api://AzureADTokenExchange']
+  }
+}
+
+// Reader 本身没有 whatIf/action；只额外允许预览和验证，不允许实际部署。
+resource previewRole 'Microsoft.Authorization/roleDefinitions@2022-04-01' = {
+  name: guid(resourceGroup().id, 'ordkort-infrastructure-preview')
+  properties: {
+    roleName: 'Ordkort infrastructure preview ${suffix}'
+    description: 'Read resources and preview Bicep changes without deploying.'
+    type: 'CustomRole'
+    assignableScopes: [resourceGroup().id]
+    permissions: [{
+      actions: [
+        '*/read'
+        'Microsoft.Resources/deployments/whatIf/action'
+        'Microsoft.Resources/deployments/validate/action'
+      ]
+      notActions: []
+      dataActions: []
+      notDataActions: []
+    }]
+  }
+}
+
+resource githubPreviewRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(resourceGroup().id, githubPreview.id, 'infrastructure-preview')
+  properties: {
+    principalId: githubPreview.properties.principalId
+    principalType: 'ServicePrincipal'
+    roleDefinitionId: previewRole.id
+  }
+}
+
+output previewClientId string = githubPreview.properties.clientId

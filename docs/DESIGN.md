@@ -436,7 +436,7 @@ public sealed class Sm2Scheduler : IScheduler
 
 ## CI、部署与后续扩展
 
-每次推送都自动构建和测试；云端部署使用 Bicep 管理资源，GitHub Actions 发布 React 到 Static Web Apps，CLI 上传独立 .NET API 包到 App Service。
+每次推送都自动构建和测试；云端部署使用 Bicep 管理资源，GitHub Actions 发布 React 到 Static Web Apps，并上传独立 .NET API 包到 App Service。
 
 **CI（GitHub Actions）：** 推送和拉取请求时触发，依次运行 `dotnet restore`、`dotnet build`、`dotnet test`，任何一步失败就拦下。
 
@@ -457,7 +457,7 @@ public sealed class Sm2Scheduler : IScheduler
 - `infra/main.bicep` 创建 Linux App Service Plan（限定 F1 / Free，关闭 Always On，不声明专用实例数量）、.NET 10 App Service、PostgreSQL 17 Flexible Server（默认 Standard_B1ms，32 GiB，7 天备份）及 ordkort 数据库。
 - 数据库采用公网端点加防火墙：子模块读取 App Service 的可能出口 IP，按地址创建精确规则；不允许所有 Azure 服务或整个互联网。出口 IP 共享且可能变化；更换计划或重建时须更新并清理过时规则。
 - 数据库密码为无默认值的安全参数，从终端环境变量读取；完整连接字符串以秘密写入 Key Vault，使用 SSL Mode=VerifyFull；App Service 的 ConnectionStrings__Default 保存 Key Vault 引用，不通过输出暴露密码或连接字符串。运行环境 Production，采用 Static Web App 精确来源 CORS 和现有启动迁移/词表初始化。
-- Bicep 创建资源；CLI 上传仅含后端的 artifacts/publish ZIP，启动命令为 dotnet Ordkort.Api.dll；React 由 GitHub Actions 上传到 Static Web Apps。资源建立与代码发布分别处理。
+- Bicep 创建资源；GitHub Actions 上传仅含后端的 artifacts/publish ZIP，启动命令为 dotnet Ordkort.Api.dll；React 由 GitHub Actions 上传到 Static Web Apps。资源建立与代码发布分别处理。
 - 当前只编写和本地验证模板，未创建云端资源；部署命令、费用/配额说明和验证边界见 [infra/README.md](../infra/README.md)。后续自动部署可使用 GitHub Actions OIDC，不在仓库里存密钥。
 
 **后续扩展，按价值排序：**
@@ -472,10 +472,9 @@ public sealed class Sm2Scheduler : IScheduler
 > Ordkort – Danish vocabulary trainer. A C# / ASP.NET Core app for learning the 500 most common Danish verbs with spaced repetition. Implemented the SM-2 scheduling algorithm as a tested service, with EF Core and PostgreSQL for decks, cards and review history, xUnit unit and integration tests, and CI through GitHub Actions.
 
 
-### 本地前后端整合发布（T6.1b）
+### 后端独立打包（T6.1b，T6.1l 更新）
 
-`node scripts/publish-app.mjs` 构建 React 与 Release 后端，将前端静态文件复制到发布目录的 wwwroot；输出为忽略提交的 artifacts/publish。生产构建显式使用空 VITE_API_URL，浏览器通过同源 /api 请求；开发环境默认地址和 Compose 的显式独立 API 地址仍支持。后端提供静态文件和页面回退，保留未知 API、资源、文档路径的 404 ProblemDetails；Production 不启用开发 CORS 或文档。此步骤不部署 Azure、不改数据模型或业务 API。运行说明见 [PUBLISH.md](PUBLISH.md)。
-
+`node scripts/publish-app.mjs` 只打包 Release 后端，输出 artifacts/publish，包含词表但不包含 React 或 wwwroot。后端不提供静态文件和页面回退；React 由 Static Web Apps 提供。
 
 ### Key Vault 秘密引用（T6.1e）
 
@@ -493,10 +492,46 @@ public sealed class Sm2Scheduler : IScheduler
 
 ### Static Web Apps 前端与 GitHub 发布（T6.1i）
 
-- Static Web Apps 使用 Free 规格，资源地区默认 westeurope（单独参数），不改变已有 App Service、PostgreSQL、Key Vault 的名称或地区。Bicep 创建静态站点，输出 frontendName/frontendUrl；不保存 GitHub PAT 或部署令牌、不自动生成第二份工作流。
+- Static Web Apps 使用 Free 规格，资源地区默认 eastus2（单独参数；SWA 不支持 northeurope，当前订阅的 westeurope 不接受新资源），不改变已有 App Service、PostgreSQL、Key Vault 的名称或地区。Bicep 创建静态站点，输出 frontendName/frontendUrl；不保存 GitHub PAT 或部署令牌、不自动生成第二份工作流。
 - GitHub 仓库中的 frontend-deploy.yml 在 main 前端修改或手动触发时，用 Node 26 执行 npm ci、lint、build，然后上传 frontend/dist。api_location 留空，前端直接访问独立 API；不使用需要 Standard 的 App Service 后端关联。不发布 PR 预览域名。
-- GitHub Variable VITE_API_URL 是后端 HTTPS 根地址（不带 /api）；构建前校验协议和路径。部署令牌只存于 GitHub Secret AZURE_STATIC_WEB_APPS_API_TOKEN；前端及 Bicep 输出均不包含数据库凭据。
+- GitHub Variable VITE_API_URL 是后端 HTTPS 根地址（不带 /api）；构建前校验协议和路径。前端经 OIDC 登录后在工作流运行时读取 SWA 发布令牌并屏蔽，不保存长期 GitHub Secret；前端及 Bicep 输出均不包含数据库凭据（详见 T6.1j）。
 - 后端通过 Cors:FrontendOrigin 配置生产精确来源，Bicep 从静态站点 defaultHostname 填入。只允许 GET/POST、Content-Type，不允许跨域凭据、通配符、HTTP、本机或任意其他静态站点。无配置时继续拒绝生产跨域；非法配置启动失败。CORS 是浏览器策略，不代替用户认证。
-- publish-app.mjs --api-only 不构建或复制 React，并移除旧 wwwroot；deploy-azure.sh 默认使用此模式。原整合打包模式及静态托管测试保留用于本地兼容验证；云端新发布包不包含前端。
+- publish-app.mjs 只构建后端并移除 wwwroot；GitHub 后端工作流使用同一个无参数命令。旧整合打包和后端页面托管已在 T6.1l 删除。
 - frontend/public/staticwebapp.config.json 随 Vite 输出，支持页面导航回退，并排除 API/静态资源路径，避免缺失资源被改成 HTML。
 - 当前只实现并本地验证迁移，未创建静态站点、配置 GitHub Secret/Variable、推送代码或修改线上服务。上线步骤见 infra/README.md；现有云端仍需实际迁移验证。
+
+
+### 前后端 GitHub OIDC 发布（T6.1j）
+
+- 保留 Static Web Apps 前端、App Service API、PostgreSQL 和 Key Vault 的拆分结构；frontend-deploy.yml 与 backend-deploy.yml 都使用 azure/login + GitHub id-token:write，不保存客户端密码或发布配置文件。
+- Bicep 创建独立部署用用户分配托管身份，githubRepository 默认 bowl1/ordkort，只信任 main 分支和 AzureADTokenExchange audience；这是部署身份，不是网站读取秘密的运行身份。仅授予目标 API 应用范围 Website Contributor 和目标 SWA 范围 Contributor，不直接授予数据库/Key Vault 或订阅级权限。
+- 前端官方上传动作仍需 SWA apiKey；OIDC 登录后按需读取、add-mask 屏蔽并仅在当前 job 传递，移除对长期 GitHub Secret 的依赖。不把该上传接口描述成直接接受 Entra OIDC token。
+- 后端工作流在构建、测试和 API-only 打包成功后才登录并上传 ZIP。部署工作流不运行 Bicep、不需要数据库密码。首次身份/角色配置由本地有权人员执行基础设施部署。
+- 公开 client/tenant/subscription IDs 与资源名称作为 GitHub Variables；实际信任、权限传播、OIDC 交换和发布需要云端验证。本次仅完成本地代码与检查，不操作远程。
+
+
+### 仅从 GitHub 发布应用（T6.1k）
+
+删除本机手动上传后端的 deploy-azure.sh 及其专用模拟测试 check-deploy-script.mjs。前后端应用发布入口统一为 GitHub Actions 的 frontend-deploy.yml / backend-deploy.yml，均通过 OIDC 登录；可推送到 main 自动触发，或在 GitHub 上手动运行工作流。本机保留 publish-app.mjs 供构建验证和后端工作流使用，它不连接 Azure。Bicep 本地命令仅用于资源初始化或变更，不上传应用。没有删除云资源、数据、OIDC 工作流或本地 Compose，也没有改变业务 API、模型或静态托管兼容代码。
+
+### 删除整合托管（T6.1l）
+
+删除后端静态文件中间件和 React 页面回退；即使目录中存在 index.html 或 assets，页面及静态资源请求仍返回 404 ProblemDetails。测试先验证旧实现返回 200 而失败，再删除实现。前端仍独立部署到 Static Web Apps，业务 API、CORS 和本地 Compose 不变。
+
+### 基础设施 PR 预览（T6.1m）
+
+infra-preview.yml 监听面向 main 的基础设施 PR。所有 PR 只使用固定命令编译 Bicep/参数，不执行仓库脚本；本仓库分支 PR 额外以独立 preview 身份登录，执行 ProviderNoRbac what-if，绝不执行 deployment create。fork PR 不登录 Azure、不评论，现有 CI 继续执行。
+
+PR 身份的 subject 为 repo:${githubOidcRepository}:pull_request，与 main 发布身份分开。资源组范围自定义角色包含 */read、Microsoft.Resources/deployments/whatIf/action 和 validate/action，dataActions 为空；Reader 单独不足以调用预览接口。不授予资源写入、角色分配、数据库登录、Key Vault 秘密值读取或 SWA 令牌读取权限。信任边界为本仓库 PR/可写分支成员；该身份不是隔离恶意仓库维护者的机制。
+
+预览只使用 PreviewOnly-NotARealPassword123! 占位密码，不读取真实密码。结果使用 ResourceIdOnly，评论只列出资源 ID 和 changeType（最多 100 条），不发布属性值、原始 JSON 或 artifact。独立评论 job 只有 pull-requests:write，不登录 Azure或检出 PR；更新机器人标记评论并显示提交 SHA、运行链接。失败时发布失败状态，不伪装成无变化。
+
+此预览辅助 review，不能证明正式部署一定成功：ProviderNoRbac 不验证部署权限，占位参数与真实参数不同，默认值/reference 噪声和未展开模块仍可能存在。首次使用需本机部署 Bicep 创建身份/自定义角色，再配置 AZURE_PREVIEW_CLIENT_ID；还需 GitHub 允许工作流写 PR 评论。本次仅本地验证，不执行这些云端操作。
+
+### 永久 ID OIDC subject 修复（T6.1n）
+
+实际 GitHub 日志确认仓库使用永久 ID 格式：repo:bowl1@174901566/ordkort@1478651204。模板通过 githubRepository、githubOwnerId、githubRepositoryId 构造 githubOidcRepository，main 发布和 PR 预览分别追加原有后缀。旧格式与 token 不一致导致 AADSTS700213；修复只更新精确信任字符串，不扩大角色或分支权限，不重建托管身份。需重新部署 Bicep 更新 Azure 联合凭据后再重跑；本地检查不能证明云端已更新。
+
+### SWA 地区一致性（T6.1o）
+
+现有静态站点在 eastus2，模板默认值和 main.bicepparam 均明确使用 eastus2。原本地区修改仅在本地未提交，GitHub 仍使用 westeurope 导致 InvalidResourceLocation。将地区配置纳入版本控制，不改资源名称、不重建资源；编译检查验证模板与实际参数一致。

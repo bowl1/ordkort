@@ -1,0 +1,127 @@
+name: Preview infrastructure
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'infra/**'
+      - '.github/workflows/infra-preview.yml'
+      - 'scripts/check-preview-workflow.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: infra-preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  compile:
+    # fork PR 也只编译模板，不执行 PR 中的脚本，不登录 Azure。
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Compile Bicep and parameters
+        env:
+          ORDKORT_DB_PASSWORD: PreviewOnly-NotARealPassword123!
+        run: |
+          az bicep build --file infra/main.bicep --outfile "$RUNNER_TEMP/template.json"
+          az bicep build-params --file infra/main.bicepparam --outfile "$RUNNER_TEMP/parameters.json"
+
+  preview:
+    needs: compile
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    outputs:
+      summary: ${{ steps.result.outputs.summary }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_PREVIEW_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Preview resource changes without deploying
+        env:
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP || 'rg-ordkort' }}
+          ORDKORT_DB_PASSWORD: PreviewOnly-NotARealPassword123!
+        # CLI >= 2.76 支持 ProviderNoRbac；默认模式会检查完整部署权限。
+        run: |
+          az deployment group what-if \
+            --resource-group "$AZURE_RESOURCE_GROUP" \
+            --parameters infra/main.bicepparam \
+            --validation-level ProviderNoRbac \
+            --result-format ResourceIdOnly \
+            --no-pretty-print --output json > "$RUNNER_TEMP/what-if.json"
+      - name: Extract resource summary only
+        id: result
+        # 不将属性值、连接字符串或原始响应发布到 PR。
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          result = json.loads((Path(os.environ['RUNNER_TEMP']) / 'what-if.json').read_text())
+          if result.get('status') != 'Succeeded':
+              raise SystemExit('What-if did not succeed; inspect Azure diagnostics.')
+          changes = result.get('changes', [])
+          rows = [{'resourceId': str(c['resourceId']), 'changeType': str(c['changeType'])} for c in changes[:100]]
+          summary = json.dumps({'changes': rows, 'total': len(changes)}, ensure_ascii=True)
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              output.write('summary=' + summary + '\n')
+          PY
+
+  comment:
+    # 评论单独运行，无 Azure 身份，不检出或执行 PR 代码。
+    needs: [compile, preview]
+    if: always() && !cancelled() && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/github-script@v8
+        env:
+          PREVIEW_SUMMARY: ${{ needs.preview.outputs.summary }}
+          PREVIEW_STATUS: ${{ needs.preview.result }}
+          COMPILE_STATUS: ${{ needs.compile.result }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        with:
+          script: |
+            const marker = '<!-- ordkort-infra-preview -->';
+            // 环境变量传递数据，避免将 PR 内容插入可执行 JavaScript。
+            const escape = value => String(value).replace(/[&<>`|\r\n]/g, c => `&#${c.charCodeAt(0)};`);
+            let body = `${marker}\n### Infrastructure preview\nCommit: ${escape(process.env.HEAD_SHA)}\n\n`;
+            if (process.env.COMPILE_STATUS === 'success' && process.env.PREVIEW_STATUS === 'success') {
+              const result = JSON.parse(process.env.PREVIEW_SUMMARY);
+              body += '| Change | Resource |\n| --- | --- |\n';
+              for (const change of result.changes) {
+                const row = `| ${escape(change.changeType)} | ${escape(change.resourceId)} |\n`;
+                if (body.length + row.length > 45000) {
+                  body += '\nSummary truncated to fit the PR comment limit.\n';
+                  break;
+                }
+                body += row;
+              }
+              body += `\n${result.total} resources evaluated; at most 100 shown.\n`;
+            } else {
+              body += 'Preview failed or was skipped. Check the workflow logs; this is not a successful no-change result.\n';
+            }
+            body += '\nNo resources were deployed. Resource summary only; property details are omitted. Uses a placeholder database password. ProviderNoRbac does not validate deployment permissions; default/reference noise and unevaluated resources may remain.\n';
+            body += `\n[Workflow logs](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId})`;
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              ...context.repo, issue_number: context.issue.number
+            });
+            const previous = comments.find(c => c.user.type === 'Bot' && c.body?.startsWith(marker));
+            if (previous) {
+              await github.rest.issues.updateComment({...context.repo, comment_id: previous.id, body});
+            } else {
+              await github.rest.issues.createComment({...context.repo, issue_number: context.issue.number, body});
+            }

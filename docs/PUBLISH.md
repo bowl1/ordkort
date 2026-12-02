@@ -7,18 +7,14 @@
 在仓库根目录执行：
 
 ```bash
-node scripts/publish-app.mjs --api-only
+node scripts/publish-app.mjs
 ```
 
 输出 `artifacts/publish/`，包含后端 DLL、运行配置和 `Data/verbs.json`，不包含 `wwwroot` 或 React。脚本使用临时目录，成功后替换旧产物，防止混入之前整合部署的页面。
 
-上传现有 API：
+这个脚本只生成本地文件，不上传应用。后端只从 GitHub 的 **Deploy backend** 工作流发布：推送相关代码到 main，或在 Actions 中手动运行该工作流（选择 main）。不再提供本机手动上传后端的脚本或命令。
 
-```bash
-bash scripts/deploy-azure.sh
-```
-
-该脚本已经使用 `--api-only`；前端由 GitHub 发布。需要同步 Bicep 时使用 `--infra`，先预览再确认，使用现有数据库密码。
+Bicep 初始化与资源更新不属于应用代码发布，仍由有权限的人员按 [infra/README.md](../infra/README.md) 执行。GitHub 部署工作流不需要数据库密码。
 
 ## 前端发布包
 
@@ -32,17 +28,13 @@ npm run lint
 
 `frontend/dist` 交给 Static Web Apps。`staticwebapp.config.json` 从 public 目录随构建复制，页面导航可回退到 index.html，缺失资源与 API 路径不回退成页面。GitHub 构建和部署步骤见 [infra/README.md](../infra/README.md)。不要把数据库密码放进任何 VITE_ 配置。
 
-## 保留的本地整合模式
-
-不带选项的 `node scripts/publish-app.mjs` 仍会将 React 构建结果放入后端发布目录的 wwwroot，供之前的本地整合模式验证；新云端部署不使用该模式。该模式会显式覆盖本机 VITE_API_URL 为空并使用同源请求。
-
 ## 检查
 
 ```bash
 dotnet build -c Release --warnaserror
 dotnet test -c Release
-node scripts/check-deploy-script.mjs
+python3 scripts/check-oidc-workflows.py
 AZURE_CONFIG_DIR=/tmp/ordkort-azure-cli node scripts/check-infra.mjs
 ```
 
-生产 CORS 测试验证只有配置的 HTTPS 前端来源可跨域访问；未配置时继续拒绝。保留的 FrontendHostingTests 验证本地整合托管兼容性。实际云端迁移后还需检查前端页面、浏览器 GET/POST 预检及数据库功能。
+生产 CORS 测试验证只有配置的 HTTPS 前端来源可跨域访问；未配置时继续拒绝。FrontendHostingTests 验证即使存在 React 文件，后端也对页面和静态资源返回 404。实际云端迁移后还需检查前端页面、浏览器 GET/POST 预检及数据库功能。

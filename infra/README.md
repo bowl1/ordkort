@@ -12,7 +12,7 @@
 
 `param` 是部署时输入，`resource` 声明需要的 Azure 资源，`output` 返回非敏感部署结果。`module` 把防火墙规则拆成一个子部署：网站建好后才知道出口 IP，子部署收到这些地址后才能确定规则数量。
 
-前端使用 Static Web Apps Free，资源地区默认 westeurope，可通过 staticWebAppLocation 单独指定，已有后端/数据库地区保持原样。后端默认配置是 App Service F1（Free，共享计算资源）、PostgreSQL Standard_B1ms、32 GiB 存储和 7 天备份，无高可用。模板只允许网站选择 F1，关闭 Always On，并省略专用实例数量配置。健康检查路径 /health 继续保留，但 F1 不支持扩展实例来实现故障切换。
+前端使用 Static Web Apps Free，资源地区默认 eastus2，可通过 staticWebAppLocation 单独指定（可选 centralus、eastus2、westus2、westeurope、eastasia；不含 northeurope，当前订阅的 westeurope 不接受新资源），已有后端/数据库地区保持原样。该地区只存放资源管理信息，页面由全球边缘节点分发，浏览器直接访问后端 API。后端默认配置是 App Service F1（Free，共享计算资源）、PostgreSQL Standard_B1ms、32 GiB 存储和 7 天备份，无高可用。模板只允许网站选择 F1，关闭 Always On，并省略专用实例数量配置。健康检查路径 /health 继续保留，但 F1 不支持扩展实例来实现故障切换。
 
 F1 每天有 60 分钟 CPU 用量额度，不是网站只能访问一小时；空闲后可能卸载，再次访问会有冷启动。它适合学习和演示，不承诺全天候可用。见 [Linux App Service 价格及配额](https://azure.microsoft.com/pricing/details/app-service/linux/)。
 
@@ -82,48 +82,27 @@ unset ORDKORT_DB_PASSWORD
 
 更换 App Service Plan、重建网站等操作可能改变出口 IP，需要重新部署规则并核对数据库防火墙，删除过时规则。增量部署不会自动清理不再声明的旧规则。
 
-## 4. 上传应用
+## 4. 从 GitHub 发布应用
 
-Bicep 创建基础设施，应用 ZIP 通过 CLI 单独发布。基础设施创建后网站尚无业务代码，此时健康检查可能暂时失败。先完成本地后端打包：
+前后端都只由 GitHub Actions 发布：
 
-```bash
-node scripts/publish-app.mjs --api-only
-```
+| 应用 | 工作流 | 触发方式 |
+| --- | --- | --- |
+| React 前端 | Deploy frontend | main 的前端改动，或 Actions 手动运行 |
+| .NET API | Deploy backend | main 的后端/测试/打包配置改动，或 Actions 手动运行 |
 
-将发布目录的**内容**打包，ZIP 根目录直接包含 Ordkort.Api.dll 和 Data/verbs.json（不含 wwwroot）：
+首次发布前先完成下方 OIDC 身份及 GitHub Variables 配置。需要重新发布时，在 GitHub → Actions 选择对应工作流 → Run workflow → main，不在本机运行上传命令。
 
-```bash
-(cd artifacts/publish && zip -qr ../ordkort.zip .)
-
-app_name=$(az deployment group show \
-  --resource-group rg-ordkort \
-  --name ordkort-infrastructure \
-  --query properties.outputs.appName.value --output tsv)
-
-az webapp deploy \
-  --resource-group rg-ordkort \
-  --name "$app_name" \
-  --src-path artifacts/ordkort.zip \
-  --type zip --clean true
-
-az deployment group show \
-  --resource-group rg-ordkort \
-  --name ordkort-infrastructure \
-  --query properties.outputs.appUrl.value --output tsv
-```
-
-输出的是后端 HTTPS 地址，可检查 /health 和 /api/decks；React 页面由下方 GitHub 工作流发布到独立前端地址。前端上线后再验证复习流程。首次运行沿用应用已有的迁移和词表导入；本地学习进度不会自动迁移到云端。当前应用没有用户账号，所有访问者共享同一份复习进度。
-
-网站通过 `ConnectionStrings__Default` 的 Key Vault 引用获取实际连接字符串，使用 `SSL Mode=VerifyFull` 验证证书和主机名；运行环境为 Production，不开放开发 CORS 或 Scalar；Cors__FrontendOrigin 只允许 Bicep 输出的前端 HTTPS 来源。后端代码用脚本发布，前端代码推送到 GitHub main 后自动发布。
+后端工作流自动构建、测试、API-only 打包和上传；前端工作流构建并上传 dist。首次后端启动仍执行已有数据库迁移和词表导入，本地进度不会自动迁移，当前所有访问者仍共享进度。Bicep 创建基础设施，不能代替应用代码发布。
 
 ## 前端 GitHub 自动部署与首次迁移顺序
 
-当前仓库有完整工作流 `.github/workflows/frontend-deploy.yml`，无需 SWA CLI 或额外 npm 包。Bicep 使用部署令牌模式创建静态站点（provider: Custom），代码来源仍是 GitHub 仓库；不会通过 GitHub PAT 自动创建工作流或 Secret。不要同时在 Portal 生成另一份发布工作流，以免重复部署。
+当前仓库的 frontend-deploy.yml 和 backend-deploy.yml 分别发布前后端。两者使用 azure/login 的 OIDC 登录，不需要 SWA CLI、GitHub PAT、客户端密码或发布配置文件。SWA 的上传接口仍使用部署令牌，但只在 OIDC 登录后读取到运行中工作流，立即屏蔽，不长期保存在 GitHub Secrets 中。Bicep 保留 provider: Custom 的令牌上传模式，不把它伪称为纯 OIDC 上传；OIDC 负责 Azure 管理端的身份认证。不要同时在 Portal 生成另一份发布工作流，以免重复部署。
 
 迁移应按以下顺序执行，当前修改没有替你执行任何云操作：
 
-1. 将这个任务的代码合并到自己的 GitHub 仓库主分支；当前本地仓库未配置 remote，需要先按你的仓库地址配置。首次未配置变量/Secret 时工作流会失败，配置后可手动重跑。工作流仅监听 main 的 frontend/ 或自身变化，并支持手动运行；如果主分支名字不同，修改工作流中的 main。
-2. 执行 `bash scripts/deploy-azure.sh --infra`。预览确认后，Bicep 新增 Static Web App，并将精确来源写入后端配置；随后上传 API-only 包，保留原数据库及 Key Vault。使用现有密码，不要更改资源组、名称前缀或已有资源地区。
+1. 将这个任务的代码合并到自己的 GitHub 仓库主分支；当前 remote 指向 bowl1/ordkort，OIDC 默认信任该仓库的 main 分支；使用其他仓库时先修改 infra/main.bicepparam 的 githubRepository、githubOwnerId 和 githubRepositoryId。首次未配置 Variables 或联合身份时工作流会失败，配置后可手动重跑。工作流仅监听 main 的 frontend/ 或自身变化，并支持手动运行；如果主分支名字不同，同时修改工作流触发分支和 Bicep 联合凭据中的 main。
+2. 按前文第 2、3 节设置现有数据库密码、运行 Bicep what-if 并创建/更新资源。Bicep 配置静态站点、后端来源和 OIDC 身份；此步骤不上传应用。不要更改资源组、名称前缀或已有资源地区。
 3. 查询这次部署输出（下面都是公开地址/名称，不含秘密）：
 
 ```bash
@@ -132,7 +111,7 @@ az deployment group show \
   --query properties.outputs --output json
 ```
 
-4. GitHub 仓库 → Settings → Secrets and variables → Actions：创建 **Variable** `VITE_API_URL`，值为输出的 `appUrl`（后端 HTTPS 根地址，不带 /api）。创建 **Secret** `AZURE_STATIC_WEB_APPS_API_TOKEN`，值为新静态站点 Overview → Manage deployment token 中的令牌。不要把令牌粘贴进代码、日志或聊天，Bicep 不输出它。
+4. 按下方 OIDC 一次性配置表设置 GitHub Variables。前端的 VITE_API_URL 使用输出的 appUrl（后端 HTTPS 根地址，不带 /api）。无需创建 AZURE_STATIC_WEB_APPS_API_TOKEN Secret，也不要手动复制部署令牌。
 5. GitHub → Actions → Deploy frontend → Run workflow，或在配置完成后推送一次 frontend/ 改动。工作流用 Node 26 执行 npm ci、lint、build，然后上传预构建的 frontend/dist。
 6. 打开输出的 frontendUrl，检查卡组、搜索和复习；浏览器 Network 中 API 请求应发往 appUrl，后端响应只允许这个前端来源。原 App Service 根地址不再提供 React 页面；更新书签。若 SWA 尚未上传内容，暂时看到平台默认页面属正常。
 
@@ -143,6 +122,44 @@ az deployment group show \
 Static Web Apps Free 有独立限额；数据库和 Key Vault 的费用单独核对。前端失败可在 GitHub Actions 日志中排查，后端日志继续在 App Service 查看。资源组内的已创建数据库和秘密不应因前端构建失败而删除重建。
 
 官方参考：[GitHub 来源创建静态站点](https://learn.microsoft.com/azure/static-web-apps/get-started-portal)、[预构建文件发布](https://learn.microsoft.com/azure/static-web-apps/build-configuration)、[SWA 配置文件](https://learn.microsoft.com/azure/static-web-apps/configuration)。
+
+## 前后端 OIDC 自动部署的一次性配置
+
+```text
+GitHub main → 短期 OIDC token → Entra 联合身份 → Azure 登录
+                                    ├→ 后端：Azure CLI 上传 API ZIP
+                                    └→ 前端：运行时读取 SWA 令牌 → 上传 dist
+```
+
+Bicep 新增用户分配托管身份 githubDeployer，并建立信任：issuer 为 token.actions.githubusercontent.com，audience 为 api://AzureADTokenExchange，subject 为 repo:bowl1@174901566/ordkort@1478651204:ref:refs/heads/main。两个工作流都只从 main 发布，手动运行时也必须选 main；PR 或其他仓库不能使用这条信任。不要为了修复登录错误把信任放宽到任意仓库或分支。
+
+部署身份在后端应用范围具有 Website Contributor，在静态站点范围具有 Contributor，不是订阅/资源组级 Contributor。它不负责创建基础设施，不直接获得 PostgreSQL 或 Key Vault 的权限。网站原有的系统分配身份仍负责读取 Key Vault；两种身份职责不同。
+
+第一次仍需由有资源创建及角色分配权限的人员，按前文第 2、3 节执行 Bicep 资源初始化。它创建联合身份和授权，是之后工作流能够无密码登录的前提；不上传应用。普通代码发布只从 GitHub 工作流进行，不再次部署 Bicep，不需要数据库密码。
+
+在 GitHub 仓库 Settings → Secrets and variables → Actions → Variables 中配置：
+
+| Variable | Bicep 输出或值 |
+| --- | --- |
+| AZURE_CLIENT_ID | deploymentClientId |
+| AZURE_TENANT_ID | deploymentTenantId |
+| AZURE_SUBSCRIPTION_ID | deploymentSubscriptionId |
+| AZURE_WEBAPP_NAME | appName |
+| AZURE_STATIC_WEB_APP_NAME | frontendName |
+| AZURE_RESOURCE_GROUP | rg-ordkort（未配置时也是这个默认值） |
+| VITE_API_URL | appUrl，不带 /api |
+
+这些都是公开标识或地址，不是密码。没有 AZURE_CREDENTIALS、发布配置文件或长期 SWA 令牌 Secret。若之前已保存旧的 SWA Secret，本工作流不再使用；确认新流程成功后可由你删除旧 Secret。
+
+前端工作流在 Node 26 构建和检查后，通过 OIDC 登录，读取目标 SWA 的 apiKey，只在当前 job 中用 add-mask 屏蔽后传给官方发布动作。这个 apiKey 本身不是短期 OIDC token，只是没有长期保存到 GitHub；部署身份仍需读取该令牌的权限。不要把令牌作为日志、缓存或 artifact 上传。
+
+后端工作流先执行 warning-free build、全部测试和 后端独立打包，全部成功才 OIDC 登录并运行 az webapp deploy；不需要发布配置文件。清理的是应用文件目录，不是 PostgreSQL 或 Key Vault。
+
+首次授权传播可能延迟；如果 OIDC 登录失败，检查 repository/branch subject 和三个身份 ID。登录成功但部署返回 403，检查目标资源范围角色及传播状态。部署身份没有基础设施权限，工作流不应运行 Bicep 或重置数据库密码。
+
+本地验证工作流需要现有 Python/PyYAML，只读取 YAML，不运行 Actions：`python3 scripts/check-oidc-workflows.py`。本次未安装任何新 npm/NuGet 包，也没有执行云端身份创建、角色分配、推送或部署；真实 OIDC 交换及发布仍需你配置 Variables 后在 GitHub 验证。
+
+参考：[Azure Login OIDC](https://learn.microsoft.com/azure/developer/github/connect-from-azure-openid-connect)、[App Service GitHub 发布](https://learn.microsoft.com/azure/app-service/deploy-github-actions)、[SWA 发布动作参数](https://github.com/Azure/static-web-apps-deploy/blob/v1/action.yml)。
 
 ## Key Vault 工作方式与排查
 
@@ -176,36 +193,18 @@ Key Vault 的 Standard 秘密操作有独立计费规则；不能仅凭 F1 或 P
 
 ## 验证边界
 
-本地编译和契约检查无法证明订阅配额、地区容量、实际网络连通性和网站启动均成功。云端 `what-if`、资源创建、上传、首次初始化及浏览器验证需在真正部署时完成。模板不包含自动发布流水线或用户账号系统。
+本地编译和契约检查无法证明订阅配额、地区容量、实际网络连通性和网站启动均成功。云端 `what-if`、资源创建、上传、首次初始化及浏览器验证需在真正部署时完成。仓库已提供前后端 OIDC 发布工作流，但真实运行仍需验证；项目没有用户账号系统。
 
-## 使用自动化脚本更新现有部署
+## 本地验证
 
-已部署完成后，日常发布后端代码可以在仓库根目录执行：
-
-```bash
-bash scripts/deploy-azure.sh
-```
-
-脚本显示订阅、资源组和地区，输入 `yes` 后自动构建后端、生成临时 ZIP 并上传，最后输出 API 地址；前端由 GitHub Actions 发布。默认不更新 Bicep，不要求数据库密码，不修改 Key Vault 秘密。网站输出从原来的 `ordkort-infrastructure` 部署记录读取，需要保留该部署记录。
-
-需要同时更新基础设施时执行：
+本机保留构建与检查工具，但不提供应用上传入口：
 
 ```bash
-bash scripts/deploy-azure.sh --infra
+node scripts/publish-app.mjs
+python3 scripts/check-oidc-workflows.py
 ```
 
-该模式读取现有数据库密码、先运行 what-if，输入 `yes` 后才应用 Bicep 并上传代码。它复用已有资源组，不自动创建另一套资源，也不能绕过订阅配额；部署账号仍需前文说明的权限。Azure CLI 须先登录、Bicep 编译器须已安装。
-
-可以在调用前设置 `AZURE_SUBSCRIPTION_ID`、`AZURE_RESOURCE_GROUP` 和 `AZURE_DEPLOYMENT_NAME` 选择目标；默认使用当前 CLI 订阅、`rg-ordkort` 和 `ordkort-infrastructure`。后续所有 Azure 命令显式绑定同一订阅，不修改 CLI 全局选择。不要把密码直接写在命令参数里。
-
-脚本兼容 macOS Bash 3.2，失败立即停止，并清理临时 ZIP；无需修改 zsh 默认设置。成功上传后仍要检查网站和业务 API 是否正常。
-
-本地验证（不访问 Azure，全部云命令使用模拟程序）：
-
-```bash
-bash -n scripts/deploy-azure.sh
-node scripts/check-deploy-script.mjs
-```
+前者只生成后端文件；后者只读取工作流配置，不连接云端。本机手动发布脚本及其专用模拟测试已退役。
 
 ## 官方参考
 
@@ -220,3 +219,40 @@ node scripts/check-deploy-script.mjs
 
 - [Always On 配置](https://learn.microsoft.com/azure/app-service/configure-common)
 - [免费层健康检查限制](https://learn.microsoft.com/azure/app-service/monitor-instances-health-check#limitations)
+
+## PR 基础设施预览（T6.1m）
+
+修改 infra/ 或 infra-preview.yml 的 PR 会自动编译模板；本仓库分支面向 main 的 PR 还会生成 Azure what-if 资源摘要并更新同一条评论。fork PR 仅编译，不获得 Azure 身份或评论权限。正式发布仍只从 main 进行。
+
+首次启用：
+
+1. 按第 2、3 节使用现有密码部署最新 Bicep。新增独立 preview 托管身份、PR 联合信任和资源组范围自定义角色。创建自定义角色还要求部署账号具备 Microsoft.Authorization/roleDefinitions/write（Owner 通常具备）。
+2. 查询输出中的 previewClientId，把 value 填入 GitHub Repository Variable **AZURE_PREVIEW_CLIENT_ID**。复用现有 AZURE_TENANT_ID、AZURE_SUBSCRIPTION_ID、AZURE_RESOURCE_GROUP，勿使用发布身份的 client ID。
+3. 将工作流合并到 main，创建基础设施变更 PR，查看 **Preview infrastructure** 检查和评论。GitHub 仓库/组织 Actions 策略需允许工作流申请 pull-requests:write；策略禁止时评论会失败。
+
+预览身份权限相当于 Reader 加 whatIf/action、validate/action，不授予实际部署权限；使用 Azure CLI >= 2.76 的 ProviderNoRbac 模式。OIDC subject 只限定仓库 PR，本仓库具有写权限的成员属于信任范围；不使用 pull_request_target，也不执行 PR 中的 Shell/Python/Node 脚本。
+
+数据库密码使用明确的虚构占位值，不向 GitHub 添加数据库密码。what-if 只返回资源级变化，评论不会显示属性值。摘要不是完整属性 diff，不代表变更已部署，也不能验证真实密码、网络和正式部署权限。错误详情看 Actions 日志，失败评论不能当作无变化。首次身份授权有传播延迟。
+
+本地检查（不访问 Azure/GitHub）：
+
+```bash
+python3 scripts/check-preview-workflow.py
+node scripts/check-infra.mjs
+```
+
+检查覆盖工作流权限、fork 隔离、占位参数、评论创建/更新/失败与转义，以及编译后的身份信任和 Azure 角色。真实 OIDC、权限传播和 PR 评论需要首次配置后验证。
+
+## OIDC 永久 ID subject（T6.1n）
+
+GitHub 当前仓库实际发送的 PR subject 是 `repo:bowl1@174901566/ordkort@1478651204:pull_request`。main 发布使用相同仓库前缀和 `:ref:refs/heads/main` 后缀。Azure 联合凭据必须精确匹配；旧的不带 ID 格式会报 AADSTS700213，即使 Client ID 正确也无法登录。
+
+模板用 githubRepository、githubOwnerId、githubRepositoryId 构造该前缀，PR/main 共用。永久 ID 是公开标识，不是凭据。更换仓库后，可运行 `gh api repos/OWNER/REPO --jq '{repository: .full_name, ownerId: .owner.id, repositoryId: .id}'` 查询，并与 azure/login 日志中的 subject 核对。不添加通配符，也不改变现有角色权限。
+
+修复启用顺序：使用现有密码本机部署最新 Bicep，原位更新两条联合凭据；然后重跑失败的 PR 工作流。托管身份未更换，不需要因此修改 Client ID Variables。仅 push 或重跑无法更新 Azure 的信任。支持旧格式的其他仓库需按其真实 subject 调整，不能直接沿用本仓库的 ID。
+
+参考：[GitHub immutable subject claims](https://docs.github.com/en/actions/reference/security/oidc)。
+
+## InvalidResourceLocation 排查（T6.1o）
+
+现有 ordkort-web 静态站点位于 eastus2，main.bicep 默认值和 main.bicepparam 的 staticWebAppLocation 必须保持该地区。若 GitHub 提示资源已在 eastus2、不能在 westeurope 创建，说明远程模板或参数与现有资源不一致。提交并推送正确配置后重跑 PR，无需删除站点、更换名称或重建数据库。修改其他资源的地区不能修复这个问题。

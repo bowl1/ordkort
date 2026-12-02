@@ -159,13 +159,13 @@ Frontend has no test framework yet (do not add one without asking). Check each t
   - **Tests first:** added configuration checks fail with B1 != F1 before template changes; verify template defaults/allowed values, Free tier, capacity, Always On and compiled example parameters.
   - **Status:** completed on `feat/t6.1f-free-app-service` (not merged). New checks first failed on B1 != F1, then Bicep/template-parameter/configuration checks passed with no compiler warnings. Release build: zero warnings/errors; all 134 application tests pass. No cloud login, resource updates or new packages. Subscription quota and live deployment remain unverified.
 
-- [x] **T6.1g Deployment shell script**
+- [x] **T6.1g Deployment shell script** (retired by T6.1k)
   - Add a Bash 3.2-compatible script for updating existing deployments: code-only by default, optional --infra preview/apply, explicit confirmation and subscription binding.
   - Reuse the publish script, keep passwords out of command arguments, stop on errors and clean temporary ZIPs; include Chinese comments and usage instructions.
   - **Tests first:** mock-based check initially fails because deploy-azure.sh is absent; verify code-only/full modes, cancellation, preview/apply/build/upload failures, empty password, subscription override, help and invalid flags. No live Azure operations.
   - **Status:** completed on `feat/t6.1g-deploy-script` (not merged). Bash syntax and 12 mocked workflow checks pass; Release build has zero warnings/errors; all 134 application tests pass. No cloud commands executed by this task, no new packages. User reports cloud deployment already completed; scripts target the existing deployment and live execution remains untested.
 
-- [x] **T6.1h Deployment script learning comments**
+- [x] **T6.1h Deployment script learning comments** (retired with script by T6.1k)
   - Explain Bash options, parameter handling, variable defaults, cleanup traps, subscription selection, password input and deployment flow with Chinese comments.
   - Comments only; executable lines verified unchanged. Bash syntax and 12 mocked workflow checks pass without Azure access.
   - **Status:** completed on `feat/t6.1h-deploy-comments` (not merged). Executable script lines verified unchanged; Bash syntax and 12 mocked workflow checks pass. Release build: zero warnings/errors; all 134 application tests pass. No new behavior tests needed and no Azure operations executed.
@@ -175,6 +175,39 @@ Frontend has no test framework yet (do not add one without asking). Check each t
   - Add exact configurable production CORS, static navigation config, Bicep frontend/output settings and API-only packaging; preserve local workflows and add Chinese comments.
   - **Tests first:** production CORS tests initially show 8 failures/18 passes; infrastructure check fails for missing staticSites; deployment mock fails because API-only flag is absent. Existing tests retained.
   - **Status:** completed on `feat/t6.1i-static-web-apps` (not merged). Release build: zero warnings/errors; all 148 application tests pass. Infrastructure compile check, mocked deployment checks, Bash syntax, frontend build/lint pass; API-only package contains no wwwroot and frontend dist includes staticwebapp.config.json. No cloud writes, push, GitHub setup or new packages; production CORS rule change explicitly approved. Live migration (Bicep --infra, GitHub Variable/Secret, first workflow run) remains pending.
+
+- [x] **T6.1j Frontend/backend OIDC deployment**
+  - Use azure/login OIDC in both workflows; backend publishes tested API-only ZIP; frontend obtains/masks its SWA upload token at runtime instead of a stored Secret.
+  - Add a deployment managed identity, exact repository/main federated credential and resource-scoped roles; preserve website runtime identity and current region choices.
+  - **Tests first:** workflow check fails for missing id-token permission; infrastructure check fails for missing managed identity. Existing 148 app tests pass; new checks validate subject/audience/roles and no stored credentials.
+  - **Status:** completed locally on `feat/t6.1j-oidc-deployment` (not merged). Workflow assertions, Bicep compilation and scoped identity/role checks pass; Release build has zero warnings/errors; all 148 application tests pass; frontend build/lint pass. No cloud writes, push, identity bootstrap or new npm/NuGet packages. Live OIDC exchange and deployment remain setup/verification steps.
+
+- [x] **T6.1k GitHub-only application deployment**
+  - Remove the explicitly retired local API upload script and its dedicated mocked tests; retain both OIDC workflows, local build tooling, Bicep initialization and Compose.
+  - Replace manual upload instructions and architecture references with GitHub workflow triggers; keep historical task entries marked retired.
+  - **Validation:** existing OIDC workflow checks and warning-free build/full application tests; no new business behavior or replacement tests for the retired script.
+  - **Status:** implemented on `feat/t6.1k-github-only-deployment`; OIDC workflow checks pass, Release build has zero warnings/errors, and all 148 application tests pass. No cloud changes or deployment execution.
+
+- [x] **T6.1l Remove combined frontend hosting**
+  - Remove API static files/page fallback and combined publish mode; simplify workflow command and documentation.
+  - **Tests first:** page and asset checks fail with 200 instead of 404 under the old implementation; retain unknown-route checks.
+  - **Status:** implemented on `feat/t6.1l-remove-combined-hosting`; Release build has zero warnings/errors, all 148 tests and OIDC workflow checks pass. Backend publish verified with API/vocabulary and no wwwroot. No cloud operations.
+
+- [x] **T6.1m PR infrastructure preview**
+  - Separate PR OIDC identity with resource-group read + what-if/validate actions; no deployment or data-plane permissions.
+  - Compile infrastructure PRs; same-repository PRs run ProviderNoRbac what-if and update one resource-only review comment. Forks compile only.
+  - **Tests first:** workflow check initially fails for missing workflow. Add real comment-script mocks for create/update/failure and escaping; extend Bicep permission/federation checks.
+  - **Status:** implemented on `feat/t6.1m-pr-infra-preview`; workflow/comment mocks, Bicep compilation and scoped-role checks pass; Release build has zero warnings/errors and all 148 application tests pass. No cloud writes, push or live PR comments. One-time identity/variable setup and live PR verification remain.
+
+- [x] **T6.1n Fix immutable OIDC subjects**
+  - Match GitHub's observed owner/repository permanent IDs in both main and PR federation subjects; preserve identities, scopes and roles.
+  - **Tests first:** compiled-template check fails for missing ID parameters, then verifies both subjects use the shared ID prefix.
+  - **Status:** implemented on `fix/t6.1n-immutable-oidc-subject`; compiled Bicep/parameter checks and both workflow checks pass; Release build has zero warnings/errors and all 148 application tests pass. No cloud changes. Requires Bicep redeployment and live workflow rerun.
+
+- [x] **T6.1o Preserve existing SWA region**
+  - Commit the existing eastus2 template/docs changes and explicitly set the same region in deployment parameters; do not recreate or rename resources.
+  - **Tests first:** compiled parameter check fails because staticWebAppLocation is missing; check both template default and actual parameter value.
+  - **Status:** implemented on `fix/t6.1o-swa-region`; Bicep/parameter compilation and both workflow checks pass; Release build has zero warnings/errors and all 148 application tests pass. No Azure resource changes.
 
 - [ ] **T6.2 README** — screenshots or GIF, architecture diagram, how to run, what I learned, SM-2 explanation.
   - **Status:** README text updated on `feat/t6.2-readme` (not merged): current features/scope, Docker first setup without relying on .env.example, operations, Mermaid architecture, repository guide, API table, SM-2 rules/example, checks, common problems, learning focus and vocabulary provenance. Local links, data counts and the worked example verified; Compose read-only integration passes. Release build: zero warnings/errors; all 126 existing tests pass.
