@@ -495,7 +495,7 @@ public sealed class Sm2Scheduler : IScheduler
 - Static Web Apps 使用 Free 规格，资源地区默认 eastus2（单独参数；SWA 不支持 northeurope，当前订阅的 westeurope 不接受新资源），不改变已有 App Service、PostgreSQL、Key Vault 的名称或地区。Bicep 创建静态站点，输出 frontendName/frontendUrl；不保存 GitHub PAT 或部署令牌、不自动生成第二份工作流。
 - GitHub 仓库中的 frontend-deploy.yml 在 main 前端修改或手动触发时，用 Node 26 执行 npm ci、lint、build，然后上传 frontend/dist。api_location 留空，前端直接访问独立 API；不使用需要 Standard 的 App Service 后端关联。不发布 PR 预览域名。
 - GitHub Variable VITE_API_URL 是后端 HTTPS 根地址（不带 /api）；构建前校验协议和路径。前端经 OIDC 登录后在工作流运行时读取 SWA 发布令牌并屏蔽，不保存长期 GitHub Secret；前端及 Bicep 输出均不包含数据库凭据（详见 T6.1j）。
-- 后端通过 Cors:FrontendOrigin 配置生产精确来源，Bicep 从静态站点 defaultHostname 填入。只允许 GET/POST、Content-Type，不允许跨域凭据、通配符、HTTP、本机或任意其他静态站点。无配置时继续拒绝生产跨域；非法配置启动失败。CORS 是浏览器策略，不代替用户认证。
+- 后端通过 Cors:FrontendOrigin 配置生产精确来源，Bicep 优先填入 frontendCustomDomain，未设置时用静态站点 defaultHostname（见 T6.1q）。只允许 GET/POST、Content-Type，不允许跨域凭据、通配符、HTTP、本机或任意其他静态站点。无配置时继续拒绝生产跨域；非法配置启动失败。CORS 是浏览器策略，不代替用户认证。
 - publish-app.mjs 只构建后端并移除 wwwroot；GitHub 后端工作流使用同一个无参数命令。旧整合打包和后端页面托管已在 T6.1l 删除。
 - frontend/public/staticwebapp.config.json 随 Vite 输出，支持页面导航回退，并排除 API/静态资源路径，避免缺失资源被改成 HTML。
 - 当前只实现并本地验证迁移，未创建静态站点、配置 GitHub Secret/Variable、推送代码或修改线上服务。上线步骤见 infra/README.md；现有云端仍需实际迁移验证。
@@ -539,3 +539,12 @@ PR 身份的 subject 为 repo:${githubOidcRepository}:pull_request，与 main �
 ### CORS 启动校验时机（T6.1p）
 
 生产来源校验紧接 builder.Build()，在数据库初始化和 HTTP 管线启动前执行，读取宿主最终配置。AddCors 回调仅注册策略，不再抛出配置校验异常，避免延迟选项创建失败与测试宿主释放竞争、掩盖原始异常。非法来源仍以相同 InvalidOperationException 和明确信息拒绝启动；测试验证此时尚未创建 CORS 选项。不改变允许的来源、方法、请求头或凭据规则。
+
+### 前端自定义域名与 CORS（T6.1q）
+
+前端对外使用 learn-danish.bowen-dev.dk。该域名最初只在 Portal 中添加，后端 Cors__FrontendOrigin 仍是静态站点默认域名，浏览器从自定义域名请求 API 时缺少 Access-Control-Allow-Origin 而被拦截。
+
+- Bicep 新增 frontendCustomDomain 参数（默认空，main.bicepparam 设为 learn-danish.bowen-dev.dk）和条件资源 staticSites/customDomains（cname-delegation），把域名纳入模板管理；DNS CNAME 由域名服务商维护。
+- Cors__FrontendOrigin 与 frontendUrl 输出使用同一个 frontendHostname：有自定义域名用它，否则用 defaultHostname。
+- 后端仍只允许一个精确 HTTPS 来源，C# 代码与 CORS 测试不变。设置自定义域名后默认域名打开的页面无法调用 API；同时允许多个来源需改代码，属于另一项设计变更。
+- 改动只影响 App Service 应用设置和域名资源；部署前 what-if 确认无资源删除或重建。

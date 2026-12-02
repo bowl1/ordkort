@@ -117,7 +117,9 @@ az deployment group show \
 
 前端构建配置等价于 app_location=frontend、output_location=dist。工作流先显式构建，再用 skip_app_build=true 上传 frontend/dist；api_location 为空，因为后端不是 Azure Functions。没有关联 App Service 后端功能，不需要为此选择 SWA Standard。
 
-生产 CORS 使用 `Cors__FrontendOrigin=https://<静态站点默认域名>`，只允许 GET/POST 与 Content-Type，不放开其他域名或跨域凭据；不会自动允许任意 azurestaticapps.net 域名或 PR 预览。GitHub 是部署来源，不是浏览器请求来源。自定义域名需另行更新明确的允许来源；CORS 不提供用户登录和进度隔离。
+生产 CORS 使用 `Cors__FrontendOrigin=https://<前端域名>`：`main.bicepparam` 设置了 `frontendCustomDomain`（当前 `learn-danish.bowen-dev.dk`）时用自定义域名，留空时用静态站点默认域名。后端只放行这一个来源，所以配置自定义域名后，从默认域名打开的页面无法调用 API，对外只发布自定义域名。只允许 GET/POST 与 Content-Type，不放开其他域名或跨域凭据；不会自动允许任意 azurestaticapps.net 域名或 PR 预览。GitHub 是部署来源，不是浏览器请求来源。CORS 不提供用户登录和进度隔离。
+
+**自定义域名**：先在 DNS 服务商添加 CNAME，`<子域名>` 指向静态站点默认域名；再把域名填入 `frontendCustomDomain` 并部署 Bicep。Bicep 通过 `staticSites/customDomains`（cname-delegation 验证）绑定域名，Free 规格自动签发 HTTPS 证书，并同时更新后端 CORS。不要只在 Portal 里添加域名：那样后端 CORS 仍是旧域名，浏览器请求会被拦截，下一次部署 Bicep 也不会知道这个域名。
 
 Static Web Apps Free 有独立限额；数据库和 Key Vault 的费用单独核对。前端失败可在 GitHub Actions 日志中排查，后端日志继续在 App Service 查看。资源组内的已创建数据库和秘密不应因前端构建失败而删除重建。
 
