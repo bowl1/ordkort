@@ -1,5 +1,9 @@
 using System.Net;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Cors.Infrastructure;
+using Microsoft.AspNetCore.TestHost;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 using Microsoft.Extensions.Configuration;
 using Ordkort.Tests.Infrastructure;
 
@@ -107,8 +111,17 @@ public sealed class CorsTests
     [InlineData("https://ordkort-test.azurestaticapps.net/path")]
     public void Start_InvalidProductionOrigin_RejectsConfiguration(string origin)
     {
-        using var factory = ProductionFactory(origin);
-        Assert.Throws<InvalidOperationException>(() => factory.CreateClient());
+        var corsOptionsCreated = false;
+        using var factory = ProductionFactory(origin).WithWebHostBuilder(builder =>
+            builder.ConfigureTestServices(services => services.AddSingleton<IOptionsFactory<CorsOptions>>(provider =>
+            {
+                // 非法配置应在框架创建 CORS 选项、启动 HTTP 管线之前被拒绝。
+                corsOptionsCreated = true;
+                return ActivatorUtilities.CreateInstance<OptionsFactory<CorsOptions>>(provider);
+            })));
+        var error = Assert.Throws<InvalidOperationException>(() => factory.CreateClient());
+        Assert.Equal("Cors:FrontendOrigin must be an exact HTTPS origin without a trailing slash.", error.Message);
+        Assert.False(corsOptionsCreated);
     }
 
     // 在生产测试中显式提供前端域名，不读取本机配置，也不访问真实数据库。

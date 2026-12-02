@@ -39,19 +39,25 @@ builder.Services.AddCors(options =>
     var origin = builder.Configuration["Cors:FrontendOrigin"];
     if (builder.Environment.IsProduction() && !string.IsNullOrWhiteSpace(origin))
     {
-        // Origin 只能包含 HTTPS 协议和主机/端口，不能包含路径、账号或通配符。
-        if (!Uri.TryCreate(origin, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps ||
-            origin.Contains('*') || !string.IsNullOrEmpty(uri.UserInfo) ||
-            !string.Equals(origin, uri.GetLeftPart(UriPartial.Authority), StringComparison.OrdinalIgnoreCase))
-        {
-            throw new InvalidOperationException("Cors:FrontendOrigin must be an exact HTTPS origin without a trailing slash.");
-        }
         options.AddPolicy("StaticWebApp", policy => policy.WithOrigins(origin)
             .WithMethods("GET", "POST").WithHeaders("Content-Type"));
     }
 });
 
 var app = builder.Build();
+
+// 提前校验，避免在创建 CORS 服务失败后由宿主清理异常掩盖原始错误。
+var origin = app.Configuration["Cors:FrontendOrigin"];
+if (app.Environment.IsProduction() && !string.IsNullOrWhiteSpace(origin))
+{
+    // Origin 只能包含 HTTPS 主机和可选端口，不能包含路径、账号或通配符。
+    if (!Uri.TryCreate(origin, UriKind.Absolute, out var uri) || uri.Scheme != Uri.UriSchemeHttps ||
+        origin.Contains('*') || !string.IsNullOrEmpty(uri.UserInfo) ||
+        !string.Equals(origin, uri.GetLeftPart(UriPartial.Authority), StringComparison.OrdinalIgnoreCase))
+    {
+        throw new InvalidOperationException("Cors:FrontendOrigin must be an exact HTTPS origin without a trailing slash.");
+    }
+}
 
 // 启动前准备数据库：先应用迁移，再读取随应用发布的词表。
 // 测试可关闭这段初始化，由 fixture 自行控制数据库内容。

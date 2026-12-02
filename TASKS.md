@@ -209,6 +209,11 @@ Frontend has no test framework yet (do not add one without asking). Check each t
   - **Tests first:** compiled parameter check fails because staticWebAppLocation is missing; check both template default and actual parameter value.
   - **Status:** implemented on `fix/t6.1o-swa-region`; Bicep/parameter compilation and both workflow checks pass; Release build has zero warnings/errors and all 148 application tests pass. No Azure resource changes.
 
+- [x] **T6.1p Validate CORS before starting the HTTP pipeline**
+  - Validate final production origin immediately after Build, before database initialization and CORS option creation; preserve all allowed origins/methods/headers.
+  - **Tests first:** invalid-origin tests assert exact error message and verify CORS options were not constructed. Old implementation fails all three timing assertions; fixed implementation passes.
+  - **Status:** completed on `fix/t6.1p-cors-startup-validation`. Root cause: validation inside the deferred AddCors callback threw during app.Run, whose finally disposed the host while WebApplicationFactory could still be resolving services, so CI intermittently saw ObjectDisposedException. Validating before Build was rejected because test configuration is only merged at Build. Release build has zero warnings/errors; all 148 tests pass (invalid-origin tests 15/15 repeated runs). No new packages or cloud changes.
+
 - [ ] **T6.2 README** — screenshots or GIF, architecture diagram, how to run, what I learned, SM-2 explanation.
   - **Status:** README text updated on `feat/t6.2-readme` (not merged): current features/scope, Docker first setup without relying on .env.example, operations, Mermaid architecture, repository guide, API table, SM-2 rules/example, checks, common problems, learning focus and vocabulary provenance. Local links, data counts and the worked example verified; Compose read-only integration passes. Release build: zero warnings/errors; all 126 existing tests pass.
   - Real screenshots and browser/mobile checks remain pending: browser access host is unavailable. No simulated screenshot or empty image link added. Task remains unchecked until screenshot work is completed. Documentation-only; no new behavior tests or application changes.

@@ -535,3 +535,7 @@ PR 身份的 subject 为 repo:${githubOidcRepository}:pull_request，与 main �
 ### SWA 地区一致性（T6.1o）
 
 现有静态站点在 eastus2，模板默认值和 main.bicepparam 均明确使用 eastus2。原本地区修改仅在本地未提交，GitHub 仍使用 westeurope 导致 InvalidResourceLocation。将地区配置纳入版本控制，不改资源名称、不重建资源；编译检查验证模板与实际参数一致。
+
+### CORS 启动校验时机（T6.1p）
+
+生产来源校验紧接 builder.Build()，在数据库初始化和 HTTP 管线启动前执行，读取宿主最终配置。AddCors 回调仅注册策略，不再抛出配置校验异常，避免延迟选项创建失败与测试宿主释放竞争、掩盖原始异常。非法来源仍以相同 InvalidOperationException 和明确信息拒绝启动；测试验证此时尚未创建 CORS 选项。不改变允许的来源、方法、请求头或凭据规则。
