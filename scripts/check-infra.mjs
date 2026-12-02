@@ -84,11 +84,17 @@ try {
   assert.match(JSON.stringify(firewall.properties.parameters), /possibleOutboundIpAddresses/)
   assert.match(JSON.stringify(firewall.dependsOn), /Microsoft.DBforPostgreSQL\/flexibleServers/)
   assert.match(JSON.stringify(firewall.dependsOn), /Microsoft.Web\/sites/)
+  assert.match(JSON.stringify(firewall.dependsOn), /Microsoft.DBforPostgreSQL\/flexibleServers\/administrators/)
+  assert.match(JSON.stringify(firewall.dependsOn), /Microsoft.DBforPostgreSQL\/flexibleServers\/databases/)
+  assert.match(JSON.stringify(resource('Microsoft.DBforPostgreSQL/flexibleServers/databases').dependsOn),
+    /Microsoft.DBforPostgreSQL\/flexibleServers\/administrators/)
   const rules = firewall.properties.template.resources
   const rule = (Array.isArray(rules) ? rules : Object.values(rules))[0]
   assert.equal(rule.type, 'Microsoft.DBforPostgreSQL/flexibleServers/firewallRules')
   assert.equal(rule.properties.startIpAddress, rule.properties.endIpAddress)
   assert.ok(rule.copy, 'Generate a rule for every application outbound IP')
+  assert.equal(rule.copy.mode, 'serial')
+  assert.equal(rule.copy.batchSize, 1)
   // GitHub 部署身份只信任指定仓库的 main 分支，不直接授予数据库/Key Vault 权限。
   resource('Microsoft.ManagedIdentity/userAssignedIdentities')
   assert.equal(template.parameters.githubOwnerId.defaultValue, '174901566')

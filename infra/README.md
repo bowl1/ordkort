@@ -308,3 +308,9 @@ export ORDKORT_DB_AUTH_STAGE=entraOnly
 验证边界：本地测试覆盖认证配置拒绝、专用 scope、令牌更新调用、取消传递，以及 PostgreSQL 角色的重复授权、迁移 DDL、序列写入与数据保留。真实托管身份、Entra 映射、授权传播和防火墙仍需按上述阶段在 Azure 验证。
 
 官方参考：[Npgsql 令牌刷新](https://www.npgsql.org/doc/security)、[Azure 托管身份连接 PostgreSQL](https://learn.microsoft.com/azure/postgresql/security/security-connect-with-managed-identity)。
+
+## ServerIsBusy 与防火墙部署（T6.1s）
+
+同一 PostgreSQL 服务器可能拒绝并行管理写入。模板按服务器→Entra 管理员→数据库→防火墙更新，规则用 @batchSize(1) 逐条写入，避免内部并发。不更改现有白名单或资源名称。
+
+若部署仍报 ServerIsBusy，停止同时运行的其他部署/Portal 更新，查询服务器状态并等到 Ready；失败部署可能已完成部分资源，不代表自动回滚。保持原迁移阶段（首次迁移应为 prepare），先 what-if 再重跑 create，无需删除资源或数据库。模块重复执行会更新同名规则，不会复制数据库。本地检查不能保证 Azure 不存在外部并发或服务端暂态错误。

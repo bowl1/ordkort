@@ -562,3 +562,7 @@ Bicep 不再接收 postgresPassword、重设管理员密码、创建数据库秘
 PR 编译使用虚构管理员标识，真实 what-if 使用公开 Repository Variables：POSTGRES_ENTRA_ADMIN_OBJECT_ID、POSTGRES_ENTRA_ADMIN_NAME、DATABASE_AUTH_STAGE；不需要密码占位或真实令牌。旧 T6.1e/部署记录是历史实现，以本节及 infra/README.md 当前迁移步骤为准。
 
 测试覆盖配置、scope、新令牌调用、取消，以及真实本地 PostgreSQL 授权幂等、现有数据保留、非应用表隔离、启动迁移和序列写入。Entra 扩展/托管身份仅 Azure 提供，本地不伪造其成功；真实云端认证、网络和授权传播需分阶段验证。启用 Entra 可能重启服务器。
+
+### PostgreSQL 管理更新串行化（T6.1s）
+
+Entra 迁移部署出现 ServerIsBusy，失败发生在 app-outbound 防火墙规则写入。模板将同一服务器的写入按服务器→Entra 管理员→数据库→防火墙模块排序，并对规则循环使用 batchSize(1)。只改变部署顺序，不改 IP、规则名、资源名或认证阶段。编译检查验证依赖和 ARM copy 的 serial/batchSize=1。无法阻止 Portal/其他部署同时操作；仍忙时应等服务器 Ready 并确认没有其他更新，再保持原阶段重试。

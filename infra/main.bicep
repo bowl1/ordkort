@@ -143,6 +143,8 @@ resource database 'Microsoft.DBforPostgreSQL/flexibleServers/databases@2024-08-0
     charset: 'UTF8'
     collation: 'en_US.utf8'
   }
+  // 服务器子资源也可能互斥，先完成管理员更新再更新数据库。
+  dependsOn: [entraAdministrator]
 }
 
 // 只创建免费静态站点，不在部署参数中传 GitHub 账号令牌。
@@ -266,6 +268,8 @@ module firewall 'postgres-firewall.bicep' = {
     // 使用全部可能出口地址，因为应用连接数据库时可能从其中任一地址发起。
     outboundIpAddresses: split(app.properties.possibleOutboundIpAddresses, ',')
   }
+  // 避免防火墙与同一服务器的数据库/管理员更新并行。
+  dependsOn: [database, entraAdministrator]
 }
 
 // 只输出公开资源信息，不输出密码或连接字符串。
