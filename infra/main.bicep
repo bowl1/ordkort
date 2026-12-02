@@ -8,7 +8,8 @@ targetScope = 'resourceGroup'
 param location string = resourceGroup().location
 
 @description('Static Web Apps 资源地区，与现有后端地区独立；静态页面由全球节点提供。')
-param staticWebAppLocation string = 'westeurope'
+// Static Web Apps 不支持 northeurope，且当前订阅的 westeurope 不接受新资源；页面仍由全球边缘节点分发。
+param staticWebAppLocation string = 'eastus2'
 
 @description('名称前缀：3–12 个小写字母或数字，以字母开头。')
 @minLength(3)

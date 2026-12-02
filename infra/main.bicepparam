@@ -4,6 +4,8 @@ using './main.bicep'
 // 可以提交非敏感参数；密码只在执行命令时从终端环境读取。
 // 资源实际名称还会拼接模板根据资源组 ID 计算的后缀。
 param namePrefix = 'ordkort'
+// 与现有 SWA 资源地区一致；同名资源不能通过部署迁移地区。
+param staticWebAppLocation = 'eastus2'
 // 网站使用 F1 免费层；数据库和 Key Vault 的费用及免费额度需分别核对。
 param appServiceSku = 'F1'
 param postgresSku = 'Standard_B1ms'

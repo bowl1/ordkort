@@ -125,6 +125,8 @@ try {
   assert.equal(result.status, 0, result.stderr || result.error?.message)
   const parameters = JSON.parse(readFileSync(join(temporary, 'params.json'), 'utf8'))
   assert.equal(parameters.parameters.appServiceSku.value, 'F1')
+  assert.equal(template.parameters.staticWebAppLocation.defaultValue, 'eastus2')
+  assert.equal(parameters.parameters.staticWebAppLocation.value, 'eastus2')
   assert.equal(parameters.parameters.githubRepository.value, 'bowl1/ordkort')
   assert.equal(parameters.parameters.githubOwnerId.value, '174901566')
   assert.equal(parameters.parameters.githubRepositoryId.value, '1478651204')

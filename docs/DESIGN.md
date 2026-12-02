@@ -492,7 +492,7 @@ public sealed class Sm2Scheduler : IScheduler
 
 ### Static Web Apps 前端与 GitHub 发布（T6.1i）
 
-- Static Web Apps 使用 Free 规格，资源地区默认 westeurope（单独参数），不改变已有 App Service、PostgreSQL、Key Vault 的名称或地区。Bicep 创建静态站点，输出 frontendName/frontendUrl；不保存 GitHub PAT 或部署令牌、不自动生成第二份工作流。
+- Static Web Apps 使用 Free 规格，资源地区默认 eastus2（单独参数；SWA 不支持 northeurope，当前订阅的 westeurope 不接受新资源），不改变已有 App Service、PostgreSQL、Key Vault 的名称或地区。Bicep 创建静态站点，输出 frontendName/frontendUrl；不保存 GitHub PAT 或部署令牌、不自动生成第二份工作流。
 - GitHub 仓库中的 frontend-deploy.yml 在 main 前端修改或手动触发时，用 Node 26 执行 npm ci、lint、build，然后上传 frontend/dist。api_location 留空，前端直接访问独立 API；不使用需要 Standard 的 App Service 后端关联。不发布 PR 预览域名。
 - GitHub Variable VITE_API_URL 是后端 HTTPS 根地址（不带 /api）；构建前校验协议和路径。前端经 OIDC 登录后在工作流运行时读取 SWA 发布令牌并屏蔽，不保存长期 GitHub Secret；前端及 Bicep 输出均不包含数据库凭据（详见 T6.1j）。
 - 后端通过 Cors:FrontendOrigin 配置生产精确来源，Bicep 从静态站点 defaultHostname 填入。只允许 GET/POST、Content-Type，不允许跨域凭据、通配符、HTTP、本机或任意其他静态站点。无配置时继续拒绝生产跨域；非法配置启动失败。CORS 是浏览器策略，不代替用户认证。
@@ -531,3 +531,7 @@ PR 身份的 subject 为 repo:${githubOidcRepository}:pull_request，与 main �
 ### 永久 ID OIDC subject 修复（T6.1n）
 
 实际 GitHub 日志确认仓库使用永久 ID 格式：repo:bowl1@174901566/ordkort@1478651204。模板通过 githubRepository、githubOwnerId、githubRepositoryId 构造 githubOidcRepository，main 发布和 PR 预览分别追加原有后缀。旧格式与 token 不一致导致 AADSTS700213；修复只更新精确信任字符串，不扩大角色或分支权限，不重建托管身份。需重新部署 Bicep 更新 Azure 联合凭据后再重跑；本地检查不能证明云端已更新。
+
+### SWA 地区一致性（T6.1o）
+
+现有静态站点在 eastus2，模板默认值和 main.bicepparam 均明确使用 eastus2。原本地区修改仅在本地未提交，GitHub 仍使用 westeurope 导致 InvalidResourceLocation。将地区配置纳入版本控制，不改资源名称、不重建资源；编译检查验证模板与实际参数一致。

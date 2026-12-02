@@ -12,7 +12,7 @@
 
 `param` 是部署时输入，`resource` 声明需要的 Azure 资源，`output` 返回非敏感部署结果。`module` 把防火墙规则拆成一个子部署：网站建好后才知道出口 IP，子部署收到这些地址后才能确定规则数量。
 
-前端使用 Static Web Apps Free，资源地区默认 westeurope，可通过 staticWebAppLocation 单独指定，已有后端/数据库地区保持原样。后端默认配置是 App Service F1（Free，共享计算资源）、PostgreSQL Standard_B1ms、32 GiB 存储和 7 天备份，无高可用。模板只允许网站选择 F1，关闭 Always On，并省略专用实例数量配置。健康检查路径 /health 继续保留，但 F1 不支持扩展实例来实现故障切换。
+前端使用 Static Web Apps Free，资源地区默认 eastus2，可通过 staticWebAppLocation 单独指定（可选 centralus、eastus2、westus2、westeurope、eastasia；不含 northeurope，当前订阅的 westeurope 不接受新资源），已有后端/数据库地区保持原样。该地区只存放资源管理信息，页面由全球边缘节点分发，浏览器直接访问后端 API。后端默认配置是 App Service F1（Free，共享计算资源）、PostgreSQL Standard_B1ms、32 GiB 存储和 7 天备份，无高可用。模板只允许网站选择 F1，关闭 Always On，并省略专用实例数量配置。健康检查路径 /health 继续保留，但 F1 不支持扩展实例来实现故障切换。
 
 F1 每天有 60 分钟 CPU 用量额度，不是网站只能访问一小时；空闲后可能卸载，再次访问会有冷启动。它适合学习和演示，不承诺全天候可用。见 [Linux App Service 价格及配额](https://azure.microsoft.com/pricing/details/app-service/linux/)。
 
@@ -252,3 +252,7 @@ GitHub 当前仓库实际发送的 PR subject 是 `repo:bowl1@174901566/ordkort@
 修复启用顺序：使用现有密码本机部署最新 Bicep，原位更新两条联合凭据；然后重跑失败的 PR 工作流。托管身份未更换，不需要因此修改 Client ID Variables。仅 push 或重跑无法更新 Azure 的信任。支持旧格式的其他仓库需按其真实 subject 调整，不能直接沿用本仓库的 ID。
 
 参考：[GitHub immutable subject claims](https://docs.github.com/en/actions/reference/security/oidc)。
+
+## InvalidResourceLocation 排查（T6.1o）
+
+现有 ordkort-web 静态站点位于 eastus2，main.bicep 默认值和 main.bicepparam 的 staticWebAppLocation 必须保持该地区。若 GitHub 提示资源已在 eastus2、不能在 westeurope 创建，说明远程模板或参数与现有资源不一致。提交并推送正确配置后重跑 PR，无需删除站点、更换名称或重建数据库。修改其他资源的地区不能修复这个问题。
