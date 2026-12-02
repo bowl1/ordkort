@@ -219,3 +219,26 @@ python3 scripts/check-oidc-workflows.py
 
 - [Always On 配置](https://learn.microsoft.com/azure/app-service/configure-common)
 - [免费层健康检查限制](https://learn.microsoft.com/azure/app-service/monitor-instances-health-check#limitations)
+
+## PR 基础设施预览（T6.1m）
+
+修改 infra/ 或 infra-preview.yml 的 PR 会自动编译模板；本仓库分支面向 main 的 PR 还会生成 Azure what-if 资源摘要并更新同一条评论。fork PR 仅编译，不获得 Azure 身份或评论权限。正式发布仍只从 main 进行。
+
+首次启用：
+
+1. 按第 2、3 节使用现有密码部署最新 Bicep。新增独立 preview 托管身份、PR 联合信任和资源组范围自定义角色。创建自定义角色还要求部署账号具备 Microsoft.Authorization/roleDefinitions/write（Owner 通常具备）。
+2. 查询输出中的 previewClientId，把 value 填入 GitHub Repository Variable **AZURE_PREVIEW_CLIENT_ID**。复用现有 AZURE_TENANT_ID、AZURE_SUBSCRIPTION_ID、AZURE_RESOURCE_GROUP，勿使用发布身份的 client ID。
+3. 将工作流合并到 main，创建基础设施变更 PR，查看 **Preview infrastructure** 检查和评论。GitHub 仓库/组织 Actions 策略需允许工作流申请 pull-requests:write；策略禁止时评论会失败。
+
+预览身份权限相当于 Reader 加 whatIf/action、validate/action，不授予实际部署权限；使用 Azure CLI >= 2.76 的 ProviderNoRbac 模式。OIDC subject 只限定仓库 PR，本仓库具有写权限的成员属于信任范围；不使用 pull_request_target，也不执行 PR 中的 Shell/Python/Node 脚本。
+
+数据库密码使用明确的虚构占位值，不向 GitHub 添加数据库密码。what-if 只返回资源级变化，评论不会显示属性值。摘要不是完整属性 diff，不代表变更已部署，也不能验证真实密码、网络和正式部署权限。错误详情看 Actions 日志，失败评论不能当作无变化。首次身份授权有传播延迟。
+
+本地检查（不访问 Azure/GitHub）：
+
+```bash
+python3 scripts/check-preview-workflow.py
+node scripts/check-infra.mjs
+```
+
+检查覆盖工作流权限、fork 隔离、占位参数、评论创建/更新/失败与转义，以及编译后的身份信任和 Azure 角色。真实 OIDC、权限传播和 PR 评论需要首次配置后验证。

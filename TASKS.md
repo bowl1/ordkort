@@ -193,6 +193,12 @@ Frontend has no test framework yet (do not add one without asking). Check each t
   - **Tests first:** page and asset checks fail with 200 instead of 404 under the old implementation; retain unknown-route checks.
   - **Status:** implemented on `feat/t6.1l-remove-combined-hosting`; Release build has zero warnings/errors, all 148 tests and OIDC workflow checks pass. Backend publish verified with API/vocabulary and no wwwroot. No cloud operations.
 
+- [x] **T6.1m PR infrastructure preview**
+  - Separate PR OIDC identity with resource-group read + what-if/validate actions; no deployment or data-plane permissions.
+  - Compile infrastructure PRs; same-repository PRs run ProviderNoRbac what-if and update one resource-only review comment. Forks compile only.
+  - **Tests first:** workflow check initially fails for missing workflow. Add real comment-script mocks for create/update/failure and escaping; extend Bicep permission/federation checks.
+  - **Status:** implemented on `feat/t6.1m-pr-infra-preview`; workflow/comment mocks, Bicep compilation and scoped-role checks pass; Release build has zero warnings/errors and all 148 application tests pass. No cloud writes, push or live PR comments. One-time identity/variable setup and live PR verification remain.
+
 - [ ] **T6.2 README** — screenshots or GIF, architecture diagram, how to run, what I learned, SM-2 explanation.
   - **Status:** README text updated on `feat/t6.2-readme` (not merged): current features/scope, Docker first setup without relying on .env.example, operations, Mermaid architecture, repository guide, API table, SM-2 rules/example, checks, common problems, learning focus and vocabulary provenance. Local links, data counts and the worked example verified; Compose read-only integration passes. Release build: zero warnings/errors; all 126 existing tests pass.
   - Real screenshots and browser/mobile checks remain pending: browser access host is unavailable. No simulated screenshot or empty image link added. Task remains unchecked until screenshot work is completed. Documentation-only; no new behavior tests or application changes.

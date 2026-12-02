@@ -303,3 +303,51 @@ resource githubFrontendRole 'Microsoft.Authorization/roleAssignments@2022-04-01'
 output deploymentClientId string = githubDeployer.properties.clientId
 output deploymentTenantId string = tenant().tenantId
 output deploymentSubscriptionId string = subscription().subscriptionId
+
+// PR 预览身份独立于 main 发布身份；不获得应用写入和数据面权限。
+resource githubPreview 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
+  name: '${namePrefix}-preview-${suffix}'
+  location: location
+}
+
+resource githubPreviewTrust 'Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials@2023-01-31' = {
+  parent: githubPreview
+  name: 'github-pr'
+  properties: {
+    issuer: 'https://token.actions.githubusercontent.com'
+    subject: 'repo:${githubRepository}:pull_request'
+    audiences: ['api://AzureADTokenExchange']
+  }
+}
+
+// Reader 本身没有 whatIf/action；只额外允许预览和验证，不允许实际部署。
+resource previewRole 'Microsoft.Authorization/roleDefinitions@2022-04-01' = {
+  name: guid(resourceGroup().id, 'ordkort-infrastructure-preview')
+  properties: {
+    roleName: 'Ordkort infrastructure preview ${suffix}'
+    description: 'Read resources and preview Bicep changes without deploying.'
+    type: 'CustomRole'
+    assignableScopes: [resourceGroup().id]
+    permissions: [{
+      actions: [
+        '*/read'
+        'Microsoft.Resources/deployments/whatIf/action'
+        'Microsoft.Resources/deployments/validate/action'
+      ]
+      notActions: []
+      dataActions: []
+      notDataActions: []
+    }]
+  }
+}
+
+resource githubPreviewRole 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(resourceGroup().id, githubPreview.id, 'infrastructure-preview')
+  properties: {
+    principalId: githubPreview.properties.principalId
+    principalType: 'ServicePrincipal'
+    roleDefinitionId: previewRole.id
+  }
+}
+
+output previewClientId string = githubPreview.properties.clientId

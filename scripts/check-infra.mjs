@@ -89,11 +89,25 @@ try {
   assert.match(federation.properties.subject, /repo:.*:ref:refs\/heads\/main/)
   const deploymentRoles = resources.filter((item) => item.type === 'Microsoft.Authorization/roleAssignments' &&
     item.properties.principalId.includes('Microsoft.ManagedIdentity/userAssignedIdentities'))
-  assert.equal(deploymentRoles.length, 2)
-  assert.ok(deploymentRoles.some((item) => item.scope.includes('Microsoft.Web/sites') &&
+  assert.equal(deploymentRoles.length, 3)
+  assert.ok(deploymentRoles.some((item) => item.scope?.includes('Microsoft.Web/sites') &&
     item.properties.roleDefinitionId.includes('de139f84-1756-47ae-9be6-808fbbe84772')))
-  assert.ok(deploymentRoles.some((item) => item.scope.includes('Microsoft.Web/staticSites') &&
+  assert.ok(deploymentRoles.some((item) => item.scope?.includes('Microsoft.Web/staticSites') &&
     item.properties.roleDefinitionId.includes('b24988ac-6180-42a0-ab88-20f7382dd24c')))
+  // 预览身份只能读取资源和调用预览/验证，不能部署或读取数据面秘密。
+  const previewRole = resource('Microsoft.Authorization/roleDefinitions')
+  assert.deepEqual(previewRole.properties.permissions[0].actions,
+    ['*/read', 'Microsoft.Resources/deployments/whatIf/action', 'Microsoft.Resources/deployments/validate/action'])
+  assert.deepEqual(previewRole.properties.permissions[0].dataActions, [])
+  assert.ok(resources.some((item) => item.type.endsWith('/federatedIdentityCredentials') &&
+    /repo:.*:pull_request/.test(item.properties.subject)))
+  assert.deepEqual(previewRole.properties.assignableScopes, ['[resourceGroup().id]'])
+  const previewAssignment = resources.find((item) => item.type === 'Microsoft.Authorization/roleAssignments' &&
+    item.properties.principalId.includes('-preview-'))
+  assert.ok(previewAssignment)
+  assert.match(previewAssignment.properties.roleDefinitionId, /ordkort-infrastructure-preview/)
+  assert.ok(!previewAssignment.scope, 'Preview assignment stays at the template resource-group scope')
+  assert.ok(template.outputs.previewClientId)
   for (const [name, value] of Object.entries(template.outputs)) {
     assert.doesNotMatch(name, /password|connectionString/i)
     assert.doesNotMatch(JSON.stringify(value), /postgresPassword/)
