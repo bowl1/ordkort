@@ -166,7 +166,7 @@ public class Card : Entity
 
 三种实体都继承 `Entity`，因此各表均包含 `Id` 和 `CreatedAt`。删除卡组会级联删除其词卡及复习记录；删除词卡会级联删除其复习记录。
 
-`AppDbContext` 通过 `ConnectionStrings:Default`（环境变量 `ConnectionStrings__Default`）连接 PostgreSQL。T1.3 使用 EF CLI 显式应用迁移；启动时自动迁移和导入留到 T4.1。
+`AppDbContext` 通过 DI 共享的 NpgsqlDataSource 连接 PostgreSQL；ConnectionStrings:Default（环境变量 ConnectionStrings__Default）提供连接信息，Database:Authentication 区分本地 Password 和云端 ManagedIdentity。T1.3 使用 EF CLI 显式应用迁移；启动时自动迁移和导入留到 T4.1。
 
 **Deck（卡组）**
 
@@ -548,3 +548,17 @@ PR 身份的 subject 为 repo:${githubOidcRepository}:pull_request，与 main �
 - Cors__FrontendOrigin 与 frontendUrl 输出使用同一个 frontendHostname：有自定义域名用它，否则用 defaultHostname。
 - 后端仍只允许一个精确 HTTPS 来源，C# 代码与 CORS 测试不变。设置自定义域名后默认域名打开的页面无法调用 API；同时允许多个来源需改代码，属于另一项设计变更。
 - 改动只影响 App Service 应用设置和域名资源；部署前 what-if 确认无资源删除或重建。
+
+### 数据库托管身份 Entra 认证（T6.1r，替代旧密码/Key Vault 运行配置）
+
+唯一新增包 Azure.Identity。DatabaseConnection 创建由 DI 释放的单例 NpgsqlDataSource；本地默认 Password 保留 Docker/Testcontainers。ManagedIdentity 模式要求 Host、Database、Username、VerifyFull 且禁止密码或 Passfile；只用 App Service 系统身份，不回退 Azure CLI/环境账号。Npgsql 异步密码回调每次创建物理连接时向同一 ManagedIdentityCredential 请求 PostgreSQL 专用 scope 的有效令牌，Azure SDK 缓存/刷新；令牌、错误中的连接信息不输出日志。取消和认证失败直接传播，不降级密码模式。不改业务 API/数据模型。
+
+Bicep 不再接收 postgresPassword、重设管理员密码、创建数据库秘密或声明网站读 Key Vault 的授权。保留现有 Key Vault 资源；增量部署也不会删除历史秘密/授权。管理员用户通过 Object ID/name 参数配置，不把网站、发布或预览身份设为数据库管理员。主模板/参数最终默认 entraOnly；现有部署首次必须显式 prepare，避免提前中断连接。
+
+三阶段：prepare 开启 Entra 和旧密码，保留网站旧连接引用；人工用 Entra 管理员在 postgres 注册 ordkort_app 到网站 principalId，再在 ordkort 转移四张应用表并授予 CONNECT/public USAGE/CREATE；发布新代码后 managedIdentity 切换到无密码连接字符串而暂留旧认证；验证查询、复习、迁移和新物理连接后 entraOnly 禁用密码。SQL 包含事务、重复授权不改数据，只触及已知应用对象；身份注册角色已存在则报错并要求核对映射。旧表所有者可能需在过渡期最后一次使用原密码完成所有权转移，不把旧密码带进新代码或 GitHub。
+
+保留启动迁移意味着网站拥有应用表 DDL 权限（不是最小 CRUD 账号，也不是服务器管理员）；Identity 序列随表归属转移。四张表以外对象不转移；未来迁移由网站角色创建新对象。应用角色不获得 CREATEROLE/CREATEDB/Entra admin。防火墙与 VerifyFull 保持不变，Entra 登录不代替网络控制。数据库/Key Vault 不删除，确认实际迁移成功后单独清理旧秘密和授权。
+
+PR 编译使用虚构管理员标识，真实 what-if 使用公开 Repository Variables：POSTGRES_ENTRA_ADMIN_OBJECT_ID、POSTGRES_ENTRA_ADMIN_NAME、DATABASE_AUTH_STAGE；不需要密码占位或真实令牌。旧 T6.1e/部署记录是历史实现，以本节及 infra/README.md 当前迁移步骤为准。
+
+测试覆盖配置、scope、新令牌调用、取消，以及真实本地 PostgreSQL 授权幂等、现有数据保留、非应用表隔离、启动迁移和序列写入。Entra 扩展/托管身份仅 Azure 提供，本地不伪造其成功；真实云端认证、网络和授权传播需分阶段验证。启用 Entra 可能重启服务器。

@@ -13,7 +13,10 @@ text = str(p)
 assert 'vars.AZURE_PREVIEW_CLIENT_ID' in text
 assert '--validation-level ProviderNoRbac' in text
 assert '--result-format ResourceIdOnly' in text
-assert 'PreviewOnly-NotARealPassword123!' in text
+assert 'ORDKORT_DB_PASSWORD' not in text
+assert 'vars.POSTGRES_ENTRA_ADMIN_OBJECT_ID' in text
+assert 'vars.POSTGRES_ENTRA_ADMIN_NAME' in text
+assert 'vars.DATABASE_AUTH_STAGE' in text
 assert 'deployment group create' not in text
 assert 'secrets.' not in text and 'keyvault secret' not in text
 assert 'persist-credentials' in text

@@ -38,3 +38,7 @@ AZURE_CONFIG_DIR=/tmp/ordkort-azure-cli node scripts/check-infra.mjs
 ```
 
 生产 CORS 测试验证只有配置的 HTTPS 前端来源可跨域访问；未配置时继续拒绝。FrontendHostingTests 验证即使存在 React 文件，后端也对页面和静态资源返回 404。实际云端迁移后还需检查前端页面、浏览器 GET/POST 预检及数据库功能。
+
+## 数据库 Entra 认证
+
+云端最终使用托管身份连接数据库，不通过 Key Vault 读取密码；本地 Password 模式不变。首次迁移必须按 [infra/README.md](../infra/README.md) 完成 prepare、SQL 身份注册/授权、发布新代码、managedIdentity 验证，最后 entraOnly。Bicep 不再接收 ORDKORT_DB_PASSWORD，改为管理员公开标识和迁移阶段；PR 预览也需要对应 Variables。不要直接跳到关闭密码或删除旧秘密。

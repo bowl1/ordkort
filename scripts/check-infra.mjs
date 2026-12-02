@@ -24,8 +24,7 @@ try {
     assert.ok(found, `Missing resource: ${type}`)
     return found
   }
-  assert.equal(template.parameters.postgresPassword.type.toLowerCase(), 'securestring')
-  assert.equal(template.parameters.postgresPassword.defaultValue, undefined)
+  assert.equal(template.parameters.postgresPassword, undefined)
   // 免费规格必须同时调整层级和常驻配置，避免只换参数仍部署付费计划。
   assert.equal(template.parameters.appServiceSku.defaultValue, 'F1')
   assert.deepEqual(template.parameters.appServiceSku.allowedValues, ['F1'])
@@ -54,29 +53,29 @@ try {
   assert.match(customDomain.name, /frontendCustomDomain/)
   assert.equal(customDomain.properties.validationMethod, 'cname-delegation')
   assert.match(template.outputs.frontendUrl.value, /frontendCustomDomain/)
-  // 应用只保存 Key Vault 引用；实际连接信息必须在秘密中。
-  assert.match(settings.ConnectionStrings__Default, /@Microsoft\.KeyVault\(SecretUri=/)
-  assert.doesNotMatch(settings.ConnectionStrings__Default, /Password=|postgresPassword|Host=/)
+  // 准备阶段保留旧引用；实际切换后只保存无密码连接字符串。
+  assert.match(settings.ConnectionStrings__Default, /databaseAuthStage/)
+  assert.match(settings.ConnectionStrings__Default, /ordkort_app/)
+  assert.match(settings.ConnectionStrings__Default, /SSL Mode=VerifyFull/)
+  assert.doesNotMatch(settings.ConnectionStrings__Default, /Password=|postgresPassword/)
+  assert.match(settings.Database__Authentication, /ManagedIdentity/)
   assert.equal(app.identity.type, 'SystemAssigned')
   const vault = resource('Microsoft.KeyVault/vaults')
-  assert.equal(vault.properties.enableRbacAuthorization, true)
-  assert.equal(vault.properties.enableSoftDelete, true)
   assert.equal(vault.properties.enablePurgeProtection, true)
-  const secret = resource('Microsoft.KeyVault/vaults/secrets')
-  assert.match(secret.properties.value, /SSL Mode=VerifyFull/)
-  assert.match(secret.properties.value, /postgresPassword/)
-  const reader = resource('Microsoft.Authorization/roleAssignments')
-  // 内置 Secrets User 只读秘密，不授予写秘密或管理保管库的权限。
-  // ARM 编译器可以把角色 ID 提取为变量，沿引用检查实际角色值。
-  const roleVariable = /^\[variables\('([^']+)'\)\]$/.exec(reader.properties.roleDefinitionId)
-  const roleDefinition = roleVariable ? template.variables[roleVariable[1]] : reader.properties.roleDefinitionId
-  assert.match(roleDefinition, /4633458b-17de-408a-b874-0445c86b69e6/)
-  assert.match(reader.properties.principalId, /Microsoft.Web\/sites.*identity.principalId/)
-  assert.equal(reader.properties.principalType, 'ServicePrincipal')
-  assert.match(reader.scope, /Microsoft.KeyVault\/vaults/)
-  const settingsResource = resource('Microsoft.Web/sites/config')
-  assert.match(JSON.stringify(settingsResource.dependsOn), /Microsoft.Authorization\/roleAssignments/)
-  assert.match(JSON.stringify(settingsResource.dependsOn), /Microsoft.KeyVault\/vaults\/secrets/)
+  assert.ok(!resources.some(item => item.type === 'Microsoft.KeyVault/vaults/secrets'))
+  assert.ok(!resources.some(item => item.type === 'Microsoft.Authorization/roleAssignments' &&
+    item.scope?.includes('Microsoft.KeyVault/vaults')))
+  const postgres = resource('Microsoft.DBforPostgreSQL/flexibleServers')
+  assert.equal(postgres.properties.authConfig.activeDirectoryAuth, 'Enabled')
+  assert.match(postgres.properties.authConfig.passwordAuth, /entraOnly/)
+  assert.equal(postgres.properties.administratorLoginPassword, undefined)
+  assert.equal(postgres.properties.administratorLogin, undefined)
+  assert.equal(template.parameters.databaseAuthStage.defaultValue, 'entraOnly')
+  assert.deepEqual(template.parameters.databaseAuthStage.allowedValues, ['prepare', 'managedIdentity', 'entraOnly'])
+  const administrator = resource('Microsoft.DBforPostgreSQL/flexibleServers/administrators')
+  assert.match(administrator.name, /postgresEntraAdminObjectId/)
+  assert.equal(administrator.properties.principalType, 'User')
+  assert.ok(template.outputs.databaseIdentityObjectId)
 
   assert.equal(resource('Microsoft.Web/serverfarms').properties.reserved, true)
   assert.equal(resource('Microsoft.DBforPostgreSQL/flexibleServers').properties.version, '17')
@@ -127,9 +126,9 @@ try {
     assert.doesNotMatch(name, /password|connectionString/i)
     assert.doesNotMatch(JSON.stringify(value), /postgresPassword/)
   }
-  // 示例参数也要能编译，测试密码仅在此子进程中使用，不是实际凭据。
+  // 示例参数使用虚构管理员标识编译，不需要数据库密码或云端登录。
   const result = spawnSync('az', ['bicep', 'build-params', '--file', 'infra/main.bicepparam', '--outfile', join(temporary, 'params.json')], {
-    cwd: root, encoding: 'utf8', env: { ...process.env, ORDKORT_DB_PASSWORD: 'CompilationOnly-Example123!' },
+    cwd: root, encoding: 'utf8', env: { ...process.env, ORDKORT_ENTRA_ADMIN_OBJECT_ID: '11111111-1111-1111-1111-111111111111', ORDKORT_ENTRA_ADMIN_NAME: 'preview@example.invalid', ORDKORT_DB_AUTH_STAGE: 'entraOnly' },
   })
   assert.equal(result.status, 0, result.stderr || result.error?.message)
   const parameters = JSON.parse(readFileSync(join(temporary, 'params.json'), 'utf8'))
@@ -140,6 +139,7 @@ try {
   assert.equal(parameters.parameters.githubRepository.value, 'bowl1/ordkort')
   assert.equal(parameters.parameters.githubOwnerId.value, '174901566')
   assert.equal(parameters.parameters.githubRepositoryId.value, '1478651204')
+  assert.equal(parameters.parameters.databaseAuthStage.value, 'entraOnly')
   console.log('Infrastructure compile and configuration checks passed (no Azure deployment).')
 } finally {
   rmSync(temporary, { recursive: true, force: true })

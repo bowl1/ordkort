@@ -2,7 +2,7 @@
 // 本模板部署到已有资源组，资源组本身由 CLI 单独创建。
 targetScope = 'resourceGroup'
 
-// param 是部署时的输入；有默认值的参数可省略，没有默认值的密码必须传入。
+// param 是部署时的输入；Entra 管理员标识是公开配置，不是数据库密码。
 // @description 为参数添加说明，@allowed 和长度限制用于校验输入。
 @description('资源地区；默认与资源组一致。所选地区须支持 .NET 10 和数据库规格。')
 param location string = resourceGroup().location
@@ -42,18 +42,22 @@ param appServiceSku string = 'F1'
 @allowed(['Standard_B1ms', 'Standard_B2s'])
 param postgresSku string = 'Standard_B1ms'
 
-@description('数据库管理员密码；使用环境变量或部署提示传入，禁止提交实际密码。')
-// 安全参数避免密码作为普通参数显示；不等于自动创建 Key Vault。
-// 安全参数也不能硬编码进仓库；连接字符串会写入下方显式声明的 Key Vault。
-@secure()
-@minLength(12)
-@maxLength(128)
-param postgresPassword string
+@description('Entra 管理员用户的 Object ID，不是 Client ID。')
+@minLength(36)
+@maxLength(36)
+param postgresEntraAdminObjectId string
+
+@description('Entra 管理员用户名，例如 Azure 账号的 userPrincipalName。')
+@minLength(1)
+param postgresEntraAdminName string
+
+@description('迁移阶段：准备、网站托管身份连接、最后禁用密码。新建环境直接使用 entraOnly。')
+@allowed(['prepare', 'managedIdentity', 'entraOnly'])
+param databaseAuthStage string = 'entraOnly'
 
 // 固定后缀来自资源组 ID，同一资源组重复部署会使用相同资源名称。
 // var 是根据输入计算的局部值；uniqueString 是稳定后缀，不是每次生成的随机值。
 var suffix = uniqueString(resourceGroup().id)
-var postgresAdmin = 'ordkortadmin'
 var databaseName = 'ordkort'
 
 // resource 后的 plan 是模板内部引用名；name 才是 Azure 中实际显示的资源名称。
@@ -89,9 +93,7 @@ resource postgres 'Microsoft.DBforPostgreSQL/flexibleServers@2024-08-01' = {
     // Default 表示普通创建模式，不是从备份恢复；重复部署仍更新同名资源。
     createMode: 'Default'
     version: '17'
-    // 当前项目直接使用管理员连接；密码来自安全输入，不是仓库中的固定值。
-    administratorLogin: postgresAdmin
-    administratorLoginPassword: postgresPassword
+    // 更新已有服务器时不重设本地管理员；新环境使用 entraOnly 创建。
     storage: {
       // 分配 32 GiB 存储并关闭自动扩容，后续需要时再明确调整。
       storageSizeGB: 32
@@ -111,11 +113,23 @@ resource postgres 'Microsoft.DBforPostgreSQL/flexibleServers@2024-08-01' = {
       // 公网端点仍受防火墙和数据库账号限制，Enabled 不代表所有人都能连接。
       publicNetworkAccess: 'Enabled'
     }
-    // 使用 PostgreSQL 用户名/密码认证，暂不配置 Microsoft Entra 身份认证。
+    // 先验证 Entra 连接，最后一步才关闭现有密码登录。
     authConfig: {
-      passwordAuth: 'Enabled'
-      activeDirectoryAuth: 'Disabled'
+      passwordAuth: databaseAuthStage == 'entraOnly' ? 'Disabled' : 'Enabled'
+      activeDirectoryAuth: 'Enabled'
+      tenantId: tenant().tenantId
     }
+  }
+}
+
+// 这里配置人工运维管理员；网站身份通过 SQL 映射为普通数据库角色。
+resource entraAdministrator 'Microsoft.DBforPostgreSQL/flexibleServers/administrators@2024-08-01' = {
+  parent: postgres
+  name: postgresEntraAdminObjectId
+  properties: {
+    principalName: postgresEntraAdminName
+    principalType: 'User'
+    tenantId: tenant().tenantId
   }
 }
 
@@ -220,30 +234,7 @@ resource vault 'Microsoft.KeyVault/vaults@2025-05-01' = {
   }
 }
 
-// 整条连接字符串作为一个秘密保存；双引号转义保留密码中的特殊字符。
-resource connectionSecret 'Microsoft.KeyVault/vaults/secrets@2025-05-01' = {
-  parent: vault
-  name: 'database-connection'
-  properties: {
-    value: 'Host=${postgres.properties.fullyQualifiedDomainName};Port=5432;Database=${databaseName};Username=${postgresAdmin};Password="${replace(postgresPassword, '"', '""')}";SSL Mode=VerifyFull'
-  }
-}
-
-// Secrets User 是内置只读角色；网站不能用它写秘密或管理保管库。
-var secretsUserRoleId = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '4633458b-17de-408a-b874-0445c86b69e6')
-resource secretReader 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  scope: vault
-  // GUID 根据保管库、网站资源和角色生成，重复部署使用同一个授权资源。
-  name: guid(vault.id, app.id, secretsUserRoleId)
-  properties: {
-    principalId: app.identity.principalId
-    principalType: 'ServicePrincipal'
-    roleDefinitionId: secretsUserRoleId
-  }
-}
-
-// App Service 保存引用，由平台用网站身份读取秘密并注入进程环境。
-// C# 仍使用 GetConnectionString("Default")，不需要新增 Key Vault SDK。
+// Key Vault 和旧秘密暂留；迁移后网站直接使用不含密码的连接信息。
 resource settings 'Microsoft.Web/sites/config@2024-11-01' = {
   parent: app
   name: 'appsettings'
@@ -252,15 +243,16 @@ resource settings 'Microsoft.Web/sites/config@2024-11-01' = {
     ASPNETCORE_ENVIRONMENT: 'Production'
     // 两个服务域名不同，后端精确允许前端 HTTPS 来源；这不是用户身份认证。
     Cors__FrontendOrigin: 'https://${frontendHostname}'
-    // 双下划线对应 ConnectionStrings:Default；这里不再保存实际密码。
-    // 不固定秘密版本，允许平台后续刷新到最新版本；这不是自动轮换数据库密码。
-    ConnectionStrings__Default: '@Microsoft.KeyVault(SecretUri=${vault.properties.vaultUri}secrets/${connectionSecret.name})'
+    // prepare 仅用于现有部署的过渡，最终阶段不读取 Key Vault。
+    Database__Authentication: databaseAuthStage == 'prepare' ? 'Password' : 'ManagedIdentity'
+    ConnectionStrings__Default: databaseAuthStage == 'prepare'
+      ? '@Microsoft.KeyVault(SecretUri=${vault.properties.vaultUri}secrets/database-connection)'
+      : 'Host=${postgres.properties.fullyQualifiedDomainName};Port=5432;Database=${databaseName};Username=ordkort_app;SSL Mode=VerifyFull'
     // 本地已经构建好前后端，Azure 接收 ZIP 后不再重新构建源码。
     SCM_DO_BUILD_DURING_DEPLOYMENT: 'false'
   }
-  // 等数据库和读取授权创建后再设置引用；秘密依赖由上面的资源引用自动推导。
-  // RBAC 传播仍可能延迟，真实部署后需要验证引用解析成功。
-  dependsOn: [database, secretReader]
+  // SQL 角色授权是独立迁移步骤，不由 Bicep 自动执行。
+  dependsOn: [database, entraAdministrator]
 }
 
 // 出口地址需等应用创建后才能获取，子部署负责按地址数量生成规则。
@@ -287,7 +279,7 @@ output frontendName string = frontend.name
 output frontendUrl string = 'https://${frontendHostname}'
 
 
-// 部署身份与网站读取 Key Vault 的运行身份分开，不需要客户端密码。
+// GitHub 发布身份与网站连接数据库的运行身份分开，不需要客户端密码。
 resource githubDeployer 'Microsoft.ManagedIdentity/userAssignedIdentities@2023-01-31' = {
   name: '${namePrefix}-github-${suffix}'
   location: location
@@ -378,3 +370,8 @@ resource githubPreviewRole 'Microsoft.Authorization/roleAssignments@2022-04-01' 
 }
 
 output previewClientId string = githubPreview.properties.clientId
+
+// 提供 SQL 身份映射需要的 Object ID，不输出密码或令牌。
+output databaseIdentityObjectId string = app.identity.principalId
+output databaseRoleName string = 'ordkort_app'
+output databaseAuthStage string = databaseAuthStage

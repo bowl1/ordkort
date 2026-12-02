@@ -220,6 +220,13 @@ Frontend has no test framework yet (do not add one without asking). Check each t
   - **Tests first:** infrastructure check fails because the CORS origin does not reference frontendCustomDomain; then verifies parameter default/value, conditional domain resource and output.
   - **Status:** completed on `fix/t6.1q-custom-domain-cors`. Infrastructure, OIDC and preview workflow checks pass; Release build has zero warnings/errors and all 148 tests pass. Read-only what-if against Azure: no deletes or recreations; Cors__FrontendOrigin becomes https://learn-danish.bowen-dev.dk. Bicep apply (needs the database password) not executed.
 
+- [x] **T6.1r Managed identity PostgreSQL authentication**
+  - Azure.Identity + shared NpgsqlDataSource; password-free managed identity with valid-token callbacks; keep local Password mode.
+  - Bicep Entra admin and prepare/managedIdentity/entraOnly stages; no password parameter or new Key Vault secret. Retain vault/data and exact OIDC/CORS scopes.
+  - SQL principal mapping + scoped ownership/grants for current startup migrations; update preview Variables and migration documentation.
+  - **Tests first:** new .NET tests fail for missing DatabaseConnection/SQL; compiled infrastructure contract fails for old password parameter. Validate token/config/cancellation and real PostgreSQL grants, migration, sequence writes, data retention and idempotence.
+  - **Status:** implemented on `feat/t6.1r-entra-database`; Release build has zero warnings/errors; all 160 application tests and Bicep/workflow checks pass. No cloud changes; actual three-stage migration/role registration and token refresh verification remain operational steps.
+
 - [ ] **T6.2 README** — screenshots or GIF, architecture diagram, how to run, what I learned, SM-2 explanation.
   - **Status:** README text updated on `feat/t6.2-readme` (not merged): current features/scope, Docker first setup without relying on .env.example, operations, Mermaid architecture, repository guide, API table, SM-2 rules/example, checks, common problems, learning focus and vocabulary provenance. Local links, data counts and the worked example verified; Compose read-only integration passes. Release build: zero warnings/errors; all 126 existing tests pass.
   - Real screenshots and browser/mobile checks remain pending: browser access host is unavailable. No simulated screenshot or empty image link added. Task remains unchecked until screenshot work is completed. Documentation-only; no new behavior tests or application changes.

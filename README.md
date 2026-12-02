@@ -173,8 +173,7 @@ flowchart LR
     Dev -->|"Actions: OIDC<br/>API-only ZIP"| App
     User["Browser"] -->|"HTTPS: page"| SWA
     User -->|"HTTPS: /api, CORS exact origin"| App["App Service F1<br/>.NET 10 API"]
-    App -->|"Managed identity<br/>Key Vault reference"| KV["Key Vault<br/>connection string secret"]
-    App -->|"SSL VerifyFull<br/>firewall: app outbound IPs"| PG[("PostgreSQL Flexible Server<br/>Standard_B1ms")]
+    App -->|"Managed identity + Entra token<br/>SSL VerifyFull + firewall"| PG[("PostgreSQL Flexible Server<br/>Standard_B1ms")]
 ```
 
 | Part | Service | How it is deployed |
@@ -182,10 +181,10 @@ flowchart LR
 | Frontend | Azure Static Web Apps (Free) | `.github/workflows/frontend-deploy.yml` builds `frontend/` on pushes to `main` and uploads `dist` |
 | API | Azure App Service, Linux F1 | `.github/workflows/backend-deploy.yml` tests/builds the API and deploys an API-only ZIP using OIDC |
 | Database | Azure Database for PostgreSQL Flexible Server 17 | Bicep; firewall rules allow only the App Service outbound IPs |
-| Secrets | Azure Key Vault | Bicep stores the connection string; the app reads it through a Key Vault reference with its managed identity |
+| Database authentication | App Service managed identity + Microsoft Entra | No database password in the final cloud configuration; Key Vault is retained during migration |
 
 - The browser calls the API directly at `VITE_API_URL`. The API runs in Production and allows CORS only from the frontend's exact HTTPS origin, `https://learn-danish.bowen-dev.dk` (`Cors__FrontendOrigin`, set by Bicep from `frontendCustomDomain`; falls back to the Static Web App default hostname when no custom domain is configured).
-- No secrets are stored in the repository: the database password is a secure deployment parameter, and both workflows authenticate with OIDC; the Static Web Apps upload token is fetched and masked at runtime rather than stored as a GitHub Secret.
+- No secrets are stored in the repository: cloud database access uses managed identity after the staged migration, and both workflows authenticate with OIDC; the Static Web Apps upload token is fetched and masked at runtime rather than stored as a GitHub Secret.
 - Startup applies migrations and imports the vocabulary, the same as locally.
 - F1 is a free shared tier with a daily CPU quota; the API may cold-start after idle time.
 
@@ -194,3 +193,5 @@ Setup steps, migration order and troubleshooting are in [infra/README.md](infra/
 
 
 
+
+Cloud database authentication uses `Database__Authentication=ManagedIdentity` and a password-free connection string. Local Docker and tests retain password authentication. Existing Azure deployments must follow **prepare → managedIdentity → entraOnly**, including SQL identity mapping and table ownership transfer, before disabling passwords; see [migration instructions](infra/README.md#数据库无密码迁移t61r). The template defaults to the final `entraOnly` stage, so explicitly export `ORDKORT_DB_AUTH_STAGE=prepare` for the first migration deployment. No cloud migration is performed by tests or application deployment workflows.
