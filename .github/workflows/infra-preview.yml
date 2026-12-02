@@ -26,7 +26,9 @@ jobs:
           persist-credentials: false
       - name: Compile Bicep and parameters
         env:
-          ORDKORT_DB_PASSWORD: PreviewOnly-NotARealPassword123!
+          ORDKORT_ENTRA_ADMIN_OBJECT_ID: '11111111-1111-1111-1111-111111111111'
+          ORDKORT_ENTRA_ADMIN_NAME: preview@example.invalid
+          ORDKORT_DB_AUTH_STAGE: entraOnly
         run: |
           az bicep build --file infra/main.bicep --outfile "$RUNNER_TEMP/template.json"
           az bicep build-params --file infra/main.bicepparam --outfile "$RUNNER_TEMP/parameters.json"
@@ -53,9 +55,12 @@ jobs:
       - name: Preview resource changes without deploying
         env:
           AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP || 'rg-ordkort' }}
-          ORDKORT_DB_PASSWORD: PreviewOnly-NotARealPassword123!
+          ORDKORT_ENTRA_ADMIN_OBJECT_ID: ${{ vars.POSTGRES_ENTRA_ADMIN_OBJECT_ID }}
+          ORDKORT_ENTRA_ADMIN_NAME: ${{ vars.POSTGRES_ENTRA_ADMIN_NAME }}
+          ORDKORT_DB_AUTH_STAGE: ${{ vars.DATABASE_AUTH_STAGE }}
         # CLI >= 2.76 支持 ProviderNoRbac；默认模式会检查完整部署权限。
         run: |
+          test -n "$ORDKORT_ENTRA_ADMIN_OBJECT_ID" && test -n "$ORDKORT_ENTRA_ADMIN_NAME" && test -n "$ORDKORT_DB_AUTH_STAGE"
           az deployment group what-if \
             --resource-group "$AZURE_RESOURCE_GROUP" \
             --parameters infra/main.bicepparam \
@@ -114,7 +119,7 @@ jobs:
             } else {
               body += 'Preview failed or was skipped. Check the workflow logs; this is not a successful no-change result.\n';
             }
-            body += '\nNo resources were deployed. Resource summary only; property details are omitted. Uses a placeholder database password. ProviderNoRbac does not validate deployment permissions; default/reference noise and unevaluated resources may remain.\n';
+            body += '\nNo resources were deployed. Resource summary only; property details are omitted. No database passwords are read; Entra administrator IDs and the migration stage come from repository Variables. ProviderNoRbac does not validate deployment permissions; default/reference noise and unevaluated resources may remain.\n';
             body += `\n[Workflow logs](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId})`;
             const comments = await github.paginate(github.rest.issues.listComments, {
               ...context.repo, issue_number: context.issue.number

@@ -24,4 +24,8 @@
     <ProjectReference Include="..\..\src\Ordkort.Api\Ordkort.Api.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Content Include="../../infra/sql/grant-app-access.sql" Link="Sql/grant-app-access.sql" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

@@ -7,7 +7,7 @@
 | 文件 | 作用 |
 | --- | --- |
 | `main.bicep` | Static Web Apps、App Service Plan、.NET 10 API、PostgreSQL 17、ordkort 数据库、Key Vault、托管身份和只读授权 |
-| `main.bicepparam` | 名称、规格等参数；从环境变量读取数据库密码 |
+| `main.bicepparam` | 名称、规格、管理员公开标识与迁移阶段 |
 | `postgres-firewall.bicep` | 根据网站的可能出口 IP，为数据库逐个创建防火墙规则 |
 
 `param` 是部署时输入，`resource` 声明需要的 Azure 资源，`output` 返回非敏感部署结果。`module` 把防火墙规则拆成一个子部署：网站建好后才知道出口 IP，子部署收到这些地址后才能确定规则数量。
@@ -20,7 +20,7 @@ F1 每天有 60 分钟 CPU 用量额度，不是网站只能访问一小时；�
 
 ## 1. 本地检查
 
-需要 Azure CLI、Bicep CLI、Node.js。当前开发机的 Bicep 装在临时配置目录，因此本机验证使用：
+需要 Azure CLI、Bicep CLI、Node.js。首次现有环境迁移先阅读下方三阶段步骤；模板默认 entraOnly，不可直接用默认阶段更新旧网站。当前开发机的 Bicep 装在临时配置目录，因此本机验证使用：
 
 ```bash
 AZURE_CONFIG_DIR=/tmp/ordkort-azure-cli node scripts/check-infra.mjs
@@ -33,37 +33,30 @@ az bicep install
 node scripts/check-infra.mjs
 ```
 
-检查会编译模板和示例参数，验证运行时、HTTPS、数据库、安全密码参数、TLS 连接、防火墙规则，以及 Key Vault 引用、托管身份和只读 RBAC 授权；不登录 Azure、不创建资源。编译结果只保存在临时目录，验证结束后删除。参数编译使用明确的虚构测试值。
+检查会编译模板和示例参数，验证运行时、HTTPS、数据库 Entra 配置、无密码 TLS 连接、防火墙和托管身份权限；不登录 Azure、不创建资源。编译结果只保存在临时目录，验证结束后删除。参数编译使用明确的虚构测试值。
 
-不要将带真实密码的 `.bicepparam` 编译结果保存或提交到仓库；实际部署让 CLI 直接读取参数文件。
+参数中没有密码；实际部署让 CLI 直接读取参数文件。管理员 Object ID 和用户名属于公开配置。
 
-## 2. 准备订阅和密码
+## 2. 准备订阅和 Entra 管理员
 
-以下为 **Bash** 命令，在仓库根目录执行；终端使用 zsh 时可先执行 `bash`。
+以下为 Bash 命令。管理员必须是当前租户的用户，不要填 GitHub 部署身份或网站身份。
 
 ```bash
 az login
-az account set --subscription '<你的订阅名称或 ID>'
-
-# 输入时不回显；不要把密码直接写在命令行或参数文件中。
-read -r -s -p 'PostgreSQL password: ' ORDKORT_DB_PASSWORD
-printf '\n'
-export ORDKORT_DB_PASSWORD
+az account show --query '{name:name,id:id}' --output json
+export ORDKORT_ENTRA_ADMIN_OBJECT_ID=$(az ad signed-in-user show --query id --output tsv)
+export ORDKORT_ENTRA_ADMIN_NAME=$(az ad signed-in-user show --query userPrincipalName --output tsv)
+export ORDKORT_DB_AUTH_STAGE=prepare
 ```
 
-密码须为 12–128 个字符，符合 Azure PostgreSQL 密码要求（大小写字母、数字、特殊字符中至少三类），并妥善保存以供以后重复部署使用。`@secure()` 保护部署参数；实际连接字符串存入 Key Vault 的 `database-connection` 秘密，App Service 的 `ConnectionStrings__Default` 只保存引用，不从模板输出密码或连接字符串。
+使用现有 rg-ordkort、资源名称和地区。部署者需要资源创建、roleAssignments/write、roleDefinitions/write 权限；单独 Contributor 不够。模板不再接收数据库密码；prepare 仅保留现有网站的旧 Key Vault 引用，不会重设数据库密码。新建环境没有旧密码账号，应使用 entraOnly，并在首次业务启动前完成数据库角色授权。
 
-部署账号除了资源创建和秘密写入权限，还必须有 `Microsoft.Authorization/roleAssignments/write`，以便为网站身份授予读取权限。Owner 通常具备所需角色分配能力，单独的 Contributor 不具备。模板不自动给部署者授予读取秘密的权限。
-
-可在 `main.bicepparam` 修改非敏感参数；网站规格限定为 F1，数据库规格独立选择。`namePrefix` 使用 3–12 个小写字母或数字，以字母开头；模板根据资源组 ID 添加稳定后缀。
-
-## 3. 预览，然后创建基础设施
+## 3. 预览，然后创建或更新基础设施
 
 以下命令会操作 Azure：`group create` 创建资源组；`what-if` 预览变化；`deployment group create` 真正创建或更新付费资源。本文只提供命令，当前任务没有执行它们。
 
 ```bash
-az group create --name rg-ordkort --location northeurope
-
+# 现有资源组不需要重新创建；新环境才运行 az group create。
 az deployment group what-if \
   --resource-group rg-ordkort \
   --parameters infra/main.bicepparam
@@ -73,12 +66,12 @@ az deployment group create \
   --resource-group rg-ordkort \
   --parameters infra/main.bicepparam
 
-unset ORDKORT_DB_PASSWORD
+
 ```
 
 参数文件中的 `using` 已关联模板，不需要再传 `--template-file`。地区默认与资源组一致。不要为实际账号随意更改资源组名称或名称前缀：它们影响生成的资源名称，可能创建另一套资源。
 
-数据库有公网端点，但防火墙只放行 App Service 的可能出口 IP，不使用“允许所有 Azure 服务”的 0.0.0.0 规则，也不开放所有互联网地址。出口 IP 可能被其他应用共享，因此这不是应用身份验证；数据库仍要求密码及 TLS。当前电脑不能直接连接云端数据库，需要诊断时再明确添加自己的 IP。
+数据库有公网端点，但防火墙只放行 App Service 的可能出口 IP，不使用“允许所有 Azure 服务”的 0.0.0.0 规则，也不开放所有互联网地址。出口 IP 可能被其他应用共享，因此这不是应用身份验证；数据库仍要求 Entra 身份及 TLS（prepare/managedIdentity 过渡阶段保留旧密码登录）。当前电脑不能直接连接云端数据库，需要诊断时再明确添加自己的 IP。
 
 更换 App Service Plan、重建网站等操作可能改变出口 IP，需要重新部署规则并核对数据库防火墙，删除过时规则。增量部署不会自动清理不再声明的旧规则。
 
@@ -102,7 +95,7 @@ unset ORDKORT_DB_PASSWORD
 迁移应按以下顺序执行，当前修改没有替你执行任何云操作：
 
 1. 将这个任务的代码合并到自己的 GitHub 仓库主分支；当前 remote 指向 bowl1/ordkort，OIDC 默认信任该仓库的 main 分支；使用其他仓库时先修改 infra/main.bicepparam 的 githubRepository、githubOwnerId 和 githubRepositoryId。首次未配置 Variables 或联合身份时工作流会失败，配置后可手动重跑。工作流仅监听 main 的 frontend/ 或自身变化，并支持手动运行；如果主分支名字不同，同时修改工作流触发分支和 Bicep 联合凭据中的 main。
-2. 按前文第 2、3 节设置现有数据库密码、运行 Bicep what-if 并创建/更新资源。Bicep 配置静态站点、后端来源和 OIDC 身份；此步骤不上传应用。不要更改资源组、名称前缀或已有资源地区。
+2. 按前文第 2、3 节设置 Entra 管理员标识、运行 Bicep what-if 并创建/更新资源。Bicep 配置静态站点、后端来源和 OIDC 身份；此步骤不上传应用。不要更改资源组、名称前缀或已有资源地区。
 3. 查询这次部署输出（下面都是公开地址/名称，不含秘密）：
 
 ```bash
@@ -163,35 +156,11 @@ Bicep 新增用户分配托管身份 githubDeployer，并建立信任：issuer �
 
 参考：[Azure Login OIDC](https://learn.microsoft.com/azure/developer/github/connect-from-azure-openid-connect)、[App Service GitHub 发布](https://learn.microsoft.com/azure/app-service/deploy-github-actions)、[SWA 发布动作参数](https://github.com/Azure/static-web-apps-deploy/blob/v1/action.yml)。
 
-## Key Vault 工作方式与排查
+## Key Vault 迁移状态
 
-```text
-终端密码 → 安全部署参数 → PostgreSQL 账号 + Key Vault 中的完整连接字符串
-                                               ↑ 只读 RBAC 授权
-浏览器 → Static Web Apps → App Service（系统分配托管身份）→ 平台解析秘密引用 → .NET 配置
-```
+prepare 阶段保留原有连接引用，managedIdentity/entraOnly 阶段后端不再读取 Key Vault。模板保留保管库，不再创建或更新数据库秘密，也不再声明网站的 Secrets User 角色。
 
-App Service 应用设置保存 `@Microsoft.KeyVault(SecretUri=...)`，平台使用网站的系统分配托管身份读取秘密，再将解析结果提供给程序。C# 仍调用 `GetConnectionString("Default")`，不添加 NuGet 包。网站只拥有这个保管库范围内的 `Key Vault Secrets User` 角色，不能写秘密或管理保管库。
-
-Key Vault 使用公开 HTTPS 端点和 RBAC 认证，不套用 PostgreSQL 的出口 IP 白名单。官方说明秘密引用请求的来源地址可能与网站出口地址不同。公开端点不代表匿名用户能读取秘密；此方案没有配置私有网络。
-
-首次部署时角色授权传播可能有延迟。资源部署成功后，到 App Service → Environment variables / Configuration 查看连接设置的 Key Vault 引用状态，确认解析成功再验证网站。如果启动失败，优先检查网站身份、角色授权和秘密状态；不要把秘密内容或完整连接字符串贴进日志。
-
-需要强制重新解析引用时，在前文已经设置 `app_name` 的 Bash 终端运行：
-
-```bash
-app_id=$(az webapp show --resource-group rg-ordkort --name "$app_name" --query id --output tsv)
-az rest --method post \
-  --uri "https://management.azure.com${app_id}/config/configreferences/appsettings/refresh?api-version=2022-03-01" \
-  --output none
-az webapp restart --resource-group rg-ordkort --name "$app_name"
-```
-
-引用不固定秘密版本，平台可刷新到最新版本，正常缓存刷新可能需要最多 24 小时。更新 Key Vault 秘密不会自动修改 PostgreSQL 密码；密码轮换必须同步更新数据库与秘密。重复部署仍需提供正确的数据库密码，并会重新写入连接秘密，不能把模板部署当作自动密码轮换。
-
-保管库启用了软删除、7 天保留和清除保护。误删后应恢复原保管库；在保留期内不能通过永久清除来立即复用同名资源。不要将删除并重建资源组作为普通更新方式。网站被删除重建后托管身份会变化；应清理旧的角色分配，再为新身份部署授权，避免同名角色分配无法更换 principalId。
-
-Key Vault 的 Standard 秘密操作有独立计费规则；不能仅凭 F1 或 PostgreSQL 免费额度认定整个方案免费，见 [Key Vault 价格](https://azure.microsoft.com/pricing/details/key-vault/)。
+增量部署不会自动删除旧秘密或旧角色授权。确认迁移成功后，再单独停用/删除 database-connection 秘密及网站读取授权；不要直接删除保管库或数据库。Key Vault 清除保护和软删除仍保留。本次代码修改不执行清理。
 
 ## 验证边界
 
@@ -228,13 +197,13 @@ python3 scripts/check-oidc-workflows.py
 
 首次启用：
 
-1. 按第 2、3 节使用现有密码部署最新 Bicep。新增独立 preview 托管身份、PR 联合信任和资源组范围自定义角色。创建自定义角色还要求部署账号具备 Microsoft.Authorization/roleDefinitions/write（Owner 通常具备）。
+1. 按第 2、3 节配置 Entra 管理员标识后部署最新 Bicep。新增独立 preview 托管身份、PR 联合信任和资源组范围自定义角色。创建自定义角色还要求部署账号具备 Microsoft.Authorization/roleDefinitions/write（Owner 通常具备）。
 2. 查询输出中的 previewClientId，把 value 填入 GitHub Repository Variable **AZURE_PREVIEW_CLIENT_ID**。复用现有 AZURE_TENANT_ID、AZURE_SUBSCRIPTION_ID、AZURE_RESOURCE_GROUP，勿使用发布身份的 client ID。
 3. 将工作流合并到 main，创建基础设施变更 PR，查看 **Preview infrastructure** 检查和评论。GitHub 仓库/组织 Actions 策略需允许工作流申请 pull-requests:write；策略禁止时评论会失败。
 
 预览身份权限相当于 Reader 加 whatIf/action、validate/action，不授予实际部署权限；使用 Azure CLI >= 2.76 的 ProviderNoRbac 模式。OIDC subject 只限定仓库 PR，本仓库具有写权限的成员属于信任范围；不使用 pull_request_target，也不执行 PR 中的 Shell/Python/Node 脚本。
 
-数据库密码使用明确的虚构占位值，不向 GitHub 添加数据库密码。what-if 只返回资源级变化，评论不会显示属性值。摘要不是完整属性 diff，不代表变更已部署，也不能验证真实密码、网络和正式部署权限。错误详情看 Actions 日志，失败评论不能当作无变化。首次身份授权有传播延迟。
+GitHub 不需要数据库密码。编译阶段使用虚构管理员标识；真实 what-if 使用下方 Variables。what-if 只返回资源级变化，评论不会显示属性值。摘要不是完整属性 diff，不代表变更已部署，也不能验证真实密码、网络和正式部署权限。错误详情看 Actions 日志，失败评论不能当作无变化。首次身份授权有传播延迟。
 
 本地检查（不访问 Azure/GitHub）：
 
@@ -251,10 +220,97 @@ GitHub 当前仓库实际发送的 PR subject 是 `repo:bowl1@174901566/ordkort@
 
 模板用 githubRepository、githubOwnerId、githubRepositoryId 构造该前缀，PR/main 共用。永久 ID 是公开标识，不是凭据。更换仓库后，可运行 `gh api repos/OWNER/REPO --jq '{repository: .full_name, ownerId: .owner.id, repositoryId: .id}'` 查询，并与 azure/login 日志中的 subject 核对。不添加通配符，也不改变现有角色权限。
 
-修复启用顺序：使用现有密码本机部署最新 Bicep，原位更新两条联合凭据；然后重跑失败的 PR 工作流。托管身份未更换，不需要因此修改 Client ID Variables。仅 push 或重跑无法更新 Azure 的信任。支持旧格式的其他仓库需按其真实 subject 调整，不能直接沿用本仓库的 ID。
+修复启用顺序：设置 Entra 管理员标识后本机部署最新 Bicep，原位更新两条联合凭据；然后重跑失败的 PR 工作流。托管身份未更换，不需要因此修改 Client ID Variables。仅 push 或重跑无法更新 Azure 的信任。支持旧格式的其他仓库需按其真实 subject 调整，不能直接沿用本仓库的 ID。
 
 参考：[GitHub immutable subject claims](https://docs.github.com/en/actions/reference/security/oidc)。
 
 ## InvalidResourceLocation 排查（T6.1o）
 
 现有 ordkort-web 静态站点位于 eastus2，main.bicep 默认值和 main.bicepparam 的 staticWebAppLocation 必须保持该地区。若 GitHub 提示资源已在 eastus2、不能在 westeurope 创建，说明远程模板或参数与现有资源不一致。提交并推送正确配置后重跑 PR，无需删除站点、更换名称或重建数据库。修改其他资源的地区不能修复这个问题。
+
+## 数据库无密码迁移（T6.1r）
+
+这三阶段仅适用于现有部署。每次阶段切换都先 what-if 再 create，沿用上文命令，不改变名称、地区或数据库内容。**不要直接关闭密码认证。** 启用 Entra 可能触发服务器重启，安排短暂维护窗口。
+
+### A. prepare：启用 Entra，保持现有网站连接
+
+按第 2 节设置管理员标识和 prepare，然后部署。服务器同时接受 Entra 和旧密码，网站仍用旧 Key Vault 引用。模板不重设本地管理员密码。更新后先验证现有网站仍可使用。
+
+查询输出（均不含秘密）：
+
+```bash
+az deployment group show --resource-group rg-ordkort --name ordkort-infrastructure --query properties.outputs --output json
+```
+
+记录 databaseHost、databaseIdentityObjectId。后者是网站运行身份的 Object ID，**不是** AZURE_CLIENT_ID 或 AZURE_PREVIEW_CLIENT_ID。
+
+### B. 注册数据库角色并处理现有表
+
+本机需已有 psql，且临时精确放行当前电脑公网 IP，或使用已允许的运维网络。Entra 不替代防火墙，不开放 0.0.0.0 或全网。完成 SQL 后删除临时电脑 IP 规则。
+
+设置 PGHOST 为上述 databaseHost，APP_OBJECT_ID 为 databaseIdentityObjectId；两者是公开标识：
+
+```bash
+export PGHOST='<databaseHost>'
+export PGSSLMODE=verify-full
+export PGUSER="$ORDKORT_ENTRA_ADMIN_NAME"
+APP_OBJECT_ID='<databaseIdentityObjectId>'
+# 令牌只存当前进程环境，不输出、不写入文件；不要使用 set -x。
+set +x
+export PGPASSWORD=$(az account get-access-token --resource-type oss-rdbms --query accessToken --output tsv)
+psql --dbname=postgres --set=identity_object_id="$APP_OBJECT_ID" --file=infra/sql/register-entra-principal.sql
+```
+
+注册脚本必须连接 postgres，用 Object ID 映射固定角色 ordkort_app，不授予 Entra 管理员权限。已存在角色会明确报错，先用 pgaadauth_list_principals(false) 核对映射，不删除或盲目替换。网站身份重建后也必须重新核对映射。
+
+现有 EF 表属于原管理员。为保留启动迁移，需要将四张应用表（含迁移历史）转给 ordkort_app，Identity 序列随表转移。角色不是整个服务器管理员，但拥有应用表 DDL 权限，这是保留启动迁移的取舍。
+
+现有部署必须先由 Entra 管理员执行 `GRANT ordkort_app TO ordkortadmin;`，让 prepare 阶段仍使用的原账号在表转移后保留权限；新建环境没有这个旧账号则跳过。再授权运维管理员可切换到该角色并运行：
+
+```bash
+psql --dbname=postgres --command='GRANT ordkort_app TO CURRENT_USER;'
+psql --dbname=ordkort --file=infra/sql/grant-app-access.sql --set=ON_ERROR_STOP=on
+unset PGPASSWORD
+```
+
+若现有表所有权阻止 Entra 管理员执行 ALTER，不要跳过错误或提前关闭密码登录。由 Entra 管理员先执行 `GRANT ordkort_app TO ordkortadmin;`，再由原表所有者 ordkortadmin 连接 ordkort 执行 grant-app-access.sql（迁移期间最后一次使用原密码，输入不回显；不要把密码写入脚本）。授权文件有事务、可重复执行，只转移已知应用表，不转移其他业务表或数据库所有权。新库无表时仅授予 CONNECT 和 public schema USAGE/CREATE；网站首次启动创建迁移表。
+
+### C. managedIdentity：发布代码后切换网站
+
+先将本任务的后端代码合并到 main 并通过 GitHub 发布成功，此时 prepare 仍兼容旧连接。再执行：
+
+```bash
+export ORDKORT_DB_AUTH_STAGE=managedIdentity
+# 按第 3 节先 what-if，再 deployment group create
+```
+
+这一阶段 ConnectionStrings__Default 只含 Host/Port/Database/Username=ordkort_app/SSL Mode=VerifyFull，Database__Authentication=ManagedIdentity。网站只用自身托管身份获取 PostgreSQL 专用令牌，不回退到开发者 Azure CLI、GitHub 身份或密码。每次建立新物理连接时向同一个 Azure SDK 凭据实例请求有效令牌，SDK 负责缓存与刷新；取令牌失败时连接失败，不记录令牌。
+
+检查 /api/decks、复习 POST 和网站重启后的启动迁移；/health 只能证明 HTTP 响应，不能证明数据库连接成功。核对数据数量及复习进度保留。确认新连接/重启正常后才进入最后阶段。
+
+### D. entraOnly：关闭云端密码认证
+
+```bash
+export ORDKORT_DB_AUTH_STAGE=entraOnly
+# 按第 3 节先 what-if，再 deployment group create
+```
+
+确认数据库 passwordAuth=Disabled、activeDirectoryAuth=Enabled，重启网站并再次验证查询/复习。之后每次部署都保持 entraOnly；参数文件默认也为 entraOnly，避免无意重新启用密码。关闭认证不等于擦除旧账号的历史密码或删除 Key Vault 秘密；旧秘密/旧读取角色清理由你确认成功后单独执行；旧管理员的 ordkort_app 成员授权也可在停止使用旧账号后单独撤销。
+
+切换失败且密码尚未关闭时，可回到 prepare 恢复旧引用；原秘密、原读取授权必须仍在。关闭后若需回退，先由运维明确重新启用密码，不要让工作流自动回退。
+
+### GitHub Variables 与本地测试
+
+新增 Repository Variables：POSTGRES_ENTRA_ADMIN_OBJECT_ID、POSTGRES_ENTRA_ADMIN_NAME、DATABASE_AUTH_STAGE（与实际阶段一致，最终为 entraOnly）。PR what-if 只读取公开标识，无数据库密码/令牌。fork 仅用虚构标识编译；这些值不会配置到前端。现有部署/预览 OIDC 身份权限不扩大，不获得数据库数据访问。
+
+本地 Compose/Testcontainers 继续使用 Password 模式，不要求 Azure 登录；仅 App Service Bicep 配置 ManagedIdentity。Azure.Identity 是唯一新增 NuGet 包。
+
+验证边界：本地测试覆盖认证配置拒绝、专用 scope、令牌更新调用、取消传递，以及 PostgreSQL 角色的重复授权、迁移 DDL、序列写入与数据保留。真实托管身份、Entra 映射、授权传播和防火墙仍需按上述阶段在 Azure 验证。
+
+官方参考：[Npgsql 令牌刷新](https://www.npgsql.org/doc/security)、[Azure 托管身份连接 PostgreSQL](https://learn.microsoft.com/azure/postgresql/security/security-connect-with-managed-identity)。
+
+## ServerIsBusy 与防火墙部署（T6.1s）
+
+同一 PostgreSQL 服务器可能拒绝并行管理写入。模板按服务器→Entra 管理员→数据库→防火墙更新，规则用 @batchSize(1) 逐条写入，避免内部并发。不更改现有白名单或资源名称。
+
+若部署仍报 ServerIsBusy，停止同时运行的其他部署/Portal 更新，查询服务器状态并等到 Ready；失败部署可能已完成部分资源，不代表自动回滚。保持原迁移阶段（首次迁移应为 prepare），先 what-if 再重跑 create，无需删除资源或数据库。模块重复执行会更新同名规则，不会复制数据库。本地检查不能保证 Azure 不存在外部并发或服务端暂态错误。

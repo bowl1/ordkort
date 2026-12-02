@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Npgsql;
 using Ordkort.Api.Data;
 using Ordkort.Api.Endpoints;
 using Ordkort.Api.Services;
@@ -24,9 +25,11 @@ builder.Services.AddScoped<LearningContentEnricher>();
 builder.Services.AddSingleton<IScheduler, Sm2Scheduler>();
 // 生产环境读取系统时钟；测试可替换为 FakeTimeProvider，控制时间推进。
 builder.Services.AddSingleton(TimeProvider.System);
-// 从配置读取连接字符串，并使用 PostgreSQL 的 EF Core 提供程序。
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
+// 共享连接池由 DI 释放；本地保留密码模式，云端可切换托管身份。
+builder.Services.AddSingleton<NpgsqlDataSource>(services =>
+    DatabaseConnection.Create(services.GetRequiredService<IConfiguration>()));
+builder.Services.AddDbContext<AppDbContext>((services, options) =>
+    options.UseNpgsql(services.GetRequiredService<NpgsqlDataSource>()));
 
 // 开发只放行两个本机来源；生产只放行配置的单个前端来源，不使用通配符。
 builder.Services.AddCors(options =>
