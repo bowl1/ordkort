@@ -13,6 +13,9 @@ param postgresSku = 'Standard_B1ms'
 // 变量不存在时编译会失败；不要用真实密码替换下面这个表达式。
 param postgresPassword = readEnvironmentVariable('ORDKORT_DB_PASSWORD')
 
+// 对外使用的前端域名；后端 CORS 只放行它。DNS 的 CNAME 需指向静态站点默认域名。
+param frontendCustomDomain = 'learn-danish.bowen-dev.dk'
+
 // 与 GitHub OIDC token 中的仓库名称一致；fork 后需明确改成自己的仓库。
 param githubRepository = 'bowl1/ordkort'
 // 永久 ID 来自 GitHub API/实际 OIDC 日志，不是密码；fork 后需同步修改。

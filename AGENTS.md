@@ -100,7 +100,7 @@ cd frontend && npm install && npm run dev
 - Never commit secrets. `.env` is in `.gitignore`; only `.env.example` with placeholder values is committed.
 - Frontend reads the API base URL from `VITE_API_URL` (default `http://localhost:5000`).
 - Compose serves the frontend at `http://localhost:5173` and API at `http://localhost:5051`; the container connection uses `postgres:5432`. See README for manual source-development connection setup.
-- CORS: Development allows only `http://localhost:5173` and `http://127.0.0.1:5173`. Production permits only the exact HTTPS origin configured by `Cors:FrontendOrigin` (`Cors__FrontendOrigin`), populated from the Static Web App hostname. Without that setting, production cross-origin access is denied. No wildcard origins or cross-origin credentials; GET/POST and Content-Type only. Preview/custom domains require an explicit design change before adding origins.
+- CORS: Development allows only `http://localhost:5173` and `http://127.0.0.1:5173`. Production permits only the exact HTTPS origin configured by `Cors:FrontendOrigin` (`Cors__FrontendOrigin`), populated by Bicep from `frontendCustomDomain` when set (currently `learn-danish.bowen-dev.dk`), otherwise from the Static Web App default hostname. Exactly one origin: when a custom domain is set, the default hostname cannot call the API. Without that setting, production cross-origin access is denied. No wildcard origins or cross-origin credentials; GET/POST and Content-Type only. Preview domains or multiple origins require an explicit design change.
 
 ## Object-oriented design (keep to this)
 

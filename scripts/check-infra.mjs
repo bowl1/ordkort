@@ -43,8 +43,17 @@ try {
   assert.equal(app.properties.siteConfig.minTlsVersion, '1.2')
   const settings = resource('Microsoft.Web/sites/config').properties
   assert.equal(settings.ASPNETCORE_ENVIRONMENT, 'Production')
-  assert.match(settings.Cors__FrontendOrigin, /https:.*Microsoft.Web\/staticSites.*defaultHostname/)
+  // 有自定义域名时 CORS 只放行它；未配置时回退到静态站点默认域名，仍是单一精确来源。
+  assert.match(settings.Cors__FrontendOrigin, /https:/)
+  assert.match(settings.Cors__FrontendOrigin, /frontendCustomDomain/)
+  assert.match(settings.Cors__FrontendOrigin, /Microsoft.Web\/staticSites.*defaultHostname/)
   assert.doesNotMatch(settings.Cors__FrontendOrigin, /\*/)
+  assert.equal(template.parameters.frontendCustomDomain.defaultValue, '')
+  const customDomain = resource('Microsoft.Web/staticSites/customDomains')
+  assert.match(customDomain.condition, /frontendCustomDomain/)
+  assert.match(customDomain.name, /frontendCustomDomain/)
+  assert.equal(customDomain.properties.validationMethod, 'cname-delegation')
+  assert.match(template.outputs.frontendUrl.value, /frontendCustomDomain/)
   // 应用只保存 Key Vault 引用；实际连接信息必须在秘密中。
   assert.match(settings.ConnectionStrings__Default, /@Microsoft\.KeyVault\(SecretUri=/)
   assert.doesNotMatch(settings.ConnectionStrings__Default, /Password=|postgresPassword|Host=/)
@@ -127,6 +136,7 @@ try {
   assert.equal(parameters.parameters.appServiceSku.value, 'F1')
   assert.equal(template.parameters.staticWebAppLocation.defaultValue, 'eastus2')
   assert.equal(parameters.parameters.staticWebAppLocation.value, 'eastus2')
+  assert.equal(parameters.parameters.frontendCustomDomain.value, 'learn-danish.bowen-dev.dk')
   assert.equal(parameters.parameters.githubRepository.value, 'bowl1/ordkort')
   assert.equal(parameters.parameters.githubOwnerId.value, '174901566')
   assert.equal(parameters.parameters.githubRepositoryId.value, '1478651204')

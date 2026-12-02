@@ -184,7 +184,7 @@ flowchart LR
 | Database | Azure Database for PostgreSQL Flexible Server 17 | Bicep; firewall rules allow only the App Service outbound IPs |
 | Secrets | Azure Key Vault | Bicep stores the connection string; the app reads it through a Key Vault reference with its managed identity |
 
-- The browser calls the API directly at `VITE_API_URL`. The API runs in Production and allows CORS only from the Static Web App's exact HTTPS origin (`Cors__FrontendOrigin`, set by Bicep).
+- The browser calls the API directly at `VITE_API_URL`. The API runs in Production and allows CORS only from the frontend's exact HTTPS origin, `https://learn-danish.bowen-dev.dk` (`Cors__FrontendOrigin`, set by Bicep from `frontendCustomDomain`; falls back to the Static Web App default hostname when no custom domain is configured).
 - No secrets are stored in the repository: the database password is a secure deployment parameter, and both workflows authenticate with OIDC; the Static Web Apps upload token is fetched and masked at runtime rather than stored as a GitHub Secret.
 - Startup applies migrations and imports the vocabulary, the same as locally.
 - F1 is a free shared tier with a daily CPU quota; the API may cold-start after idle time.
