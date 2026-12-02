@@ -522,8 +522,12 @@ public sealed class Sm2Scheduler : IScheduler
 
 infra-preview.yml 监听面向 main 的基础设施 PR。所有 PR 只使用固定命令编译 Bicep/参数，不执行仓库脚本；本仓库分支 PR 额外以独立 preview 身份登录，执行 ProviderNoRbac what-if，绝不执行 deployment create。fork PR 不登录 Azure、不评论，现有 CI 继续执行。
 
-PR 身份的 subject 为 repo:${githubRepository}:pull_request，与 main 发布身份分开。资源组范围自定义角色包含 */read、Microsoft.Resources/deployments/whatIf/action 和 validate/action，dataActions 为空；Reader 单独不足以调用预览接口。不授予资源写入、角色分配、数据库登录、Key Vault 秘密值读取或 SWA 令牌读取权限。信任边界为本仓库 PR/可写分支成员；该身份不是隔离恶意仓库维护者的机制。
+PR 身份的 subject 为 repo:${githubOidcRepository}:pull_request，与 main 发布身份分开。资源组范围自定义角色包含 */read、Microsoft.Resources/deployments/whatIf/action 和 validate/action，dataActions 为空；Reader 单独不足以调用预览接口。不授予资源写入、角色分配、数据库登录、Key Vault 秘密值读取或 SWA 令牌读取权限。信任边界为本仓库 PR/可写分支成员；该身份不是隔离恶意仓库维护者的机制。
 
 预览只使用 PreviewOnly-NotARealPassword123! 占位密码，不读取真实密码。结果使用 ResourceIdOnly，评论只列出资源 ID 和 changeType（最多 100 条），不发布属性值、原始 JSON 或 artifact。独立评论 job 只有 pull-requests:write，不登录 Azure或检出 PR；更新机器人标记评论并显示提交 SHA、运行链接。失败时发布失败状态，不伪装成无变化。
 
 此预览辅助 review，不能证明正式部署一定成功：ProviderNoRbac 不验证部署权限，占位参数与真实参数不同，默认值/reference 噪声和未展开模块仍可能存在。首次使用需本机部署 Bicep 创建身份/自定义角色，再配置 AZURE_PREVIEW_CLIENT_ID；还需 GitHub 允许工作流写 PR 评论。本次仅本地验证，不执行这些云端操作。
+
+### 永久 ID OIDC subject 修复（T6.1n）
+
+实际 GitHub 日志确认仓库使用永久 ID 格式：repo:bowl1@174901566/ordkort@1478651204。模板通过 githubRepository、githubOwnerId、githubRepositoryId 构造 githubOidcRepository，main 发布和 PR 预览分别追加原有后缀。旧格式与 token 不一致导致 AADSTS700213；修复只更新精确信任字符串，不扩大角色或分支权限，不重建托管身份。需重新部署 Bicep 更新 Azure 联合凭据后再重跑；本地检查不能证明云端已更新。

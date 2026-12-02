@@ -101,7 +101,7 @@ unset ORDKORT_DB_PASSWORD
 
 迁移应按以下顺序执行，当前修改没有替你执行任何云操作：
 
-1. 将这个任务的代码合并到自己的 GitHub 仓库主分支；当前 remote 指向 bowl1/ordkort，OIDC 默认信任该仓库的 main 分支；使用其他仓库时先修改 infra/main.bicepparam 的 githubRepository。首次未配置 Variables 或联合身份时工作流会失败，配置后可手动重跑。工作流仅监听 main 的 frontend/ 或自身变化，并支持手动运行；如果主分支名字不同，同时修改工作流触发分支和 Bicep 联合凭据中的 main。
+1. 将这个任务的代码合并到自己的 GitHub 仓库主分支；当前 remote 指向 bowl1/ordkort，OIDC 默认信任该仓库的 main 分支；使用其他仓库时先修改 infra/main.bicepparam 的 githubRepository、githubOwnerId 和 githubRepositoryId。首次未配置 Variables 或联合身份时工作流会失败，配置后可手动重跑。工作流仅监听 main 的 frontend/ 或自身变化，并支持手动运行；如果主分支名字不同，同时修改工作流触发分支和 Bicep 联合凭据中的 main。
 2. 按前文第 2、3 节设置现有数据库密码、运行 Bicep what-if 并创建/更新资源。Bicep 配置静态站点、后端来源和 OIDC 身份；此步骤不上传应用。不要更改资源组、名称前缀或已有资源地区。
 3. 查询这次部署输出（下面都是公开地址/名称，不含秘密）：
 
@@ -131,7 +131,7 @@ GitHub main → 短期 OIDC token → Entra 联合身份 → Azure 登录
                                     └→ 前端：运行时读取 SWA 令牌 → 上传 dist
 ```
 
-Bicep 新增用户分配托管身份 githubDeployer，并建立信任：issuer 为 token.actions.githubusercontent.com，audience 为 api://AzureADTokenExchange，subject 为 repo:bowl1/ordkort:ref:refs/heads/main。两个工作流都只从 main 发布，手动运行时也必须选 main；PR 或其他仓库不能使用这条信任。不要为了修复登录错误把信任放宽到任意仓库或分支。
+Bicep 新增用户分配托管身份 githubDeployer，并建立信任：issuer 为 token.actions.githubusercontent.com，audience 为 api://AzureADTokenExchange，subject 为 repo:bowl1@174901566/ordkort@1478651204:ref:refs/heads/main。两个工作流都只从 main 发布，手动运行时也必须选 main；PR 或其他仓库不能使用这条信任。不要为了修复登录错误把信任放宽到任意仓库或分支。
 
 部署身份在后端应用范围具有 Website Contributor，在静态站点范围具有 Contributor，不是订阅/资源组级 Contributor。它不负责创建基础设施，不直接获得 PostgreSQL 或 Key Vault 的权限。网站原有的系统分配身份仍负责读取 Key Vault；两种身份职责不同。
 
@@ -242,3 +242,13 @@ node scripts/check-infra.mjs
 ```
 
 检查覆盖工作流权限、fork 隔离、占位参数、评论创建/更新/失败与转义，以及编译后的身份信任和 Azure 角色。真实 OIDC、权限传播和 PR 评论需要首次配置后验证。
+
+## OIDC 永久 ID subject（T6.1n）
+
+GitHub 当前仓库实际发送的 PR subject 是 `repo:bowl1@174901566/ordkort@1478651204:pull_request`。main 发布使用相同仓库前缀和 `:ref:refs/heads/main` 后缀。Azure 联合凭据必须精确匹配；旧的不带 ID 格式会报 AADSTS700213，即使 Client ID 正确也无法登录。
+
+模板用 githubRepository、githubOwnerId、githubRepositoryId 构造该前缀，PR/main 共用。永久 ID 是公开标识，不是凭据。更换仓库后，可运行 `gh api repos/OWNER/REPO --jq '{repository: .full_name, ownerId: .owner.id, repositoryId: .id}'` 查询，并与 azure/login 日志中的 subject 核对。不添加通配符，也不改变现有角色权限。
+
+修复启用顺序：使用现有密码本机部署最新 Bicep，原位更新两条联合凭据；然后重跑失败的 PR 工作流。托管身份未更换，不需要因此修改 Client ID Variables。仅 push 或重跑无法更新 Azure 的信任。支持旧格式的其他仓库需按其真实 subject 调整，不能直接沿用本仓库的 ID。
+
+参考：[GitHub immutable subject claims](https://docs.github.com/en/actions/reference/security/oidc)。

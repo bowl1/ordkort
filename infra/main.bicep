@@ -19,6 +19,17 @@ param namePrefix string = 'ordkort'
 @minLength(3)
 param githubRepository string = 'bowl1/ordkort'
 
+// GitHub 新版 subject 包含永久 ID，必须与运行日志中的 subject 精确一致。
+@description('GitHub 仓库所有者永久 ID；更换账号或组织时同步修改。')
+@minLength(1)
+param githubOwnerId string = '174901566'
+
+@description('GitHub 仓库永久 ID；更换仓库时同步修改。')
+@minLength(1)
+param githubRepositoryId string = '1478651204'
+
+var githubOidcRepository = '${split(githubRepository, '/')[0]}@${githubOwnerId}/${split(githubRepository, '/')[1]}@${githubRepositoryId}'
+
 @description('Linux App Service 免费规格；当前学习项目仅允许 F1，避免误选付费计划。')
 @allowed(['F1'])
 param appServiceSku string = 'F1'
@@ -272,7 +283,7 @@ resource githubTrust 'Microsoft.ManagedIdentity/userAssignedIdentities/federated
   name: 'github-main'
   properties: {
     issuer: 'https://token.actions.githubusercontent.com'
-    subject: 'repo:${githubRepository}:ref:refs/heads/main'
+    subject: 'repo:${githubOidcRepository}:ref:refs/heads/main'
     audiences: ['api://AzureADTokenExchange']
   }
 }
@@ -315,7 +326,7 @@ resource githubPreviewTrust 'Microsoft.ManagedIdentity/userAssignedIdentities/fe
   name: 'github-pr'
   properties: {
     issuer: 'https://token.actions.githubusercontent.com'
-    subject: 'repo:${githubRepository}:pull_request'
+    subject: 'repo:${githubOidcRepository}:pull_request'
     audiences: ['api://AzureADTokenExchange']
   }
 }

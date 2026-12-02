@@ -83,10 +83,16 @@ try {
   assert.ok(rule.copy, 'Generate a rule for every application outbound IP')
   // GitHub 部署身份只信任指定仓库的 main 分支，不直接授予数据库/Key Vault 权限。
   resource('Microsoft.ManagedIdentity/userAssignedIdentities')
+  assert.equal(template.parameters.githubOwnerId.defaultValue, '174901566')
+  assert.equal(template.parameters.githubRepositoryId.defaultValue, '1478651204')
+  assert.match(template.variables.githubOidcRepository, /githubOwnerId/)
+  assert.match(template.variables.githubOidcRepository, /githubRepositoryId/)
+  assert.match(template.variables.githubOidcRepository, /@/)
   const federation = resource('Microsoft.ManagedIdentity/userAssignedIdentities/federatedIdentityCredentials')
   assert.equal(federation.properties.issuer, 'https://token.actions.githubusercontent.com')
   assert.deepEqual(federation.properties.audiences, ['api://AzureADTokenExchange'])
   assert.match(federation.properties.subject, /repo:.*:ref:refs\/heads\/main/)
+  assert.match(federation.properties.subject, /githubOidcRepository/)
   const deploymentRoles = resources.filter((item) => item.type === 'Microsoft.Authorization/roleAssignments' &&
     item.properties.principalId.includes('Microsoft.ManagedIdentity/userAssignedIdentities'))
   assert.equal(deploymentRoles.length, 3)
@@ -100,7 +106,7 @@ try {
     ['*/read', 'Microsoft.Resources/deployments/whatIf/action', 'Microsoft.Resources/deployments/validate/action'])
   assert.deepEqual(previewRole.properties.permissions[0].dataActions, [])
   assert.ok(resources.some((item) => item.type.endsWith('/federatedIdentityCredentials') &&
-    /repo:.*:pull_request/.test(item.properties.subject)))
+    /repo:.*:pull_request/.test(item.properties.subject) && /githubOidcRepository/.test(item.properties.subject)))
   assert.deepEqual(previewRole.properties.assignableScopes, ['[resourceGroup().id]'])
   const previewAssignment = resources.find((item) => item.type === 'Microsoft.Authorization/roleAssignments' &&
     item.properties.principalId.includes('-preview-'))
@@ -119,6 +125,9 @@ try {
   assert.equal(result.status, 0, result.stderr || result.error?.message)
   const parameters = JSON.parse(readFileSync(join(temporary, 'params.json'), 'utf8'))
   assert.equal(parameters.parameters.appServiceSku.value, 'F1')
+  assert.equal(parameters.parameters.githubRepository.value, 'bowl1/ordkort')
+  assert.equal(parameters.parameters.githubOwnerId.value, '174901566')
+  assert.equal(parameters.parameters.githubRepositoryId.value, '1478651204')
   console.log('Infrastructure compile and configuration checks passed (no Azure deployment).')
 } finally {
   rmSync(temporary, { recursive: true, force: true })

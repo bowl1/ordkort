@@ -199,6 +199,11 @@ Frontend has no test framework yet (do not add one without asking). Check each t
   - **Tests first:** workflow check initially fails for missing workflow. Add real comment-script mocks for create/update/failure and escaping; extend Bicep permission/federation checks.
   - **Status:** implemented on `feat/t6.1m-pr-infra-preview`; workflow/comment mocks, Bicep compilation and scoped-role checks pass; Release build has zero warnings/errors and all 148 application tests pass. No cloud writes, push or live PR comments. One-time identity/variable setup and live PR verification remain.
 
+- [x] **T6.1n Fix immutable OIDC subjects**
+  - Match GitHub's observed owner/repository permanent IDs in both main and PR federation subjects; preserve identities, scopes and roles.
+  - **Tests first:** compiled-template check fails for missing ID parameters, then verifies both subjects use the shared ID prefix.
+  - **Status:** implemented on `fix/t6.1n-immutable-oidc-subject`; compiled Bicep/parameter checks and both workflow checks pass; Release build has zero warnings/errors and all 148 application tests pass. No cloud changes. Requires Bicep redeployment and live workflow rerun.
+
 - [ ] **T6.2 README** — screenshots or GIF, architecture diagram, how to run, what I learned, SM-2 explanation.
   - **Status:** README text updated on `feat/t6.2-readme` (not merged): current features/scope, Docker first setup without relying on .env.example, operations, Mermaid architecture, repository guide, API table, SM-2 rules/example, checks, common problems, learning focus and vocabulary provenance. Local links, data counts and the worked example verified; Compose read-only integration passes. Release build: zero warnings/errors; all 126 existing tests pass.
   - Real screenshots and browser/mobile checks remain pending: browser access host is unavailable. No simulated screenshot or empty image link added. Task remains unchecked until screenshot work is completed. Documentation-only; no new behavior tests or application changes.

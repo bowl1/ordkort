@@ -13,3 +13,6 @@ param postgresPassword = readEnvironmentVariable('ORDKORT_DB_PASSWORD')
 
 // 与 GitHub OIDC token 中的仓库名称一致；fork 后需明确改成自己的仓库。
 param githubRepository = 'bowl1/ordkort'
+// 永久 ID 来自 GitHub API/实际 OIDC 日志，不是密码；fork 后需同步修改。
+param githubOwnerId = '174901566'
+param githubRepositoryId = '1478651204'
